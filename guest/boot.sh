@@ -1,16 +1,16 @@
 #!/bin/sh
-# Last step: an initramfs that boots from virtio-blk on any hardware, and a UEFI boot loader the
-# firmware finds without boot entries.
+# An initramfs that boots from virtio-blk on any hardware, and a UEFI boot loader the firmware finds
+# without boot entries.
 . ./lib.sh
 
 DRIVERS="virtio_blk virtio_scsi virtio_pci"
-# Room one new initramfs needs on /boot while the one it replaces is still there.
+# Room a new initramfs needs on /boot while the one it replaces is still there.
 BOOT_HEADROOM_KB=131072
 
 kernel_list=$(kernels)
 [ -n "$kernel_list" ] || fail boot "no kernel with an image under /boot"
 
-# The initramfs is assembled in the scratch directory: the guest's own filesystems may have no room.
+# Build in scratch because the guest filesystems may lack space.
 TMPDIR=$PM_DIR/tmp
 export TMPDIR
 mkdir -p "$TMPDIR"
@@ -22,14 +22,12 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# failed FILE MESSAGE: show the tool's output, then fail.
 failed() {
     cat "$1"
     fail boot "$2: $(tail -n 3 "$1" | tr '\n' ' ')"
 }
 
 has_driver() {
-    # has_driver KVER IMAGE: the driver is built in or in the initramfs.
     grep -qs "/virtio_blk\.ko" "/lib/modules/$1/modules.builtin" && return 0
     if have lsinitrd; then
         lsinitrd "$2" 2>/dev/null | grep -q 'virtio_blk\.ko'
@@ -69,7 +67,7 @@ else
         grep -qx "$module" /etc/initramfs-tools/modules 2>/dev/null || echo "$module" >>/etc/initramfs-tools/modules
     done
     if grep -rqs '^MODULES=dep' /etc/initramfs-tools/initramfs.conf /etc/initramfs-tools/conf.d; then
-        # `dep` would fit the initramfs to the conversion host's hardware.
+        # MODULES=dep would select drivers for the appliance.
         echo "MODULES=most" >/etc/initramfs-tools/conf.d/zz-petasus-platform.conf
     fi
     for kver in $kernel_list; do
@@ -82,11 +80,10 @@ else
     done
 fi
 
-# --- boot loader ------------------------------------------------------------------------------
 mountpoint -q /boot/efi || fail boot "no EFI system partition is mounted at /boot/efi"
 
-# GRUB's scripts write BIOS or UEFI boot commands by whether /sys/firmware/efi exists, and here that
-# is the conversion appliance's firmware, not the platform's.
+# GRUB's tools write BIOS or UEFI boot commands by whether /sys/firmware/efi exists, which here
+# reflects the conversion appliance.
 if [ ! -d /sys/firmware/efi ]; then
     mount -t tmpfs tmpfs /sys/firmware && mkdir /sys/firmware/efi && FAKE_EFI=1 ||
         fail boot "cannot present a UEFI environment to the boot loader tools"
@@ -100,9 +97,9 @@ if [ "$FAMILY" = el ]; then
     done
     [ -n "$vendor" ] || fail boot "no boot loader directory under /boot/efi/EFI (grub2-efi-$EFI_ARCH and shim-$EFI_ARCH put one there)"
     config=/boot/efi/EFI/$vendor/grub.cfg
-    if [ -d /boot/loader/entries ] && [ "${OS_MAJOR:-0}" -ge 9 ]; then
-        if [ "${PM_EFI_INSTALL:-0}" = 1 ] || [ ! -s "$config" ]; then
-            # The ESP holds a stub that hands over to the configuration on /boot.
+    if [ -d /boot/loader/entries ] && [ "$OS_MAJOR" -ge 9 ]; then
+        if [ "$PM_EFI_INSTALL" = 1 ] || [ ! -s "$config" ]; then
+            # EL 9 and later load the main configuration from /boot.
             uuid=$(grub2-probe --target=fs_uuid /boot/grub2) || fail boot "cannot find the filesystem of /boot/grub2"
             relative=$(grub2-mkrelpath /boot/grub2)
             {
@@ -115,8 +112,8 @@ if [ "$FAMILY" = el ]; then
             grub2-mkconfig -o /boot/grub2/grub.cfg >"$PM_DIR/grub.err" 2>&1 || failed "$PM_DIR/grub.err" "grub2-mkconfig failed"
             info boot "wrote the GRUB stub $config"
         fi
-    elif [ "${PM_EFI_INSTALL:-0}" = 1 ] || [ ! -d /boot/loader/entries ]; then
-        # RHEL 7 and 8 read the whole configuration, and their environment block, from the ESP.
+    elif [ "$PM_EFI_INSTALL" = 1 ] || [ ! -d /boot/loader/entries ]; then
+        # EL 8 reads grub.cfg and grubenv from the ESP.
         env=/boot/efi/EFI/$vendor/grubenv
         if [ -f /boot/grub2/grubenv ] && [ ! -L /boot/grub2/grubenv ]; then
             cp /boot/grub2/grubenv "$env"
@@ -126,7 +123,7 @@ if [ "$FAMILY" = el ]; then
         info boot "generated $config"
     fi
 else
-    if [ "${PM_EFI_INSTALL:-0}" = 1 ]; then
+    if [ "$PM_EFI_INSTALL" = 1 ]; then
         grub-install --target="$GRUB_TARGET" --efi-directory=/boot/efi --no-nvram --force-extra-removable \
             >"$PM_DIR/grub.err" 2>&1 ||
             grub-install --target="$GRUB_TARGET" --efi-directory=/boot/efi --no-nvram --removable \
@@ -137,7 +134,7 @@ else
     update-grub >"$PM_DIR/grub.err" 2>&1 || failed "$PM_DIR/grub.err" "update-grub failed"
 fi
 
-# The firmware keeps no boot entries, so it starts the loader at the removable-media path.
+# The firmware uses the removable-media path because it keeps no boot entries.
 fallback=
 for file in /boot/efi/EFI/BOOT/* /boot/efi/EFI/boot/* /boot/efi/EFI/Boot/*; do
     [ -f "$file" ] && [ "$(basename "$file" | tr 'a-z' 'A-Z')" = "$EFI_BOOT" ] && fallback=$file

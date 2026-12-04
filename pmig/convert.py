@@ -10,7 +10,7 @@ import time
 import uuid
 
 from . import cloudinit, kargs, network, refs
-from .assets import node_exporter
+from .assets import node_exporter, ubuntu_packages
 from .guest import BACKUP_DIR, GUEST_DIR, Guest
 from .inspect import _partitions, esp_partition, gather, inspect_disk
 from .platform import ALLOWED_RPCS, EXPORTER_UNITS, FORBIDDEN_RPCS, POD_NIC_LINK
@@ -64,11 +64,7 @@ def enabled_exporter(guest: Guest) -> str | None:
 
 
 def new_machine_id(guest: Guest) -> None:
-    """A populated machine-id that is not the source machine's.
-
-    An empty one would make systemd treat the first boot as a first boot and apply unit presets,
-    enabling services the source had turned off.
-    """
+    """A populated machine ID prevents systemd from applying first-boot presets."""
     value = uuid.uuid4().hex + "\n"
     guest.write("/etc/machine-id", value, mode=0o444)
     dbus = "/var/lib/dbus/machine-id"
@@ -90,7 +86,6 @@ def lock_passwords(guest: Guest) -> None:
 
 
 def relabel(guest: Guest, mode: str) -> None:
-    """Label what the conversion wrote, by the guest's own SELinux policy."""
     if mode == "disabled":
         return
     match = re.search(r"^SELINUXTYPE=(\S+)", guest.read("/etc/selinux/config", "") or "", re.M)
@@ -109,34 +104,36 @@ def relabel(guest: Guest, mode: str) -> None:
         g.touch("/.autorelabel")
 
 
-def convert_guest(guest: Guest, args, root: str, media_dev: str | None) -> dict:
+def convert_guest(guest: Guest, args, root: str, work: str) -> dict:
     """Everything done inside the mounted working copy. Returns the facts of the converted guest."""
     guest.mount_os()
-    disk = _partitions(guest)
-    mount_esp(guest, disk)
+    mount_esp(guest, _partitions(guest))
     facts = gather(guest)
     os_info, arch = facts["os"], arch_info(facts["os"]["arch"])
     efi_install = not facts["boot"]["efi"]["fallback"]
     if efi_install:
         guest.note("INFO", "efi", "the EFI system partition has no fallback loader; installing one")
     exporter = enabled_exporter(guest)
+    # The Ubuntu ISO lacks most of the packages: the ones stored for the release are a second source.
+    stored = ubuntu_packages(root, os_info["codename"]) if args.repo_url and os_info["id"] == "ubuntu" else None
 
     guest.install_scripts(os.path.join(root, "guest"), {
         "FAMILY": os_info["family"], "OS_ID": os_info["id"], "OS_MAJOR": os_info["major"],
+        "OS_CODENAME": os_info["codename"],
         "EFI_ARCH": arch["efi"], "EFI_BOOT": arch["boot_efi"], "DEB_ARCH": arch["deb"], "GRUB_TARGET": arch["grub_target"],
         "POD_LINK": POD_NIC_LINK, "ALLOW_RPCS": ",".join(ALLOWED_RPCS), "BLOCK_RPCS": ",".join(FORBIDDEN_RPCS),
         "NODE_EXPORTER": exporter or "",
         "PM_EFI_INSTALL": int(efi_install),
         "PM_INITRAMFS": facts["boot"]["initramfs_generator"],
         "PM_SELINUX": facts["selinux"],
-        "PM_MEDIA_DEV": media_dev or "",
+        "PM_REPO_URL": args.repo_url or "",
+        "PM_PACKAGES": f"{GUEST_DIR}/{os_info['codename']}" if stored else "",
     })
+    if stored:
+        guest.g.copy_in(stored, GUEST_DIR)
     if exporter is None:
-        guest.upload(node_exporter(os.path.join(root, ".cache"), os_info["arch"]), f"{GUEST_DIR}/node_exporter", 0o755)
+        guest.upload(node_exporter(root, os_info["arch"], work), f"{GUEST_DIR}/node_exporter", 0o755)
         guest.upload(os.path.join(root, "files", "node_exporter.service"), f"{GUEST_DIR}/node_exporter.service")
-    if args.build_repo_file:
-        suffix = ".repo" if os_info["family"] == "el" else os.path.splitext(args.build_repo_file)[1] or ".list"
-        guest.upload(args.build_repo_file, f"{GUEST_DIR}/repos/build{suffix}")
 
     guest.run_script("packages.sh")
     log("  editing cloud-init, network and kernel argument configuration")
@@ -145,7 +142,7 @@ def convert_guest(guest: Guest, args, root: str, media_dev: str | None) -> dict:
         network.reset(guest)
     network.clear_leases(guest)
     with open(os.path.join(root, "files", "70-petasus-pod-nic.link"), encoding="utf-8") as handle:
-        guest.write(POD_NIC_LINK, handle.read(), mode=0o644)
+        guest.write(POD_NIC_LINK, handle.read())
     guest.run_script("services.sh")
     kargs.apply(guest, arch["console"])
     guest.run_script("boot.sh")
@@ -160,14 +157,14 @@ def convert_guest(guest: Guest, args, root: str, media_dev: str | None) -> dict:
     facts = gather(guest)
     root_stat = guest.g.statvfs("/")
     facts["root_fs_bytes"] = root_stat["blocks"] * root_stat["frsize"]
-    facts["homes"] = [line.split(":")[5] for line in (guest.read("/etc/passwd", "") or "").splitlines()
-                      if len(line.split(":")) > 5 and line.split(":")[5].startswith("/")]
+    if args.generalize == "template":
+        rows = (line.split(":") for line in (guest.read("/etc/passwd") or "").splitlines())
+        facts["homes"] = [row[5] for row in rows if len(row) > 5 and row[5].startswith("/")]
     relabel(guest, facts["selinux"])
     return facts
 
 
 def sysprep(disk: str, fmt: str, homes: list) -> None:
-    """Template mode: what the platform's image cleaning does to a captured root disk."""
     cmd = ["virt-sysprep", "--format", fmt, "-a", disk, "--operations", SYSPREP_OPERATIONS]
     for home in sorted(set(homes)):
         cmd += ["--delete", f"{home}/.ssh"]
@@ -178,10 +175,11 @@ def sysprep(disk: str, fmt: str, homes: list) -> None:
 
 def migrate(args, root: str) -> None:
     check_name(args.name)
+    if args.repo_url and os.uname().machine != "x86_64":
+        raise MigrateError("REPO_URL is supported on x86_64 only")
     need("qemu-img", "sgdisk", "mkfs.vfat", "virt-sparsify", "virt-sysprep")
-    for path in (args.src, args.build_repo_file, args.el_repo_iso):
-        if path and not os.path.isfile(path):
-            raise MigrateError(f"{path} does not exist")
+    if not os.path.isfile(args.src):
+        raise MigrateError(f"{args.src} does not exist")
     out = os.path.join(args.output, args.name)
     if os.path.commonpath([os.path.realpath(args.src), os.path.realpath(out)]) == os.path.realpath(out):
         raise MigrateError(f"{args.src} is inside {out}, which the conversion replaces; copy the source elsewhere first")
@@ -222,12 +220,9 @@ def migrate(args, root: str) -> None:
                 disk, fmt = raw, "raw"
 
             log("installing and configuring what the platform needs")
-            extra = [{"path": args.el_repo_iso, "format": "raw", "readonly": True}] if args.el_repo_iso else []
-            with Guest(disk, fmt=fmt, network=True, extra=extra) as guest:
-                try:
-                    facts = convert_guest(guest, args, root, "/dev/sdb" if extra else None)
-                finally:
-                    notes += guest.notes
+            with Guest(disk, fmt=fmt, network=True) as guest:
+                facts = convert_guest(guest, args, root, work)
+                notes += guest.notes
 
             if args.generalize == "template":
                 log("template mode: removing the source's identity and credentials")
@@ -250,8 +245,7 @@ def migrate(args, root: str) -> None:
                 "source": {"path": os.path.abspath(args.src), "sha256": source_sha, "format": source["format"],
                            "virtual_size": source["virtual_size"]},
                 "options": {"generalize": args.generalize, "network": args.network, "uefi_convert": args.uefi_convert,
-                            "missing_mounts": args.missing_mounts, "build_repo_file": args.build_repo_file,
-                            "el_repo_iso": args.el_repo_iso},
+                            "missing_mounts": args.missing_mounts, "repo_url": args.repo_url},
                 "os": facts["os"],
                 "selinux": facts["selinux"],
                 "cloud_init": facts["cloud_init"],
@@ -298,8 +292,7 @@ def keep_failed(work: str, out: str, records: list) -> str:
 
 
 def publish(work: str, out: str, records: list) -> None:
-    """Replace the output with this run's. The disk goes last: an interrupted publication leaves the
-    previous disk with records that do not match it, which package refuses."""
+    """Publish the disk last so an interrupted update fails the package digest check."""
     for stale in ("verify.json", "image.json", "push.json", "serial-1.log", "serial-2.log"):
         if os.path.exists(os.path.join(out, stale)):
             os.unlink(os.path.join(out, stale))

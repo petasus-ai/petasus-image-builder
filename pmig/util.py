@@ -97,14 +97,10 @@ def log(message: str) -> None:
     print(f"[{time.strftime('%H:%M:%S')}] {message}", file=sys.stderr, flush=True)
 
 
-def run(cmd, *, check=True, capture=False, **kwargs) -> subprocess.CompletedProcess:
-    """Run a command; a failure raises MigrateError carrying its stderr."""
-    if capture:
-        kwargs.setdefault("stdout", subprocess.PIPE)
-        kwargs.setdefault("stderr", subprocess.PIPE)
-    kwargs.setdefault("text", True)
+def run(cmd, *, check=True, capture=False) -> subprocess.CompletedProcess:
+    """Run a command; a failure raises MigrateError, with its stderr when captured."""
     try:
-        proc = subprocess.run(cmd, **kwargs)
+        proc = subprocess.run(cmd, capture_output=capture, text=True)
     except FileNotFoundError:
         raise MigrateError(f"{cmd[0]} is not installed (make deps)") from None
     if check and proc.returncode != 0:

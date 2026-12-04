@@ -1,0 +1,3499 @@
+Package: adduser
+Architecture: all
+Version: 3.137ubuntu1
+Multi-Arch: foreign
+Priority: important
+Section: admin
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Adduser Developers <adduser@packages.debian.org>
+Installed-Size: 452
+Depends: passwd
+Suggests: liblocale-gettext-perl, perl, cron, quota, ecryptfs-utils (>= 67-1)
+Filename: ./adduser_3.137ubuntu1_all.deb
+Size: 100872
+MD5sum: a6fed0e710827b45fba6d9e3966ba840
+SHA1: 6bc2c7b3c75baa5a9d29a1d5d41bbe95096c5f04
+SHA256: 542aff2395eb912a56833e11a78076342779689d8fede7adcf08d1d6b0d0cd8b
+SHA512: 7ca0f740f178f19d3d5c3e0280f358814d99662eff78813b6e845d596f85110084fa07ae383a3630730220f92c010c8ef33f61777fecd365e8adbbe8c97fb1e3
+Description: add and remove users and groups
+ This package includes the 'adduser' and 'deluser' commands for creating
+ and removing users.
+ .
+  - 'adduser' creates new users and groups and adds existing users to
+    existing groups;
+  - 'deluser' removes users and groups and removes users from a given
+    group.
+ .
+ Adding users with 'adduser' is much easier than adding them manually.
+ 'Adduser' will choose UID and GID values that conform to Debian policy,
+ create a home directory, copy skeletal user configuration, and
+ automate setting initial values for the user's password, real name
+ and so on.
+ .
+ 'Deluser' can back up and remove users' home directories
+ and mail spool or all the files they own on the system.
+ .
+ A custom script can be executed after each of the commands.
+ .
+ 'Adduser' and 'Deluser' are intended to be used by the local
+ administrator in lieu of the tools from the 'useradd' suite, and
+ they provide support for easy use from Debian package maintainer
+ scripts, functioning as kind of a policy layer to make those scripts
+ easier and more stable to write and maintain.
+
+Package: bsdutils
+Architecture: amd64
+Version: 1:2.39.3-9ubuntu6.7
+Multi-Arch: foreign
+Priority: required
+Essential: yes
+Section: utils
+Source: util-linux (2.39.3-9ubuntu6.7)
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: util-linux packagers <util-linux@packages.debian.org>
+Installed-Size: 289
+Pre-Depends: libc6 (>= 2.38), libsystemd0
+Recommends: bsdextrautils
+Filename: ./bsdutils_1%3a2.39.3-9ubuntu6.7_amd64.deb
+Size: 96762
+MD5sum: 7b87718c3ca26822f5855d3e4c6cd61f
+SHA1: 8e5de0e8e1f46ec89c07808c7cedb698cd66f954
+SHA256: eed5a443b29f2e55bba5ac9a7f8e2f0f54d32133a09d74cb27ea8de0a443c493
+SHA512: ee3c78340ae5dc9631b9959a935a402552e55dbd9686e77c35f348b3b34fb034127fd160da3fbfab37d1b0d2facd5c021f5ba50c19118e622aabefb2b5d5ad1a
+Homepage: https://www.kernel.org/pub/linux/utils/util-linux/
+Description: basic utilities from 4.4BSD-Lite
+ This package contains the bare minimum of BSD utilities needed for a Debian
+ system: logger, renice, script, scriptlive, scriptreplay and wall. The
+ remaining standard BSD utilities are provided by bsdextrautils.
+
+Package: ca-certificates
+Architecture: all
+Version: 20261130ubuntu0.24.04.1
+Multi-Arch: foreign
+Priority: standard
+Section: misc
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Julien Cristau <jcristau@debian.org>
+Installed-Size: 314
+Depends: openssl (>= 1.1.1), debconf (>= 0.5) | debconf-2.0
+Breaks: ca-certificates-java (<< 20210218)
+Enhances: openssl
+Filename: ./ca-certificates_20261130ubuntu0.24.04.1_all.deb
+Size: 131432
+MD5sum: 72634ca0c3a5d5dd90614cfd9d57e6de
+SHA1: 4fda2693f1e68fc3d4a7a4112ecf3d6aed1bd24f
+SHA256: 6feae1120bdccd6ed2c8895b965f83868e6d9bbe02ea95a37c1546ac86608364
+SHA512: 5b2af03775c439d0c4f9369eecbccc42807b71e9fe94ee582d63307cf7a85f390565b02ddf584ebef67c67c4018d1e8994b835a63f1d175e62119a0eb89edf05
+Description: Common CA certificates
+ Contains the certificate authorities shipped with Mozilla's browser to allow
+ SSL-based applications to check for the authenticity of SSL connections.
+ .
+ Please note that Debian can neither confirm nor deny whether the
+ certificate authorities whose certificates are included in this package
+ have in any way been audited for trustworthiness or RFC 3647 compliance.
+ Full responsibility to assess them belongs to the local system
+ administrator.
+
+Package: cloud-guest-utils
+Architecture: all
+Version: 0.33-1
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Source: cloud-utils
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Cloud Team <debian-cloud@lists.debian.org>
+Installed-Size: 67
+Depends: e2fsprogs, fdisk, python3:any
+Recommends: gdisk
+Suggests: cloud-init
+Filename: ./cloud-guest-utils_0.33-1_all.deb
+Size: 19528
+MD5sum: 0025e3fe90929131a93e65bf246e298d
+SHA1: dc54c4a827829751ff120f74b4ca86ee545ddd5e
+SHA256: 4a9a79b50a58c68c09430675cf4849abd6bd3ec386dc4c55c0f8e76acadfa441
+SHA512: a204744fa4ccace429015930ff517919a67db45f9e68260a4b4140ad10302c5952d3e867373359fd2c8d40358d1a4d95b3ab3133579198c143901a9b442b8db8
+Homepage: https://launchpad.net/cloud-utils
+Description: cloud guest utilities
+ This package contains programs useful inside cloud instance.
+ It contains 'growpart' for resizing a partition during boot, which is normally
+ done with the aid of cloud-init.
+
+Package: cloud-init
+Architecture: all
+Version: 26.2-0ubuntu1~24.04.2
+Priority: optional
+Section: admin
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 3217
+Provides: cloud-init-base
+Depends: cloud-guest-utils | cloud-utils, dhcpcd-base, iproute2, netplan.io, procps, python3, python3-debconf, python3-requests, python3-serial, debconf (>= 0.5) | debconf-2.0, python3-configobj, python3-jinja2, python3-jsonpatch, python3-jsonschema, python3-oauthlib, python3-yaml, python3:any
+Recommends: eatmydata, gdisk, gnupg, python3-apt, software-properties-common
+Suggests: openssh-server, ssh-import-id
+Breaks: python3-minimal (<< 3.12.3-0ubuntu2~)
+Filename: ./cloud-init_26.2-0ubuntu1~24.04.2_all.deb
+Size: 633882
+MD5sum: caa1c2c61247b676d7a66e016fa90d4b
+SHA1: ac3b60ed64ea1ee2866c43f7b38241cdcfd05561
+SHA256: 69b18aec8d2dfa6dc16caf93c317c01c3205c1593e22768c3ef70c808539601a
+SHA512: 06bcfc28861afe8dbd4f663abe76a4c523f808c05da4ac0302e4534b87a3d2c08caf16751c73d8a6ce4370c2dff45cc64e494287df0fdcdc6e30df253491fe59
+Homepage: https://cloud-init.io/
+Description: initialization and customization tool for cloud instances
+ Cloud-init is the industry standard multi-distribution method for
+ cross-platform cloud instance initialization. It is supported across all major
+ public cloud providers, provisioning systems for private cloud infrastructure,
+ and bare-metal installations.
+ .
+ Cloud instances are initialized from a disk image and instance data:
+ .
+  * Cloud metadata
+  * User data (optional)
+  * Vendor data (optional)
+ .
+ Cloud-init will identify the cloud it is running on during boot, read any
+ provided metadata from the cloud and initialize the system accordingly. This
+ may involve setting up the network and storage devices to configuring SSH
+ access key and many other aspects of a system. Later on the cloud-init will
+ also parse and process any optional user or vendor data that was passed to
+ the instance.
+
+Package: dhcpcd-base
+Architecture: amd64
+Version: 1:10.0.6-1ubuntu3.2
+Priority: optional
+Section: net
+Source: dhcpcd
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Martin-Éric Racine <martin-eric.racine@iki.fi>
+Installed-Size: 514
+Provides: dhcp-client
+Depends: adduser, libc6 (>= 2.38), libssl3t64 (>= 3.0.0), libudev1 (>= 183)
+Suggests: resolvconf | openresolv | systemd-resolved
+Breaks: dhcpcd5 (<< 1:10.0.6-1ubuntu3.2)
+Replaces: dhcpcd5 (<< 1:10.0.6-1ubuntu3.2)
+Filename: ./dhcpcd-base_1%3a10.0.6-1ubuntu3.2_amd64.deb
+Size: 215178
+MD5sum: 8ec6d08009fde1f84010e235afff4e00
+SHA1: d9c3b09df120ead3c5d49f4b40dd57445efd8a22
+SHA256: 606672ce6eec804b6490e261c0afd77bfeedf73ff29aab165a464e1e8df43a43
+SHA512: db1a961766b305e14040ad9615822b4c168e3595ca5745d2cd635542b13cab5adcd13f549e1de8be30f0d536ee94c4296f74fcda3c6f4f4b3b6443f8e064d305
+Homepage: https://roy.marples.name/projects/dhcpcd
+Description: DHCPv4 and DHCPv6 dual-stack client (binaries and exit hooks)
+ dhcpcd provides seamless IPv4 and IPv6 auto-configuration:
+  * DHCPv4 client
+  * DHCPv6 client with Prefix Delegation (PD) support
+  * IPv4 LL support (ZeroConf)
+  * IPv6 SLAAC support
+  * ARP address conflict resolution
+  * ARP ping profiles
+  * Wireless SSID profiles
+ .
+ This package provides the binaries, exit hooks and manual pages.
+ .
+ It offers a dual-stack substitute for ISC DHCP Client (dhclient) on systems
+ where interfaces are configured by ifupdown via </etc/network/interfaces>
+ using the DHCP method.
+ .
+ The init.d script and systemd service required for systems without ifupdown
+ are packaged separately as dhcpcd.
+ .
+ Since Debian 12 (Bookworm), dhcpcd uses Predictable Network Interface Names
+ on Linux ports. See NEWS.Debian for more details.
+
+Package: distro-info-data
+Architecture: all
+Version: 2026.10.12-0ubuntu0.24.04.1
+Multi-Arch: foreign
+Priority: optional
+Section: devel
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Benjamin Drung <bdrung@debian.org>
+Installed-Size: 22
+Breaks: distro-info (<< 1.0~)
+Filename: ./distro-info-data_2026.10.12-0ubuntu0.24.04.1_all.deb
+Size: 7836
+MD5sum: db7d9d2ebded8297cf033d270346d397
+SHA1: 898e2b5c5ed6cc3bd70e8b6c26248ae696c96116
+SHA256: 67404a569b4c1faa333f30424fe6bcc01fcf39297014efd720b47ab7a8b03154
+SHA512: 5c4cb8a74191fede13ead05900ce45434288542d4c84de93ce81a54ee652a792d3758d6fc8546ec98d6e7b6a9014adbbc7d807e277e32e9ad3c827585c847fbe
+Homepage: https://salsa.debian.org/debian/distro-info-data
+Description: information about the distributions' releases (data files)
+ Information about all releases of Debian and Ubuntu. The distro-info script
+ will give you the codename for e.g. the latest stable release of your
+ distribution. To get information about a specific distribution there are the
+ debian-distro-info and the ubuntu-distro-info scripts.
+ .
+ This package contains the data files.
+
+Package: dmeventd
+Architecture: amd64
+Version: 2:1.02.185-3ubuntu3.2
+Priority: optional
+Section: admin
+Source: lvm2 (2.03.16-3ubuntu3.2)
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian LVM Team <team+lvm@tracker.debian.org>
+Installed-Size: 227
+Depends: libc6 (>= 2.38), libdevmapper-event1.02.1 (>= 2:1.02.110), libdevmapper1.02.1 (>= 2:1.02.110), liblvm2cmd2.03 (>= 2.03.16)
+Filename: ./dmeventd_2%3a1.02.185-3ubuntu3.2_amd64.deb
+Size: 37964
+MD5sum: 7335ebc2c69232c9bdae6dda4f09df67
+SHA1: 546df8b8152e0e482636e063983defa0c9eb1125
+SHA256: 9681c525c8fe73c06b8d01b903654f89e8d6486bab71574862d1fb2f2d4aaf07
+SHA512: d2b03a16cdb4b54146d4a81992dab2be5085625b16347ad139b18a9da2a3fc9dde13de8e92fc1c9d723917c345914b557519464e15475e51f1b29854a4635124
+Homepage: https://sourceware.org/lvm2/
+Description: Linux Kernel Device Mapper event daemon
+ The Linux Kernel Device Mapper is the LVM (Linux Logical Volume Management)
+ Team's implementation of a minimalistic kernel-space driver that handles
+ volume management, while keeping knowledge of the underlying device layout
+ in user-space.  This makes it useful for not only LVM, but software raid,
+ and other drivers that create "virtual" block devices.
+ .
+ This package contains a daemon to monitor events of devmapper devices.
+
+Package: dmsetup
+Architecture: amd64
+Version: 2:1.02.185-3ubuntu3.2
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Source: lvm2 (2.03.16-3ubuntu3.2)
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian LVM Team <team+lvm@tracker.debian.org>
+Installed-Size: 253
+Depends: libc6 (>= 2.38), libdevmapper1.02.1 (>= 2:1.02.181)
+Filename: ./dmsetup_2%3a1.02.185-3ubuntu3.2_amd64.deb
+Size: 79182
+MD5sum: d8bfc1d19538bef4e6e88fe050a918da
+SHA1: ecae8cccd9c5b78cb852180ea11ca28fb5eacf69
+SHA256: 25619bad426e6ea795bf441c929f3c444ddf15c08740841ccc214951ce7ab6f8
+SHA512: 1d80cd5dae5795ec589d8c204615c4931c6a4767fd5571c8f6462380024d577673efcafea80e229e4c2c6601ffbfab1f9d58cfc677c59d40f9e956958a7f1f84
+Homepage: https://sourceware.org/lvm2/
+Description: Linux Kernel Device Mapper userspace library
+ The Linux Kernel Device Mapper is the LVM (Linux Logical Volume Management)
+ Team's implementation of a minimalistic kernel-space driver that handles
+ volume management, while keeping knowledge of the underlying device layout
+ in user-space.  This makes it useful for not only LVM, but software raid,
+ and other drivers that create "virtual" block devices.
+ .
+ This package contains a utility for modifying device mappings.
+
+Package: dosfstools
+Architecture: amd64
+Version: 4.2-1.1build1
+Priority: optional
+Section: otherosfs
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Andreas Bombe <aeb@debian.org>
+Installed-Size: 232
+Depends: libc6 (>= 2.38)
+Filename: ./dosfstools_4.2-1.1build1_amd64.deb
+Size: 86256
+MD5sum: bd950740760506f495577c68078400e6
+SHA1: 6b1d9abea51a87a9e31e912b23f3f4747d790354
+SHA256: ace1ecc42b4d842f8e7a931933824a626dcdb7d4916470833f330ccad82afd63
+SHA512: 30e4c23658764dd7043ae5251de03158dfdf08d6dded6393a2e152865c324542983385827a7153eb3396b53dad723db6c1382c07f9fc7059e2200e9bd9de58a1
+Homepage: https://github.com/dosfstools/dosfstools
+Description: utilities for making and checking MS-DOS FAT filesystems
+ The dosfstools package includes the mkfs.fat and fsck.fat utilities, which
+ respectively make and check MS-DOS FAT filesystems.
+
+Package: ethtool
+Architecture: amd64
+Version: 1:6.7-1build1
+Priority: optional
+Section: net
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Kernel Team <debian-kernel@lists.debian.org>
+Installed-Size: 734
+Depends: libc6 (>= 2.34), libmnl0 (>= 1.0.3-4~)
+Filename: ./ethtool_1%3a6.7-1build1_amd64.deb
+Size: 228510
+MD5sum: 15f173e3403e3674a92d8a7e31b15078
+SHA1: 0caa6d84298572bb60e197833573d178efaac5f1
+SHA256: b0f36f1da7a0438aac6e537453dc1a3c817b1b88e49230ed25943a94b73aa226
+SHA512: 9fa3af282e700e2d0cf059f248b5dbb6a1e1c1cd6961d91ada0e2fc6c73ffc7af3920a1883ba18e2eb102071bc9d3e7816feed55dfddf6edec5cbae97e243637
+Homepage: https://www.kernel.org/pub/software/network/ethtool/
+Description: display or change Ethernet device settings
+ ethtool can be used to query and change settings such as speed, auto-
+ negotiation and checksum offload on many network devices, especially
+ Ethernet devices.
+
+Package: fdisk
+Architecture: amd64
+Version: 2.39.3-9ubuntu6.7
+Multi-Arch: foreign
+Priority: important
+Section: utils
+Source: util-linux
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: util-linux packagers <util-linux@packages.debian.org>
+Installed-Size: 393
+Depends: libc6 (>= 2.38), libfdisk1 (>= 2.38), libmount1 (>= 2.24.2), libncursesw6 (>= 6), libreadline8t64 (>= 6.0), libsmartcols1 (>= 2.28~rc1), libtinfo6 (>= 6)
+Recommends: sensible-utils
+Filename: ./fdisk_2.39.3-9ubuntu6.7_amd64.deb
+Size: 121426
+MD5sum: 5e77d1fad5f0704b8939e3ff02ebe058
+SHA1: ecab1a937decf5f7bb68953b64b6399699c27cb7
+SHA256: e5d02bfa9d0d8dc0f67b919e4390b4ca2efcfcca01f65de99d073862a60280b6
+SHA512: 985452e268dd7adb64831d8aa489a115f434b8fe94cbf851b5586a7d2fdcd8820869e8b936c31e1371c65ca53593a8996d2899c5ad9cc8c44c9bbba3429bf18d
+Homepage: https://www.kernel.org/pub/linux/utils/util-linux/
+Description: collection of partitioning utilities
+ This package contains the classic fdisk, sfdisk and cfdisk partitioning
+ utilities from the util-linux suite.
+ .
+ The utilities included in this package allow you to partition
+ your hard disk. The utilities supports both modern and legacy
+ partition tables (eg. GPT, MBR, etc).
+ .
+ The fdisk utility is the classical text-mode utility.
+ The cfdisk utilitity gives a more userfriendly curses based interface.
+ The sfdisk utility is mostly for automation and scripting uses.
+
+Package: gettext-base
+Architecture: amd64
+Version: 0.21-14ubuntu2
+Multi-Arch: foreign
+Priority: standard
+Section: utils
+Source: gettext
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Santiago Vila <sanvila@debian.org>
+Installed-Size: 268
+Depends: libc6 (>= 2.38)
+Filename: ./gettext-base_0.21-14ubuntu2_amd64.deb
+Size: 38400
+MD5sum: e80a4afb19ab9f78939cbdd412173de0
+SHA1: 984782bdcc05edb79e66196bab84124f9ddb6c16
+SHA256: 3e2806e94aba780cac11961ede06bffd14d4b840c4085be33d597ec93773fba5
+SHA512: 96f37d0e613c831f8ba1bdc9f47de78a37eb44049f0e972cac05b058296823efbb01b8f8a8232f306576ac89dc5e5c4578329ac587e91e802b2819ff6befea56
+Homepage: https://www.gnu.org/software/gettext/
+Description: GNU Internationalization utilities for the base system
+ This package includes the gettext and ngettext programs which allow
+ other packages to internationalize the messages given by shell scripts.
+
+Package: grub-common
+Architecture: amd64
+Version: 2.12-1ubuntu7.3
+Built-Using: lzo2 (= 2.10-2build4)
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Source: grub2
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: GRUB Maintainers <pkg-grub-devel@alioth-lists.debian.net>
+Installed-Size: 12512
+Depends: libc6 (>= 2.38), libdevmapper1.02.1 (>= 2:1.02.36), libefiboot1t64 (>= 38), libefivar1t64 (>= 38), libfreetype6 (>= 2.2.1), libfuse3-3 (>= 3.2.3), liblzma5 (>= 5.1.1alpha+20120614), debconf (>= 0.5) | debconf-2.0, gettext-base, lsb-base (>= 3.0-6), python3, python3-apt
+Recommends: os-prober (>= 1.33)
+Suggests: multiboot-doc, grub-emu, mtools, xorriso (>= 0.5.6.pl00), desktop-base (>= 4.0.6), console-setup
+Conflicts: init-select
+Breaks: apport (<< 2.1.1), friendly-recovery (<< 0.2.13), lupin-support (<< 0.55), mdadm (<< 2.6.7-2)
+Replaces: grub-coreboot (<< 2.00-4), grub-efi (<< 1.99-1), grub-efi-amd64 (<< 2.00-4), grub-efi-ia32 (<< 2.00-4), grub-efi-ia64 (<< 2.00-4), grub-ieee1275 (<< 2.00-4), grub-linuxbios (<< 1.96+20080831-1), grub-pc (<< 2.00-4), grub-yeeloong (<< 2.00-4), init-select
+Filename: ./grub-common_2.12-1ubuntu7.3_amd64.deb
+Size: 2120094
+MD5sum: 52ed9c9f18dcf88a2eb2e4586f430ce4
+SHA1: 3bc2977fc1e4d879a7a944e2bcb0770170f61877
+SHA256: 464e7c3a9f261b2120a6755fbf753384669c666a5cc7cd571cf836d6da88373f
+SHA512: 0672f0b8433548f1157bceed6a4747c30b14a56a92dcd636fd2a7adaa8d1938d23a257b490b80b721cbb467e2b764fa14d9dc55ee65d08ff3a199ce5c5e4f8dc
+Homepage: https://www.gnu.org/software/grub/
+Description: GRand Unified Bootloader (common files)
+ This package contains common files shared by the distinct flavours of GRUB.
+ It is shared between GRUB Legacy and GRUB 2, although a number of files
+ specific to GRUB 2 are here as long as they do not break GRUB Legacy.
+ .
+ grub-mkrescue needs the suggested packages mtools (for UEFI targets) and
+ xorriso.
+
+Package: grub-efi-amd64-bin
+Architecture: amd64
+Version: 2.12-1ubuntu7.3
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Source: grub2-unsigned
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: GRUB Maintainers <pkg-grub-devel@alioth-lists.debian.net>
+Installed-Size: 10239
+Depends: grub-common (>= 2.02~beta2-9)
+Recommends: grub-efi-amd64-signed, efibootmgr
+Replaces: grub-common (<= 1.97~beta2-1), grub-efi-amd64 (<< 1.99-1), grub2 (<< 2.12-1ubuntu7.3)
+Filename: ./grub-efi-amd64-bin_2.12-1ubuntu7.3_amd64.deb
+Size: 1637692
+MD5sum: c14bfb58400f73c861be79c5a932cd7b
+SHA1: 37b5ab4f17b1365c729b7187f1b5c603f4d367c0
+SHA256: 92ae3a846e799aea52e980e9761ac638ab79fc800e789928e9a6d713067e108e
+SHA512: c8383f4b0f9c8ae6eea8dc374f4071966439a876b0bf61d839c657048b88de51a16d03646e7e8004075763e8e991ad129f814b7105f876c1b7eab50fdcd463d1
+Homepage: https://www.gnu.org/software/grub/
+Description: GRand Unified Bootloader, version 2 (EFI-AMD64 modules)
+ GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
+ cleaner design than its predecessors, and provides the following new features:
+ .
+  - Scripting in grub.cfg using BASH-like syntax.
+  - Support for modern partition maps such as GPT.
+  - Modular generation of grub.cfg via update-grub.  Packages providing GRUB
+    add-ons can plug in their own script rules and trigger updates by invoking
+    update-grub.
+ .
+ This package contains GRUB modules that have been built for use with the
+ EFI-AMD64 architecture, as used by Intel Macs (unless a BIOS interface has
+ been activated).  It can be installed in parallel with other flavours, but
+ will not automatically install GRUB as the active boot loader nor
+ automatically update grub.cfg on upgrade unless grub-efi-amd64 is also
+ installed.
+Efi-Vendor: ubuntu
+
+Package: grub-efi-amd64
+Architecture: amd64
+Version: 2.12-1ubuntu7.3
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Source: grub2-unsigned
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: GRUB Maintainers <pkg-grub-devel@alioth-lists.debian.net>
+Installed-Size: 204
+Depends: debconf (>= 0.5) | debconf-2.0, grub-efi-amd64-bin (= 2.12-1ubuntu7.3), grub2-common (>= 2.02~beta2-9), ucf
+Conflicts: elilo, grub, grub-coreboot, grub-efi-ia32, grub-ieee1275, grub-legacy, grub-pc, grub-xen
+Replaces: grub, grub-common (<= 1.97~beta2-1), grub-coreboot, grub-efi-ia32, grub-ieee1275, grub-legacy, grub-pc, grub2 (<< 2.12-1ubuntu7.3)
+Filename: ./grub-efi-amd64_2.12-1ubuntu7.3_amd64.deb
+Size: 52804
+MD5sum: 2d6fb155c4894959976a3ed84d41a553
+SHA1: bd5fbed3b5aad499a4d0fe406336fe9becd0ca8e
+SHA256: 7d631bbc6bd68c8259e3e22b175a9ee48c05f391194f6e0fa6d0cf5d8336ea90
+SHA512: 969d718d97ea982977c3008e7df07dded1b162576e90064a5a54de01280e6a376ae6a56a3b66b4f5d38f2ccd234fef5decdc29a9103eccbeff989b7688882cc3
+Homepage: https://www.gnu.org/software/grub/
+Description: GRand Unified Bootloader, version 2 (EFI-AMD64 version)
+ GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
+ cleaner design than its predecessors, and provides the following new features:
+ .
+  - Scripting in grub.cfg using BASH-like syntax.
+  - Support for modern partition maps such as GPT.
+  - Modular generation of grub.cfg via update-grub.  Packages providing GRUB
+    add-ons can plug in their own script rules and trigger updates by invoking
+    update-grub.
+ .
+ This is a dependency package for a version of GRUB that has been built for
+ use with the EFI-AMD64 architecture, as used by Intel Macs (unless a BIOS
+ interface has been activated).  Installing this package indicates that this
+ version of GRUB should be the active boot loader.
+
+Package: grub2-common
+Architecture: amd64
+Version: 2.12-1ubuntu7.3
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Source: grub2
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: GRUB Maintainers <pkg-grub-devel@alioth-lists.debian.net>
+Installed-Size: 1391
+Depends: grub-common (= 2.12-1ubuntu7.3), dpkg (>= 1.15.4), libc6 (>= 2.38), libdevmapper1.02.1 (>= 2:1.02.36), libefiboot1t64 (>= 38), libefivar1t64 (>= 38), liblzma5 (>= 5.1.1alpha+20120614)
+Conflicts: grub-legacy
+Breaks: grub (<< 0.97-54), grub-cloud-amd64 (<< 0.0.4), grub-coreboot (<< 2.02+dfsg1-7), grub-doc (<< 0.97-29ubuntu60), grub-efi-amd64 (<< 2.02+dfsg1-7), grub-efi-arm (<< 2.02+dfsg1-7), grub-efi-arm64 (<< 2.02+dfsg1-7), grub-efi-ia32 (<< 2.02+dfsg1-7), grub-efi-ia64 (<< 2.02+dfsg1-7), grub-ieee1275 (<< 2.02+dfsg1-7), grub-legacy-doc (<< 0.97-29ubuntu60), grub-pc (<< 2.02+dfsg1-7), grub-uboot (<< 2.02+dfsg1-7), grub-xen (<< 2.02+dfsg1-7), grub-yeeloong (<< 2.02+dfsg1-7), shim (<< 0.9+1474479173.6c180c6-0ubuntu1~)
+Replaces: grub, grub-cloud-amd64 (<< 0.0.4), grub-common (<< 1.99-1), grub-coreboot (<< 2.02+dfsg1-7), grub-doc (<< 0.97-29ubuntu60), grub-efi-amd64 (<< 2.02+dfsg1-7), grub-efi-arm (<< 2.02+dfsg1-7), grub-efi-arm64 (<< 2.02+dfsg1-7), grub-efi-ia32 (<< 2.02+dfsg1-7), grub-efi-ia64 (<< 2.02+dfsg1-7), grub-ieee1275 (<< 2.02+dfsg1-7), grub-legacy, grub-legacy-doc (<< 0.97-29ubuntu60), grub-pc (<< 2.02+dfsg1-7), grub-uboot (<< 2.02+dfsg1-7), grub-xen (<< 2.02+dfsg1-7), grub-yeeloong (<< 2.02+dfsg1-7)
+Filename: ./grub2-common_2.12-1ubuntu7.3_amd64.deb
+Size: 669664
+MD5sum: 5c6c64cb73825dfb98802d0ccad027cf
+SHA1: 371d634cd7ebe1e1067490e6dc49992d377d7a39
+SHA256: 0aeaa52ff0cfd55c8b123692b666ba6c5214e19b185013a4ee2e2231f4ccda48
+SHA512: 224f7e79fa7786a56886b28d8507e6ab13755d5ee5214642c0c4ddc713cf5f0e274993f6cf95a56ee98f9f2e345ff02c38269975cb529a73a2040e45af86cc15
+Homepage: https://www.gnu.org/software/grub/
+Description: GRand Unified Bootloader (common files for version 2)
+ This package contains common files shared by the distinct flavours of GRUB.
+ The files in this package are specific to GRUB 2, and would break GRUB
+ Legacy if installed on the same system.
+
+Package: iproute2
+Architecture: amd64
+Version: 6.1.0-1ubuntu6.4
+Multi-Arch: foreign
+Priority: important
+Section: net
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Kernel Team <debian-kernel@lists.debian.org>
+Installed-Size: 3033
+Provides: arpd
+Depends: debconf (>= 0.5) | debconf-2.0, libbpf1 (>= 1:0.6.0), libc6 (>= 2.38), libcap2 (>= 1:2.10), libdb5.3t64, libelf1t64 (>= 0.131), libmnl0 (>= 1.0.3-4~), libselinux1 (>= 3.1~), libxtables12 (>= 1.6.0+snapshot20161117), libcap2-bin
+Recommends: libatm1t64 (>= 2.4.1-17~)
+Suggests: iproute2-doc, python3:any
+Conflicts: arpd, iproute (<< 20130000-1)
+Replaces: iproute
+Filename: ./iproute2_6.1.0-1ubuntu6.4_amd64.deb
+Size: 1119922
+MD5sum: 370e0dfc85a3b54a8593f57847e8c952
+SHA1: c28c9962aeab96174a17eff54b5aa1accbd63e0c
+SHA256: f6c91ec6dba02f8965c88f901205c7db72bc8bf38ef1fdfaaee51030dfa145ea
+SHA512: fa6638e7a8a9bb9e292df7749cbc56d1604f8bc201e35058d4f0696f80af255b7cd9946c178f694ebc21bff3b94877e3137d71cf5c716e9c2b61bf9230ccb4c4
+Homepage: https://wiki.linuxfoundation.org/networking/iproute2
+Description: networking and traffic control tools
+ The iproute2 suite is a collection of utilities for networking and
+ traffic control.
+ .
+ These tools communicate with the Linux kernel via the (rt)netlink
+ interface, providing advanced features not available through the
+ legacy net-tools commands 'ifconfig' and 'route'.
+
+Package: libaio1t64
+Architecture: amd64
+Version: 0.3.113-6build1.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libaio
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Guillem Jover <guillem@debian.org>
+Installed-Size: 37
+Depends: libc6 (>= 2.4)
+Filename: ./libaio1t64_0.3.113-6build1.1_amd64.deb
+Size: 7210
+MD5sum: 2a23c869738d4d0d12668daa7e11be02
+SHA1: f11fefa1e37ba646bc617f367076f078e92689bb
+SHA256: 433212b33e26d424605c01cec1de33b63f2cc12870987b4cb7b3625baba66a19
+SHA512: 91412ed2429b6979ba636d30dfa5a2c54a0bfebcda7d8ab60745f1a74af8d98dd09df2f2ac6d2716296cc44e9c131b4b0a54d8839917bd7cf60e67f805854c4b
+Homepage: https://pagure.io/libaio
+Description: Linux kernel AIO access library - shared library
+ This library enables userspace to use Linux kernel asynchronous I/O
+ system calls, important for the performance of databases and other
+ advanced applications.
+ .
+ This package contains the shared library.
+
+Package: libapparmor1
+Architecture: amd64
+Version: 4.0.1really4.0.1-0ubuntu0.24.04.9
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: apparmor
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian AppArmor Team <pkg-apparmor-team@lists.alioth.debian.org>
+Installed-Size: 120
+Depends: libc6 (>= 2.38)
+Breaks: libapparmor-perl (<< 3.0.3-3)
+Replaces: libapparmor-perl (<< 3.0.3-3)
+Filename: ./libapparmor1_4.0.1really4.0.1-0ubuntu0.24.04.9_amd64.deb
+Size: 51476
+MD5sum: 9ce73172de867982c5146038e107c5d8
+SHA1: c824ab2ca5eba424b54a3e2fe7e7dfc0b0fc97ef
+SHA256: 75b570d7517e24c3693c4503b4691ac1fd82934d93faa91460309f22104c5617
+SHA512: a2c533895457b01127581b60e8bb93d47a7f4823ea2060ad1f23263c6d65738c50d232f32a7188e73b8da4dc9bb047b29659fda4d2442525301c4d686db4d5c5
+Homepage: https://apparmor.net/
+Description: changehat AppArmor library
+ libapparmor1 provides a shared library one can compile programs
+ against in order to use various AppArmor functionality,
+ such as transitioning to a different AppArmor profile or hat.
+
+Package: libargon2-1
+Architecture: amd64
+Version: 0~20190702+dfsg-4build1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: argon2
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Security Tools <team+pkg-security@tracker.debian.org>
+Installed-Size: 56
+Depends: libc6 (>= 2.34)
+Breaks: cryptsetup-initramfs (<< 2:2.6.1-2)
+Filename: ./libargon2-1_0~20190702+dfsg-4build1_amd64.deb
+Size: 20824
+MD5sum: ac8a2e8ba53f61e2a346d9bf8c9b8058
+SHA1: 0f37f04b2fcd4834cd5b317a5b89c5b39ec180b4
+SHA256: e2c50cb5c50ca598585397f4d4ce43e6f0b5e3ddc212c23b30bdb34ca4a61f66
+SHA512: e22314ab85599d3c58378b477b1d7c5cc69cc79f18d04c53a8f117cd6a441fe1a53fe2a9edecbf9b6c82524f0c1cd46133ee39efb33efa735e92bb39269927ec
+Homepage: https://github.com/P-H-C/phc-winner-argon2
+Description: memory-hard hashing function - runtime library
+ Argon2 is a password-hashing function that can be used to hash passwords
+ for credential storage, key derivation, or other applications.
+ .
+ There are two main versions of Argon2: Argon2i and Argon2d.
+ Argon2i is the safest against side-channel attacks, while Argon2d provides
+ the highest resistance against GPU cracking attacks.
+ .
+ Argon2i and Argon2d are parametrized by:
+  * A time cost, which defines the amount of computation realized and
+    therefore the execution time, given in number of iterations
+  * A memory cost, which defines the memory usage, given in kibibytes
+  * A parallelism degree, which defines the number of parallel threads
+ .
+ This package includes the dynamic library against which programs are linked.
+
+Package: libblkid1
+Architecture: amd64
+Version: 2.39.3-9ubuntu6.7
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: util-linux
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: util-linux packagers <util-linux@packages.debian.org>
+Installed-Size: 290
+Depends: libc6 (>= 2.38)
+Filename: ./libblkid1_2.39.3-9ubuntu6.7_amd64.deb
+Size: 124580
+MD5sum: e5631e1c31641cf7db0928a4ffd7dee2
+SHA1: 5a38e4a593ba8d7e4bca98c3e733b90d74dffbdc
+SHA256: fc5c1719f0ab587554d299f8362523257fb1033aed987168d50697b95cf50562
+SHA512: be35152b848529b6018e8acdf72aa213cbda91657eff373419e240ac7b5cb5cc71ab426b3f1b2e53303d11c4f0dc477f5489d42ef8ec8ead17a051244a65abea
+Homepage: https://www.kernel.org/pub/linux/utils/util-linux/
+Description: block device ID library
+ The blkid library allows system programs such as fsck and mount to
+ quickly and easily find block devices by filesystem UUID or label.
+ This allows system administrators to avoid specifying filesystems by
+ hard-coded device names and use a logical naming system instead.
+
+Package: libbpf1
+Architecture: amd64
+Version: 1:1.3.0-2build2
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libbpf (1.3.0-2build2)
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
+Installed-Size: 416
+Depends: libc6 (>= 2.38), libelf1t64 (>= 0.144), zlib1g (>= 1:1.2.3.3)
+Filename: ./libbpf1_1%3a1.3.0-2build2_amd64.deb
+Size: 165734
+MD5sum: fb5ebd5287938810216c0908ec0da7c7
+SHA1: a1fc2db8d0c78ca2455c32f5bfd5c42951a3b539
+SHA256: 5654cbb145c2b299472cd208dd06c7dc09bf06cad4c4663fc42a865a51a0d96f
+SHA512: cdc16f37ff92b52844aa250c2481ea6798ca8967b21e6a051e2df7d03c61467f97282c03b1204c56301109839f318673cb445577e92727fd668f46ca37d0c8cf
+Description: eBPF helper library (shared library)
+ libbpf is a library for loading eBPF programs and reading and
+ manipulating eBPF objects from user-space.
+ .
+ This package contains the shared library.
+
+Package: libbrotli1
+Architecture: amd64
+Version: 1.1.0-2ubuntu0.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: brotli
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Tomasz Buchert <tomasz@debian.org>
+Installed-Size: 843
+Depends: libc6 (>= 2.29)
+Filename: ./libbrotli1_1.1.0-2ubuntu0.1_amd64.deb
+Size: 330968
+MD5sum: e4ef19db8ad4e8081e235d59741a234d
+SHA1: 900fcb376260ffb18d7b51a303a7f7f3502e8d4b
+SHA256: 70b188a86d81f30d7510aab30e25d638ed5037dded6691af1533952b71ac61de
+SHA512: 792587acb348a3ee890965fa3bd5c565033b10669834c6589ef924d170a6f4ba2fa494b5b846283fe57bf5eaee65d5dbf0aa480f50c31054ef609fa93cdf08e8
+Homepage: https://github.com/google/brotli
+Description: library implementing brotli encoder and decoder (shared libraries)
+ Brotli is a generic-purpose lossless compression algorithm
+ that compresses data using a combination of a modern variant
+ of the LZ77 algorithm, Huffman coding and 2nd order context modeling,
+ with a compression ratio comparable to the best currently available
+ general-purpose compression methods. It is similar in speed with
+ deflate but offers more dense compression.
+ .
+ This package installs shared libraries.
+
+Package: libbsd0
+Architecture: amd64
+Version: 0.12.1-1build1.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libbsd
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Guillem Jover <guillem@debian.org>
+Installed-Size: 127
+Depends: libc6 (>= 2.38), libmd0 (>= 1.0.3-2)
+Filename: ./libbsd0_0.12.1-1build1.1_amd64.deb
+Size: 41238
+MD5sum: 332db9eab52f04b1244f7692327b360a
+SHA1: 4422fe1a46ac2d2efa399dfc660a13038651b043
+SHA256: f3857b0863ac5cfd4263e9bf6cfb1d4be88d5321e4070d5bc2b62b0949e6c86f
+SHA512: 63c5b33e58fab1fc059dc40b559585ae83365459966f9736b3fb09bbfebb63a63fc302fb12a74530f3fa3fff801b6906873259d876b1bca61b3ab9d4c5b9bc0e
+Homepage: https://libbsd.freedesktop.org/
+Description: utility functions from BSD systems - shared library
+ This library provides some C functions such as strlcpy() that are commonly
+ available on BSD systems but not on others like GNU systems.
+ .
+ For a detailed list of the provided functions, please see the libbsd-dev
+ package description.
+
+Package: libcap2-bin
+Architecture: amd64
+Version: 1:2.66-5ubuntu2.4
+Multi-Arch: foreign
+Priority: important
+Section: utils
+Source: libcap2
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Christian Kastner <ckk@debian.org>
+Installed-Size: 136
+Depends: libc6 (>= 2.38), libcap2 (>= 1:2.63)
+Recommends: libpam-cap
+Breaks: libcap-bin
+Replaces: libcap-bin
+Filename: ./libcap2-bin_1%3a2.66-5ubuntu2.4_amd64.deb
+Size: 34134
+MD5sum: bf267a637caa07de54b162c2ebb6ecb9
+SHA1: 84e3be5b8ee05d7cb79bb0e2d2b9db27f89a13f3
+SHA256: a8c875e1711a7a101e995814e6500c826cb658551660ef967ec15fbda79a3997
+SHA512: 790c5fd76b260058ca30c3ee92c365f009e9de2611e21ca4306ad7fa92757fdb94ce23bd292483a6d81db7e3953f38bfa1f5c1ab117835bad78fc0ec67727ebe
+Homepage: https://sites.google.com/site/fullycapable/
+Description: POSIX 1003.1e capabilities (utilities)
+ Libcap implements the user-space interfaces to the POSIX 1003.1e capabilities
+ available in Linux kernels. These capabilities are a partitioning of the all
+ powerful root privilege into a set of distinct privileges.
+ .
+ This package contains additional utilities.
+
+Package: libcbor0.10
+Architecture: amd64
+Version: 0.10.2-1.2ubuntu2
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libcbor
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Vincent Bernat <bernat@debian.org>
+Installed-Size: 86
+Depends: libc6 (>= 2.14)
+Filename: ./libcbor0.10_0.10.2-1.2ubuntu2_amd64.deb
+Size: 25844
+MD5sum: eae218d1ef49f1ae7b40f8d9e2e0b799
+SHA1: 80dca8b20465fa991a4404ece3a97fad34624236
+SHA256: 6ae45862612eb5d9918a005b882a67b722428cfde06d56bb651d3c04a47f4d2d
+SHA512: 3fbfb048c4cdbf791398355e75c1c0965fec61aad9aaf3f767034063e3f146aa159dea84a8269d27e9a60a549371a041c91311a058c130cbeb35774c00cdd9b7
+Homepage: https://github.com/PJK/libcbor
+Description: library for parsing and generating CBOR (RFC 7049)
+ CBOR is a general-purpose schema-less binary data format, defined in
+ RFC 7049. This package provides a C library for parsing and generating
+ CBOR. The main features are:
+ .
+  - Complete RFC conformance
+  - Robust C99 implementation
+  - Layered architecture offers both control and convenience
+  - Flexible memory management
+  - No shared global state - threading friendly
+  - Proper handling of UTF-8
+  - Full support for streams & incremental processing
+  - Extensive documentation and test suite
+  - No runtime dependencies, small footprint
+ .
+ This package contains the runtime library.
+
+Package: libcryptsetup12
+Architecture: amd64
+Version: 2:2.7.0-1ubuntu4.2
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: cryptsetup
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Cryptsetup Team <pkg-cryptsetup-devel@alioth-lists.debian.net>
+Installed-Size: 623
+Depends: libargon2-1 (>= 0~20171227), libblkid1 (>= 2.17.2), libc6 (>= 2.38), libdevmapper1.02.1 (>= 2:1.02.98), libjson-c5 (>= 0.15), libssl3t64 (>= 3.0.0), libuuid1 (>= 2.16)
+Filename: ./libcryptsetup12_2%3a2.7.0-1ubuntu4.2_amd64.deb
+Size: 266122
+MD5sum: 285c76ca3ea8ff2d157667202b6753d6
+SHA1: b23b667ac518f2a1ae3145e167bd4882953f1738
+SHA256: f6f6a7f35104da711997b52c92ab91ce1f47dd039d276d5beb797d713447c9f2
+SHA512: d132472b531b202517ad79d69f5798c6bfa47b0860e767e528c4c1283e8b67d026feed815e81a08ace57440b2980a3ff4a6c600792f7f6cb6a8c781ce968f695
+Homepage: https://gitlab.com/cryptsetup/cryptsetup
+Description: disk encryption support - shared library
+ Cryptsetup provides an interface for configuring encryption on block
+ devices (such as /home or swap partitions), using the Linux kernel
+ device mapper target dm-crypt. It features integrated Linux Unified Key
+ Setup (LUKS) support.
+ .
+ This package provides the libcryptsetup shared library.
+
+Package: libdevmapper-event1.02.1
+Architecture: amd64
+Version: 2:1.02.185-3ubuntu3.2
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: lvm2 (2.03.16-3ubuntu3.2)
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian LVM Team <team+lvm@tracker.debian.org>
+Installed-Size: 56
+Depends: libc6 (>= 2.38), libdevmapper1.02.1 (>= 2:1.02.97)
+Filename: ./libdevmapper-event1.02.1_2%3a1.02.185-3ubuntu3.2_amd64.deb
+Size: 12586
+MD5sum: 58096265469bc663bfdc7b3072adc038
+SHA1: cda2006cd70e68fcfa960a211141d1f3ec57ae44
+SHA256: 7fabf1d0874b86ee96bec13dbbd01a455264e1adcf1076ae88f7487bf452e4fd
+SHA512: 81f9681e910a8becb48e0ee79a9d0430017c5023f9add3824693c7d1610dd048ad94fc2811b22fbf968d483b9d2bfb9553ed0e555dbfb064843007fec2a0e847
+Homepage: https://sourceware.org/lvm2/
+Description: Linux Kernel Device Mapper event support library
+ The Linux Kernel Device Mapper is the LVM (Linux Logical Volume Management)
+ Team's implementation of a minimalistic kernel-space driver that handles
+ volume management, while keeping knowledge of the underlying device layout
+ in user-space.  This makes it useful for not only LVM, but software raid,
+ and other drivers that create "virtual" block devices.
+ .
+ This package contains the userspace library to help with event monitoring
+ for devmapper devices, in conjunction with the dmevent daemon.
+
+Package: libdevmapper1.02.1
+Architecture: amd64
+Version: 2:1.02.185-3ubuntu3.2
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: lvm2 (2.03.16-3ubuntu3.2)
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian LVM Team <team+lvm@tracker.debian.org>
+Installed-Size: 472
+Depends: libc6 (>= 2.38), libselinux1 (>= 3.1~), libudev1 (>= 183)
+Recommends: dmsetup (>= 2:1.02.185-3ubuntu3.2~)
+Filename: ./libdevmapper1.02.1_2%3a1.02.185-3ubuntu3.2_amd64.deb
+Size: 139194
+MD5sum: a4980a845a5a39c1e3b860bb4863bad4
+SHA1: 623144ccbffef81a560bbcc1a24596d94838cc11
+SHA256: 0d43a02b9030a50edbc49c9580f88f01eef2b043baad1c6200672c39643c0efe
+SHA512: 30a5c0752010c3eca78f2fb7015e3347a32e08cde7bd2e50436a57a989394268c279f634cd5541f6c75b9b393c3f87cbb2798cd3b22e21744f976f98ba2184ad
+Homepage: https://sourceware.org/lvm2/
+Description: Linux Kernel Device Mapper userspace library
+ The Linux Kernel Device Mapper is the LVM (Linux Logical Volume Management)
+ Team's implementation of a minimalistic kernel-space driver that handles
+ volume management, while keeping knowledge of the underlying device layout
+ in user-space.  This makes it useful for not only LVM, but software raid,
+ and other drivers that create "virtual" block devices.
+ .
+ This package contains the (user-space) shared library for accessing the
+ device-mapper; it allows usage of the device-mapper through a clean,
+ consistent interface (as opposed to through kernel ioctls).
+
+Package: libedit2
+Architecture: amd64
+Version: 3.1-20230828-1build1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libedit
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: LLVM Packaging Team <pkg-llvm-team@lists.alioth.debian.org>
+Installed-Size: 258
+Depends: libbsd0 (>= 0.1.3), libc6 (>= 2.38), libtinfo6 (>= 6)
+Replaces: libedit-dev (<< 3.1-20180525-2~)
+Filename: ./libedit2_3.1-20230828-1build1_amd64.deb
+Size: 97586
+MD5sum: 0e986df377d8bbba12369a7c824f816a
+SHA1: ec7886bdbc2cf28e5ea3f42f2c6d4eabfc05ef0b
+SHA256: 3afbc8ddf835049dd4d88275b9d13680e4c4cdd59e191cbd63424152cc08e00e
+SHA512: d51ecf16c34fdbaa3009b19fab69783d7915de8ecd2c84ada6ebf5f16e6080e70e40d0156dbe761def7c0f7e0f3e00b2a490120f9cf4d892e95354b787f37278
+Homepage: https://www.thrysoee.dk/editline/
+Description: BSD editline and history libraries
+ Command line editor library provides generic line editing,
+ history, and tokenization functions.
+ .
+ It slightly resembles GNU readline.
+
+Package: libefiboot1t64
+Architecture: amd64
+Version: 38-3.1build1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: efivar
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian UEFI Maintainers <debian-efi@lists.debian.org>
+Installed-Size: 118
+Provides: libefiboot1 (= 38-3.1build1)
+Depends: libc6 (>= 2.38), libefivar1t64 (>= 38)
+Breaks: libefiboot1 (<< 38-3.1build1)
+Replaces: libefiboot1
+Filename: ./libefiboot1t64_38-3.1build1_amd64.deb
+Size: 40570
+MD5sum: cde245bceb0a5685b611f2074b8a65e9
+SHA1: 3d43af93cc6e90dbb0cb4049bb8972ad0604508a
+SHA256: 1165b281b19cd37fa44ac19f777006b9b20b26566d7f3d7c6cdb9617a45f18a0
+SHA512: 4eb6d5270dbf682d038d246e3a9840eee294cde6a781ed0edeffc71123a8360c6b035c9d382e06f80264cfd0fff9c9627b361df1e90cac067fbe14f1efab3f89
+Homepage: https://github.com/rhinstaller/efivar
+Description: Library to manage UEFI variables
+ Library to allow for the manipulation of UEFI variables related to booting.
+
+Package: libefivar1t64
+Architecture: amd64
+Version: 38-3.1build1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: efivar
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian UEFI Maintainers <debian-efi@lists.debian.org>
+Installed-Size: 214
+Provides: libefivar1 (= 38-3.1build1)
+Depends: libc6 (>= 2.38)
+Breaks: libefivar1 (<< 38-3.1build1)
+Replaces: libefivar1
+Filename: ./libefivar1t64_38-3.1build1_amd64.deb
+Size: 57784
+MD5sum: 468dc6a2a1cd999464427f952eb0d603
+SHA1: 0a0ddc17c1992c74eddedafb075cf05dcfcbbc7b
+SHA256: e0e9f13e133de21b52fc2231e09102f01ed54f3530c8813a52bc9ce66744bc50
+SHA512: 3043ba028f175ed5482e77128777677d97fc99924c76224e3a0ab4b6e52439cbe11ed03b29beba3a826d681b1edc970e3c12c0e1562add4ee049ef46f1a3eb3a
+Homepage: https://github.com/rhinstaller/efivar
+Description: Library to manage UEFI variables
+ Library to allow for the simple manipulation of UEFI variables.
+
+Package: libelf1t64
+Architecture: amd64
+Version: 0.190-1.1ubuntu0.2
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: elfutils
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Elfutils Maintainers <debian-gcc@lists.debian.org>
+Installed-Size: 204
+Provides: libelf1 (= 0.190-1.1ubuntu0.2)
+Depends: libc6 (>= 2.38), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)
+Breaks: libelf1 (<< 0.190-1.1ubuntu0.2)
+Replaces: libelf1
+Filename: ./libelf1t64_0.190-1.1ubuntu0.2_amd64.deb
+Size: 58042
+MD5sum: d8273cf28ea711832adf1cffbd3fa8a9
+SHA1: 4146e5d6809b2c6a2d2fe433def834c7cc76d306
+SHA256: 5c801e4dcaa377b8d122f55551d9a1b846c75f126608ab053636c1472b44a008
+SHA512: 0f841242fab6c1bd1fa3354c2f70628cbfa77ea620717ec7a72aeb1ac44da80f953943bfc6bfdc93c34a6a9dd9b8f2d8cceb7be1b8e2cc5094b2aa6b86f013f3
+Homepage: https://sourceware.org/elfutils/
+Description: library to read and write ELF files
+ The libelf1t64 package provides a shared library which allows reading and
+ writing ELF files on a high level.  Third party programs depend on
+ this package to read internals of ELF files.  The programs of the
+ elfutils package use it also to generate new ELF files.
+ .
+ This library is part of elfutils.
+
+Package: libexpat1
+Architecture: amd64
+Version: 2.6.1-2ubuntu0.8
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: expat
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 426
+Depends: libc6 (>= 2.38)
+Filename: ./libexpat1_2.6.1-2ubuntu0.8_amd64.deb
+Size: 102890
+MD5sum: edf070c37f748c970638972e6f7e47fb
+SHA1: 7817f705d238c25dc4919e3e82cba02880809f94
+SHA256: 2f602b6436fc3364c17cdc185c9108f8a7ed223577966bac300a4dc3a2291417
+SHA512: 0ca0f9a3d0aeb543593418ee27f949b16b12bf5e5ab8992006d892b2f36494db870954b91c78852d26fd9facc837d5ed1a0b5a7b81abc33a253572e56268c118
+Homepage: https://libexpat.github.io/
+Description: XML parsing C library - runtime library
+ This package contains the runtime, shared library of expat, the C
+ library for parsing XML. Expat is a stream-oriented parser in
+ which an application registers handlers for things the parser
+ might find in the XML document (like start tags).
+
+Package: libfdisk1
+Architecture: amd64
+Version: 2.39.3-9ubuntu6.7
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: util-linux
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: util-linux packagers <util-linux@packages.debian.org>
+Installed-Size: 407
+Depends: libblkid1 (>= 2.24.2), libc6 (>= 2.38), libuuid1 (>= 2.16)
+Filename: ./libfdisk1_2.39.3-9ubuntu6.7_amd64.deb
+Size: 146354
+MD5sum: 7e030c489504628777870d59e685ce19
+SHA1: 7f319611d5ac2a7e6897f5fbc67ba6e7fb3f3c2c
+SHA256: 714f0511f9eb0205da91f368fff37466369f2ee4cdded5707befac3466a2a3c6
+SHA512: d5cc4f2a08c2d597c0d74e7d525a761630ec4e5df73d13d5aa4ccb1632031a5425ddb96869e73c969d49186d7a18c182e58c516ab74d46f0e87b7dc27a3a9ddb
+Homepage: https://www.kernel.org/pub/linux/utils/util-linux/
+Description: fdisk partitioning library
+ The libfdisk library is used for manipulating partition tables. It is
+ the core of the fdisk, cfdisk, and sfdisk tools.
+
+Package: libfido2-1
+Architecture: amd64
+Version: 1.14.0-1build3
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libfido2
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Authentication Maintainers <pkg-auth-maintainers@lists.alioth.debian.org>
+Installed-Size: 242
+Depends: libc6 (>= 2.38), libcbor0.10 (>= 0.10.2), libssl3t64 (>= 3.0.0), libudev1 (>= 183), zlib1g (>= 1:1.1.4)
+Filename: ./libfido2-1_1.14.0-1build3_amd64.deb
+Size: 83526
+MD5sum: c5f0b0a71d65c640088a163cb1067385
+SHA1: 223f1d77f72baeeba8d221b6c0fbc1b6521ca82b
+SHA256: 1dfed970b870e3c949b983f2bcc28e33e1a1207c6cf5a60ee2cb226bb02b1da7
+SHA512: 611cd9d19cef5560c1ab92b77b55f9649ac682deba9df1dbbe1ba4be469a2b6cb2d30a53cc52481ed45131dd1c8c76882d89654b448a96f1c029f8961db7e33c
+Homepage: https://developers.yubico.com/libfido2/
+Description: library for generating and verifying FIDO 2.0 objects
+ A library for communicating with a FIDO device over USB or NFC, and for
+ verifying attestation and assertion signatures. FIDO U2F (CTAP 1) and FIDO
+ 2.0 (CTAP 2) are supported.
+ .
+ This package contains the library.
+
+Package: libfreetype6
+Architecture: amd64
+Version: 2.13.2+dfsg-1ubuntu0.2
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: freetype
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Hugh McMaster <hmc@debian.org>
+Installed-Size: 875
+Depends: libbrotli1 (>= 0.6.0), libbz2-1.0, libc6 (>= 2.33), libpng16-16t64 (>= 1.6.2), zlib1g (>= 1:1.1.4)
+Filename: ./libfreetype6_2.13.2+dfsg-1ubuntu0.2_amd64.deb
+Size: 402610
+MD5sum: bdbcd7391ffe9cca0ecd8a370b06be0d
+SHA1: 2bf3625660b729603fc13dbb4534babc6010f631
+SHA256: 8c6d3bac5a6197fa2f48b2d56f04f3ffecaa7082eeab91b0939f97a40adc88a6
+SHA512: d13e65babe0132d36925ba839fec1e02da88cdccb64311b1fcbc7a92c3e5331c385d4324a28cc4b4eba7223691841a3ba679f29a802a3abc1f9d3ee98f698be6
+Homepage: https://freetype.org
+Description: FreeType 2 font engine, shared library files
+ The FreeType project is a team of volunteers who develop free,
+ portable and high-quality software solutions for digital typography.
+ They specifically target embedded systems and focus on providing small,
+ efficient and ubiquitous products.
+ .
+ The FreeType 2 library is their new software font engine.  It has been
+ designed to provide the following important features:
+  * A universal and simple API to manage font files
+  * Support for several font formats through loadable modules
+  * High-quality anti-aliasing
+  * High portability & performance
+ .
+ Supported font formats include:
+  * TrueType files (.ttf) and collections (.ttc)
+  * Type 1 font files both in ASCII (.pfa) or binary (.pfb) format
+  * Type 1 Multiple Master fonts.  The FreeType 2 API also provides
+    routines to manage design instances easily
+  * Type 1 CID-keyed fonts
+  * OpenType/CFF (.otf) fonts
+  * CFF/Type 2 fonts
+  * Adobe CEF fonts (.cef), used to embed fonts in SVG documents with
+    the Adobe SVG viewer plugin.
+  * Windows FNT/FON bitmap fonts
+ .
+ This package contains the files needed to run programs that use the
+ FreeType 2 library.
+
+Package: libfuse3-3
+Architecture: amd64
+Version: 3.14.0-5build1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: fuse3
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 287
+Depends: libc6 (>= 2.38)
+Suggests: fuse3
+Filename: ./libfuse3-3_3.14.0-5build1_amd64.deb
+Size: 83124
+MD5sum: c759a0a6fa385509d93ff7ff6a6bb586
+SHA1: 13237bed679563f08856946ddf7211e949e1dc22
+SHA256: 3042159c6d7d4dcb3df9d49cd21e49ecb57f4ba8c4153a72102f512a4fc534a2
+SHA512: e79e7ab91d4ebd3ee35dfaa7b54d1649c2be4a7fd6876b6b18e764de1049e412dc20e52a032596cfc7a5335063c091e16397e2a1d7e795b5c6b0788a1372b544
+Homepage: https://github.com/libfuse/libfuse/wiki
+Description: Filesystem in Userspace (library) (3.x version)
+ Filesystem in Userspace (FUSE) is a simple interface for userspace programs to
+ export a virtual filesystem to the Linux kernel. It also aims to provide a
+ secure method for non privileged users to create and mount their own filesystem
+ implementations.
+ .
+ This package contains the shared library.
+
+Package: libglib2.0-0t64
+Architecture: amd64
+Version: 2.80.0-6ubuntu3.10
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: glib2.0
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
+Installed-Size: 4195
+Provides: libgio-2.0-0 (= 2.80.0-6ubuntu3.10), libglib-2.0-0 (= 2.80.0-6ubuntu3.10), libglib2.0-0 (= 2.80.0-6ubuntu3.10), libgmodule-2.0-0 (= 2.80.0-6ubuntu3.10), libgobject-2.0-0 (= 2.80.0-6ubuntu3.10), libgthread-2.0-0 (= 2.80.0-6ubuntu3.10)
+Depends: libc6 (>= 2.38), libffi8 (>= 3.4), libmount1 (>= 2.26.2), libpcre2-8-0 (>= 10.22), libselinux1 (>= 3.1~), zlib1g (>= 1:1.2.2)
+Recommends: libglib2.0-data, shared-mime-info, xdg-user-dirs
+Suggests: low-memory-monitor
+Breaks: glib-networking-tests (<< 2.70.0~), gnome-keyring (<< 40.0-3~), gnome-shell (<< 46.0-0ubuntu5.1~), libedataserver-1.2-26 (<< 3.44.3-2~), libgladeui-2-6 (<< 3.22.2), libglib2.0-0 (<< 2.80.0-6ubuntu3~), libsoup2.4-tests (<< 2.72.0-3~)
+Replaces: libglib2.0-0 (<< 2.80.0-6ubuntu3~)
+Filename: ./libglib2.0-0t64_2.80.0-6ubuntu3.10_amd64.deb
+Size: 1547558
+MD5sum: ffebb5fc0f6774100dd1d394dfcdccb1
+SHA1: 320c1c56f33d99103beaa0436ba36eba9076f912
+SHA256: ff1b650f655b36dfe202fdbae6bb02b363c7257b6dd23e4f95ab61f716190df3
+SHA512: f0400d88ea16f094486247a9ec58dff5418fbd459e1802d3a4958a87874ef7ab427e8532dc939fcb2f829fa14a039ab945af2bd072c645703426fca446d1defd
+Homepage: https://wiki.gnome.org/Projects/GLib
+Description: GLib library of C routines
+ GLib is a library containing many useful C routines for things such
+ as trees, hashes, lists, and strings.  It is a useful general-purpose
+ C library used by projects such as GTK+, GIMP, and GNOME.
+ .
+ This package contains the shared libraries.
+
+Package: libgssapi-krb5-2
+Architecture: amd64
+Version: 1.20.1-6ubuntu2.12
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: krb5
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Sam Hartman <hartmans@debian.org>
+Installed-Size: 427
+Depends: libkrb5-3 (= 1.20.1-6ubuntu2.12), libc6 (>= 2.38), libcom-err2 (>= 1.43.9), libk5crypto3 (>= 1.20), libkrb5support0 (= 1.20.1-6ubuntu2.12)
+Suggests: krb5-doc, krb5-user
+Breaks: moonshot-gss-eap (<= 1.0)
+Filename: ./libgssapi-krb5-2_1.20.1-6ubuntu2.12_amd64.deb
+Size: 142820
+MD5sum: 665fe81a2c27e78dc8267377f2cb6373
+SHA1: 8ab6325bd5f9b7799b5aa7db18d4de57b1146c96
+SHA256: c55fd903e1906f38fc9ccf7ecc4f1f38c72a9a417ae2a4642cdcbfd53b3b7677
+SHA512: 3208d82d10c97029227f6c5a43a7fb1cdc7cb973d27fbc3c23fa4eabe4e4f3ece4972fd3f92e6b376d61a94b1638c9b82f42ced9b6665d36541d478a571eb0e3
+Homepage: https://web.mit.edu/kerberos/
+Description: MIT Kerberos runtime libraries - krb5 GSS-API Mechanism
+ Kerberos is a system for authenticating users and services on a network.
+ Kerberos is a trusted third-party service.  That means that there is a
+ third party (the Kerberos server) that is trusted by all the entities on
+ the network (users and services, usually called "principals").
+ .
+ This is the MIT reference implementation of Kerberos V5.
+ .
+ This package contains the runtime library for the MIT Kerberos
+ implementation of GSS-API used by applications and Kerberos clients.
+
+Package: libicu74
+Architecture: amd64
+Version: 74.2-1ubuntu3.2
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: icu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 35919
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 13.1)
+Breaks: libiculx63 (<< 63.1-5), openttd (<< 1.8.0-2~)
+Replaces: libiculx63 (<< 63.1-5)
+Filename: ./libicu74_74.2-1ubuntu3.2_amd64.deb
+Size: 10860780
+MD5sum: 7a7d27a373d7616ea4958ae08ee4baf5
+SHA1: 278b3705e9251a321bbcf6e7d14604f1bed82dc7
+SHA256: 1a4465788cd7b4dc9ebb48d1111794c00d3404c3a25c4b899c909258f95e1f8b
+SHA512: 20ec786fec774d737ff8d70944666c6481ba804ee7305abd44ce5467d91108dfa9f6187e0c15287419d7f957e03b89cd025d59554b9840bd13e1eee436eea6d8
+Homepage: https://icu.unicode.org/
+Description: International Components for Unicode
+ ICU is a C++ and C library that provides robust and full-featured
+ Unicode and locale support.  This package contains the runtime
+ libraries for ICU.
+
+Package: libinih1
+Architecture: amd64
+Version: 55-1ubuntu2
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libinih
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Yangfl <mmyangfl@gmail.com>
+Installed-Size: 30
+Depends: libc6 (>= 2.4)
+Filename: ./libinih1_55-1ubuntu2_amd64.deb
+Size: 7062
+MD5sum: ccb71c6f9bfe2968a6c548adf45ab7fb
+SHA1: 6b21364e11bf6d19f1c2bf2e056b484649f9f4a7
+SHA256: 7afede2f1279e0c22ffec5d682de3a1f72bc3bea337a1bb94fe7006a840d1a9f
+SHA512: 1b51c1e86dd65e999761494dfa99514636ffbd496231eaa0d545d68b566abcb94884ff3b9bee59fd438787a7e8420dd7b915bc1753a65fc1f02acdb3d710984b
+Homepage: https://github.com/benhoyt/inih
+Description: simple .INI file parser
+ inih (INI Not Invented Here) is a simple .INI file parser written in C.
+ It's only a couple of pages of code, and it was designed to be small and
+ simple, so it's good for embedded systems. It's also more or less
+ compatible with Python's ConfigParser style of .INI files, including
+ RFC 822-style multi-line syntax and name: value entries.
+
+Package: libjson-c5
+Architecture: amd64
+Version: 0.17-1build1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: json-c
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Nicolas Mora <babelouest@debian.org>
+Installed-Size: 101
+Depends: libc6 (>= 2.38)
+Filename: ./libjson-c5_0.17-1build1_amd64.deb
+Size: 35340
+MD5sum: 63671bef505df17530fda4a4d5b4649e
+SHA1: 069f16cb55a49374af57326cc423f79d213f9c65
+SHA256: 3ac608d78e9e981e14ba7ceb141a46e3dd3ae8d6dbb3a7ecafd2698fe9930584
+SHA512: 8e5cde741b12c06e640eae932f12924649f8838436f9473f2cc721b671829bfc6f555852902ac456c340ee34722a8b98f1f2ed0768961ee880641d3f930cdb3d
+Homepage: https://github.com/json-c/json-c/wiki
+Description: JSON manipulation library - shared library
+ This library allows you to easily construct JSON objects in C,
+ output them as JSON formatted strings and parse JSON formatted
+ strings back into the C representation of JSON objects.
+
+Package: libk5crypto3
+Architecture: amd64
+Version: 1.20.1-6ubuntu2.12
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: krb5
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Sam Hartman <hartmans@debian.org>
+Installed-Size: 259
+Depends: libc6 (>= 2.38), libkrb5support0 (= 1.20.1-6ubuntu2.12)
+Suggests: krb5-doc, krb5-user
+Breaks: libgssapi-krb5-2 (<= 1.18~), libkrb5-3 (<= 1.18~)
+Filename: ./libk5crypto3_1.20.1-6ubuntu2.12_amd64.deb
+Size: 81932
+MD5sum: 25c55f75f580158e68f72ca8112f84cd
+SHA1: 302f15b84da6cfd88e9c618219726cca66840ee6
+SHA256: 418e89e180a4869997c1e67c3a60c0288e47ff2c86da64a48acc6a2ae87a1622
+SHA512: d6dc3618f080aa22568e5e40abaf449f62eb19c87f338e87f8ae25b8362c534e42e5291b5455ecb806c2c21f84d85994712f1147a66ceceb8661b4452779da88
+Homepage: https://web.mit.edu/kerberos/
+Description: MIT Kerberos runtime libraries - Crypto Library
+ Kerberos is a system for authenticating users and services on a network.
+ Kerberos is a trusted third-party service.  That means that there is a
+ third party (the Kerberos server) that is trusted by all the entities on
+ the network (users and services, usually called "principals").
+ .
+ This is the MIT reference implementation of Kerberos V5.
+ .
+ This package contains the runtime cryptography libraries used by
+ applications and Kerberos clients.
+
+Package: libkeyutils1
+Architecture: amd64
+Version: 1.6.3-3build1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: keyutils
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Christian Kastner <ckk@debian.org>
+Installed-Size: 41
+Depends: libc6 (>= 2.7)
+Filename: ./libkeyutils1_1.6.3-3build1_amd64.deb
+Size: 9490
+MD5sum: 585995655f42aededf50f899b81f20d7
+SHA1: 39f3b12474b5d30823a7413064b6b55939721b12
+SHA256: 0679f198b0128179e46cdf956fb2022c23c758664c00bc8efa0382d509683a8a
+SHA512: 953c8b38e4b503a91ba998ece404bf32091362ee7fe9b237d35f6a0ae4db02e62204101738f12394c1d9946d02e01c28830dd54f2697e29ea71e7cd16ee9ceaf
+Homepage: https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git
+Description: Linux Key Management Utilities (library)
+ Keyutils is a set of utilities for managing the key retention facility in the
+ kernel, which can be used by filesystems, block devices and more to gain and
+ retain the authorization and encryption keys required to perform secure
+ operations.
+ .
+ This package provides a wrapper library for the key management facility system
+ calls.
+
+Package: libkmod2
+Architecture: amd64
+Version: 31+20240202-2ubuntu7.2
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: kmod
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Marco d'Itri <md@linux.it>
+Installed-Size: 144
+Depends: libc6 (>= 2.38), liblzma5 (>= 5.4.5-0.2), libssl3t64 (>= 3.0.0), libzstd1 (>= 1.5.5)
+Filename: ./libkmod2_31+20240202-2ubuntu7.2_amd64.deb
+Size: 51830
+MD5sum: d8713fbc3953b9cc4ddf3eb9c02cdda5
+SHA1: 6c2cd56f66afec0cef260169a31b832b27e7c6d5
+SHA256: a9cbdc424bc0a5c8af3d6445488a48de76df5ff4d76b7dab8aaf88f712358bbc
+SHA512: 6c11e5b68174d8496feb833e1ddae95c374f8712f206c3a468dc345f5d9badf85ff84cd209b685f69f360c236dcbdd26528e0fa876ad40714eb3c9886e881d9a
+Description: libkmod shared library
+ This library provides an API for insertion, removal, configuration and
+ listing of kernel modules.
+
+Package: libkrb5-3
+Architecture: amd64
+Version: 1.20.1-6ubuntu2.12
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: krb5
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Sam Hartman <hartmans@debian.org>
+Installed-Size: 1016
+Depends: libkrb5support0 (= 1.20.1-6ubuntu2.12), libc6 (>= 2.38), libcom-err2 (>= 1.43.9), libk5crypto3 (>= 1.20), libkeyutils1 (>= 1.5.9), libssl3t64 (>= 3.0.0)
+Recommends: krb5-locales
+Suggests: krb5-doc, krb5-user
+Breaks: libapache2-mod-auth-kerb (<= 5.4-2.4), libsmbclient (<= 2:3.6.1-2), sssd (<= 1.2.1-4.3)
+Filename: ./libkrb5-3_1.20.1-6ubuntu2.12_amd64.deb
+Size: 347734
+MD5sum: 7696aeb7a350deca17049fb805740b45
+SHA1: b4f5e7538b81adca2c845556efa6aef9b291f8da
+SHA256: 54b88e9bb6a98d6f4792948d6d87a1fdcfbcfef2b98498b59d71208c3cdf2c66
+SHA512: b178426cc20a210ea5d9993e62bb8ab62cd4b3837906ca9fd3b972f01f1065bbd45403dc5c7f5498093eaebee0b947aaee007af2edd695c8d04a5f6b59b09519
+Homepage: https://web.mit.edu/kerberos/
+Description: MIT Kerberos runtime libraries
+ Kerberos is a system for authenticating users and services on a network.
+ Kerberos is a trusted third-party service.  That means that there is a
+ third party (the Kerberos server) that is trusted by all the entities on
+ the network (users and services, usually called "principals").
+ .
+ This is the MIT reference implementation of Kerberos V5.
+ .
+ This package contains the runtime library for the main Kerberos v5 API
+ used by applications and Kerberos clients.
+
+Package: libkrb5support0
+Architecture: amd64
+Version: 1.20.1-6ubuntu2.12
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: krb5
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Sam Hartman <hartmans@debian.org>
+Installed-Size: 134
+Depends: libc6 (>= 2.38)
+Breaks: krb5-admin-server (<< 1.20.1-4~), krb5-kdc (<< 1.20.1-4~), krb5-pkinit (<< 1.20.1-4~), krb5-user (<< 1.20.1-4~), libgssapi-krb5-2 (<< 1.20), libk5crypto3 (<< 1.20.1-4~), libkadm5clnt-mit9 (<< 1.13~alpha1-1), libkadm5srv-mit12 (<< 1.20.1-4~), libkadm5srv-mit9 (<< 1.13~alpha1-1), libkdb5-10t64 (<< 1.20.1-4~), libkdb5-8 (<< 1.16), libkrb5-3 (<< 1.20.1-4~)
+Filename: ./libkrb5support0_1.20.1-6ubuntu2.12_amd64.deb
+Size: 35984
+MD5sum: 4cbdd90c6482c5a3770cfad37514034b
+SHA1: 045b746f874c4c7ad123331e8487e9f7a66dea0d
+SHA256: f13093e6ef78a4af392ae67106a329783b2703fa51b5b32d25f7ec335fc15f76
+SHA512: 1a36232f0dcfcd6e9dcd725f2571f4430bee39f0a67906eb177ec3f2861eb5a1e32f955a8a47ac89cc01e82d895f8d19aab63d1cb9084097c80867e3284671b8
+Homepage: https://web.mit.edu/kerberos/
+Description: MIT Kerberos runtime libraries - Support library
+ Kerberos is a system for authenticating users and services on a network.
+ Kerberos is a trusted third-party service.  That means that there is a
+ third party (the Kerberos server) that is trusted by all the entities on
+ the network (users and services, usually called "principals").
+ .
+ This is the MIT reference implementation of Kerberos V5.
+ .
+ This package contains an internal runtime support library used by other
+ Kerberos libraries.
+
+Package: liblvm2cmd2.03
+Architecture: amd64
+Version: 2.03.16-3ubuntu3.2
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: lvm2
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian LVM Team <team+lvm@tracker.debian.org>
+Installed-Size: 3045
+Depends: libaio1t64 (>= 0.3.93), libblkid1 (>= 2.24.2), libc6 (>= 2.38), libdevmapper-event1.02.1 (>= 2:1.02.74), libselinux1 (>= 3.1~), libsystemd0 (>= 233), libudev1 (>= 183), dmeventd
+Filename: ./liblvm2cmd2.03_2.03.16-3ubuntu3.2_amd64.deb
+Size: 796600
+MD5sum: 89cc220dcdcdf2596cc6b9ac4d393612
+SHA1: 1b47fb045a49c26cbc939e7c24ba947164e43209
+SHA256: d527e11d027f8413b1534556c0e78ce4a5a29583a57b2af37a8c32b84ba4e39b
+SHA512: a2ef20e30dd207d3516c9df533e2031ec70117ebe056247397a6b679c89131a0ff88a5794982062f24efa32c8de0acafe9c4900ff02f849c443122d0ec7a67c4
+Homepage: https://sourceware.org/lvm2/
+Description: LVM2 command library
+ This package contains the lvm2cmd shared library.
+
+Package: libmnl0
+Architecture: amd64
+Version: 1.0.5-2build1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libmnl
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Netfilter Packaging Team <pkg-netfilter-team@lists.alioth.debian.org>
+Installed-Size: 46
+Depends: libc6 (>= 2.14)
+Filename: ./libmnl0_1.0.5-2build1_amd64.deb
+Size: 12272
+MD5sum: 33e697229fc1748767cbaee984e5807f
+SHA1: c33cae2dc2850433a7e46ce6e24010862d121552
+SHA256: 5170658bf0eaf54a8c7d53061ca6b47a6cf33a83543a75fa521de7046cb7197a
+SHA512: 8a99f81eb312ea6c7baf5586e8d81acff9b5bfc08ac68c689baeaef74750bbc6017542f39a5cc96e395355e6d7c4e4b21290af42ffc6917c6944e08a133b994a
+Homepage: https://netfilter.org/projects/libmnl/
+Description: minimalistic Netlink communication library
+ libmnl is a minimalistic user-space library oriented to Netlink developers.
+ There are a lot of common tasks in parsing, validating, constructing of
+ both the Netlink header and TLVs that are repetitive and easy to get wrong.
+ This library aims to provide simple helpers that allows you to re-use code
+ and to avoid re-inventing the wheel.
+ .
+ The main features of this library are:
+ .
+ Small: the shared library requires around 30KB for an x86-based computer.
+ .
+ Simple: this library avoids complexity and elaborated abstractions that
+ tend to hide Netlink details.
+ .
+ Easy to use: the library simplifies the work for Netlink-wise developers.
+ It provides functions to make socket handling, message building,
+ validating, parsing and sequence tracking, easier.
+ .
+ Easy to re-use: you can use the library to build your own abstraction
+ layer on top of this library.
+ .
+ Decoupling: the interdependency of the main bricks that compose the
+ library is reduced, i.e. the library provides many helpers, but the
+ programmer is not forced to use them.
+ .
+ This package contains the shared libraries needed to run programs that use
+ the minimalistic Netlink communication library.
+
+Package: libmount1
+Architecture: amd64
+Version: 2.39.3-9ubuntu6.7
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: util-linux
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: util-linux packagers <util-linux@packages.debian.org>
+Installed-Size: 368
+Depends: libblkid1 (>= 2.17.2), libc6 (>= 2.38), libselinux1 (>= 3.1~)
+Suggests: cryptsetup-bin
+Filename: ./libmount1_2.39.3-9ubuntu6.7_amd64.deb
+Size: 134208
+MD5sum: d0cc82549e3a5e51ed2bec7610ce1d54
+SHA1: 2d0bc8fff5f8876f28e0098fc866a64c979c743b
+SHA256: ba2d9375c6464167172a07578e89ab7487ce2cfa8159a2fdae664563990bf47b
+SHA512: da72b61711635ab24a307af8f872e2910b76892da6a441abee6a327fc27767d936fdf6d64723eda14fa1144a0ed3149c5229f08227c06d318a4711348e392adc
+Homepage: https://www.kernel.org/pub/linux/utils/util-linux/
+Description: device mounting library
+ This device mounting library is used by mount and umount helpers.
+
+Package: libnetplan1
+Architecture: amd64
+Version: 1.1.2-8ubuntu1~24.04.3
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: netplan.io
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Networking Team <team+networking@tracker.debian.org>
+Installed-Size: 377
+Depends: libc6 (>= 2.38), libglib2.0-0t64 (>= 2.75.3), libuuid1 (>= 2.16), libyaml-0-2
+Filename: ./libnetplan1_1.1.2-8ubuntu1~24.04.3_amd64.deb
+Size: 133320
+MD5sum: d29398337f3717e55ff2e62fa0be055f
+SHA1: 8568f70ad957e891bd26e40f0fb1a8978d25341a
+SHA256: bd089ac3bb276e6a2897d48cf929a4a635c3d9f7e0c9164869ba0e8d6bf3e091
+SHA512: 4ce313c2b891ddcec24c749a96ee3569f04b23cb16a937de0a5379c7045a99a2f6c0273597a884b9fcb9c4536535ad2c1c22de67907f4a6d4acf1718d46bb079
+Homepage: https://netplan.io/
+Description: Declarative network configuration runtime library
+ Netplan reads YAML network configuration files which are written
+ by administrators, installers, cloud image instantiations, or other OS
+ deployments. During early boot it then generates backend specific
+ configuration files in /run to hand off control of devices to a particular
+ networking daemon.
+ .
+ Currently supported backends are networkd and NetworkManager.
+ .
+ This package contains the necessary runtime library files.
+
+Package: libnuma1
+Architecture: amd64
+Version: 2.0.18-1ubuntu0.24.04.1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: numactl
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Ian Wienand <ianw@debian.org>
+Installed-Size: 72
+Depends: libc6 (>= 2.38)
+Filename: ./libnuma1_2.0.18-1ubuntu0.24.04.1_amd64.deb
+Size: 23396
+MD5sum: 281c7224a70e9538b1fba83fc045bf4c
+SHA1: c43f189f555707850c8777c78574b4f0c44a2807
+SHA256: f333b8edf6f0b705c19f2a67008194df66f7aab0fa2350dc98510569a033ff29
+SHA512: 5267ffb335d90869a13df672a371e2a36c42050d9de3bbeb09079910527a1c1672c595c3011394496de0ef1ea5dc576b19794c4577634793d9e9e0e29ead044e
+Homepage: https://github.com/numactl/numactl
+Description: Libraries for controlling NUMA policy
+ Library to control specific NUMA (Non-Uniform Memory Architecture)
+ scheduling or memory placement policies.
+
+Package: libpng16-16t64
+Architecture: amd64
+Version: 1.6.43-5ubuntu0.7
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libpng1.6
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Maintainers of libpng1.6 packages <libpng1.6@packages.debian.org>
+Installed-Size: 331
+Provides: libpng16-16 (= 1.6.43-5ubuntu0.7)
+Depends: libc6 (>= 2.29), zlib1g (>= 1:1.2.3.4)
+Breaks: libpng16-16 (<< 1.6.43-5ubuntu0.7)
+Replaces: libpng16-16
+Filename: ./libpng16-16t64_1.6.43-5ubuntu0.7_amd64.deb
+Size: 188998
+MD5sum: 36add378386243f2960d8e09d1d760f0
+SHA1: 3470cca59782f2865d19b808f4183534694860ed
+SHA256: 863d6abb089b2820ceba98e6b18f06eaacc55f9b05827001e7b4021a9a7b246c
+SHA512: 32be44a0dc5c4233452c869acc28f75efcac2135bc0f4bcfa1c6f7390d87b440f4498199e1242ca65827f28e812510cc133c6f504a385830b0f0781bd99e5951
+Homepage: http://libpng.org/pub/png/libpng.html
+Description: PNG library - runtime (version 1.6)
+ libpng is a library implementing an interface for reading and writing
+ PNG (Portable Network Graphics) format files.
+ .
+ This package contains the runtime library files needed to run software
+ using libpng.
+
+Package: libpython3-stdlib
+Architecture: amd64
+Version: 3.12.3-0ubuntu2.1
+Multi-Arch: same
+Priority: optional
+Section: python
+Source: python3-defaults
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 27
+Depends: libpython3.12-stdlib (>= 3.12.3-0~)
+Filename: ./libpython3-stdlib_3.12.3-0ubuntu2.1_amd64.deb
+Size: 10080
+MD5sum: fbbb48b6f6ac5abc1f9b351a72f471cc
+SHA1: 30ed8e91c13a5a20c9930b3bdb7644e750dd7fcb
+SHA256: 57ebb378c59d2f9ef479bee0abc933c560878cc10e2c3af8e05d6fdb2ed63da4
+SHA512: edd36d5b1f9a4dbd5a97847c10c6128b80cc24be104b27f68ae48d8de3a8e54184cc63bdf776171eb5d25efc01b9c30398c9aed6add6de772189be7fc943aa4c
+Homepage: https://www.python.org/
+Description: interactive high-level object-oriented language (default python3 version)
+ This package contains the majority of the standard library for the Python
+ language (default python3 version).
+ .
+ This package is a dependency package, which depends on Debian's default
+ Python 3 version's standard library (currently v3.12).
+
+Package: libpython3.12-minimal
+Architecture: amd64
+Version: 3.12.3-1ubuntu0.18
+Multi-Arch: same
+Priority: optional
+Section: python
+Source: python3.12
+Maintainer: Ubuntu Core Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 5186
+Depends: libc6 (>= 2.14), libssl3t64 (>= 3.0.0)
+Recommends: libpython3.12-stdlib
+Conflicts: binfmt-support (<< 1.1.2)
+Filename: ./libpython3.12-minimal_3.12.3-1ubuntu0.18_amd64.deb
+Size: 840094
+MD5sum: 277b1ede80e254997ab9b7c35b3b4f20
+SHA1: 52a7597b48cfa50622c3c830cd2b8f8a763d5c7b
+SHA256: d79b8b27a0c92f47658ee72dd5c120063dba237c7d2e54c3748496ec867b17db
+SHA512: f3a8d50caf54c1cd8a53d07dc75fb2339f7828999099880cb03d46686874aa47d229844b6311936b38bf84805d830808810b4aceed08d56984eb415e4eee63df
+Description: Minimal subset of the Python language (version 3.12)
+ This package contains some essential modules. It is normally not
+ used on it's own, but as a dependency of python3.12-minimal.
+
+Package: libpython3.12-stdlib
+Architecture: amd64
+Version: 3.12.3-1ubuntu0.18
+Multi-Arch: same
+Priority: optional
+Section: python
+Source: python3.12
+Maintainer: Ubuntu Core Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 9035
+Depends: libpython3.12-minimal (= 3.12.3-1ubuntu0.18), media-types | mime-support, netbase, tzdata, libbz2-1.0, libc6 (>= 2.38), libcrypt1 (>= 1:4.1.0), libdb5.3t64, libffi8 (>= 3.4), liblzma5 (>= 5.1.1alpha+20120614), libncursesw6 (>= 6.1), libreadline8t64 (>= 7.0~beta), libsqlite3-0 (>= 3.36.0), libtinfo6 (>= 6)
+Breaks: libpython3.12-testsuite (<< 3.12.0-3~), python3-gdbm (<< 3.9.9-1~)
+Replaces: libpython3.12-testsuite (<< 3.12.0-3~), python3-gdbm (<< 3.9.9-1~)
+Filename: ./libpython3.12-stdlib_3.12.3-1ubuntu0.18_amd64.deb
+Size: 2070686
+MD5sum: c5289890538f0d921a566defd12ca118
+SHA1: 326999f3e34d7b4938bad17b665bc7148cc84213
+SHA256: 25749b7d11d40a3ee0b0acb8d6def294e9cdf5910a11d10ddb9a0114bfeaa1f9
+SHA512: 3fb4e9a955c3f98e0d0ed5ab676487af685a68c20046ea112033d5c56ffa21a051a3bbd01d9edf24691104faee2cde2d24b04d4ac99c69b7121dec5ebba1c2c9
+Description: Interactive high-level object-oriented language (standard library, version 3.12)
+ Python is a high-level, interactive, object-oriented language. Its 3.12 version
+ includes an extensive class library with lots of goodies for
+ network programming, system administration, sounds and graphics.
+ .
+ This package contains Python 3.12's standard library. It is normally not
+ used on its own, but as a dependency of python3.12.
+
+Package: libreadline8t64
+Architecture: amd64
+Version: 8.2-4build1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: readline
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 467
+Provides: libreadline8 (= 8.2-4build1)
+Depends: readline-common, libc6 (>= 2.38), libtinfo6 (>= 6)
+Breaks: libreadline8 (<< 8.2-4build1)
+Replaces: libreadline8
+Filename: ./libreadline8t64_8.2-4build1_amd64.deb
+Size: 152856
+MD5sum: 96b4fadc70a47a119e7fd218b06986f6
+SHA1: 750fbb07304a7ebf9ecdfc9f742fffae00c6b179
+SHA256: 563977a16df03b611f5239cc1e9a0426e86479fcc616b5c9e200ea32063119e5
+SHA512: d19a1620e9e879f4616e1564ff97c6816a8c9c79201292d2d86c9de0c142607bd08be712d599ee8ce8301f6886a0d28aa93ec5504ae21d9c7f42ba8151581eae
+Homepage: https://tiswww.case.edu/php/chet/readline/rltop.html
+Description: GNU readline and history libraries, run-time libraries
+ The GNU readline library aids in the consistency of user interface
+ across discrete programs that need to provide a command line
+ interface.
+ .
+ The GNU history library provides a consistent user interface for
+ recalling lines of previously typed input.
+
+Package: libsmartcols1
+Architecture: amd64
+Version: 2.39.3-9ubuntu6.7
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: util-linux
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: util-linux packagers <util-linux@packages.debian.org>
+Installed-Size: 172
+Depends: libc6 (>= 2.38)
+Filename: ./libsmartcols1_2.39.3-9ubuntu6.7_amd64.deb
+Size: 66516
+MD5sum: e20336180aa39bbcbf11cc84de729682
+SHA1: 8fc2c7a7f36e5a993a9562a7b0c2219c59dc1d72
+SHA256: d14cc8058ed0a3722294ea14019ac079b7040ab9e160bd67cb5cd04f2fd7d3ad
+SHA512: 5df4894c9949b9f522ff00346edcba9db413944b4d592daf10d33e0c3e4cd7b6c54e0af72978d54db076671feb550b682629f5014aed328bc8e8a7c66b9ed44d
+Homepage: https://www.kernel.org/pub/linux/utils/util-linux/
+Description: smart column output alignment library
+ This smart column output alignment library is used by fdisk utilities.
+
+Package: libsqlite3-0
+Architecture: amd64
+Version: 3.45.1-1ubuntu2.12
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: sqlite3
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Laszlo Boszormenyi (GCS) <gcs@debian.org>
+Installed-Size: 1733
+Depends: libc6 (>= 2.38)
+Breaks: crowdsec (<< 1.4), python-migrate (<< 0.11.0-4~), python3-migrate (<< 0.11.0-4~)
+Filename: ./libsqlite3-0_3.45.1-1ubuntu2.12_amd64.deb
+Size: 703124
+MD5sum: 888d75ec60989aaf6c330f7548b4fe91
+SHA1: 1891ca9547921d8efac9823455b70fa722dede9c
+SHA256: 37f8c86a04ede6f07344b78c1d8f49c5af06ceafd74f92f35e9db9275bef9ea4
+SHA512: 27505bcf9b29018ee7443f5ae05e6185c83c80d65283387f175064c6b9b0946a1628fba1ae60d870828976aad6c05a8323f83b1ef11c7ba9b3c0330d54865488
+Homepage: https://www.sqlite.org/
+Description: SQLite 3 shared library
+ SQLite is a C library that implements an SQL database engine.
+ Programs that link with the SQLite library can have SQL database
+ access without running a separate RDBMS process.
+
+Package: libssl3t64
+Architecture: amd64
+Version: 3.0.13-0ubuntu3.18
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: openssl
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian OpenSSL Team <pkg-openssl-devel@alioth-lists.debian.net>
+Installed-Size: 6615
+Provides: libssl3 (= 3.0.13-0ubuntu3.18)
+Depends: libc6 (>= 2.38)
+Breaks: libssl3 (<< 3.0.13-0ubuntu3.18)
+Replaces: libssl3
+Filename: ./libssl3t64_3.0.13-0ubuntu3.18_amd64.deb
+Size: 1944668
+MD5sum: 116a939342cd673b35be62d72a55fbea
+SHA1: fcc3bdac0f739d0ca8376ea3fc0359ba0a21c193
+SHA256: c2c941886904b537c1ce781eb0f6a4ff212c57daa699a1c721863693422049b9
+SHA512: ecb57b5fcb1114786d4cfb6bea41a5b2d367c7d444a9acf9b1ecf3c2ccd6deb427cc9a55eddb36687d968d9768582fe35b6ca459a03eded7dd530418884f3dfb
+Homepage: https://www.openssl.org/
+Description: Secure Sockets Layer toolkit - shared libraries
+ This package is part of the OpenSSL project's implementation of the SSL
+ and TLS cryptographic protocols for secure communication over the
+ Internet.
+ .
+ It provides the libssl and libcrypto shared libraries.
+
+Package: libsystemd-shared
+Architecture: amd64
+Version: 255.4-1ubuntu8.19
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: systemd
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>
+Installed-Size: 5877
+Depends: libacl1 (>= 2.2.23), libapparmor1 (>= 2.13), libaudit1 (>= 1:2.2.1), libblkid1 (>= 2.30.2), libc6 (>= 2.39), libcap2 (>= 1:2.10), libcrypt1 (>= 1:4.4.0), libgcrypt20 (>= 1.10.0), libkmod2 (>= 15), liblz4-1 (>= 0.0~r130), liblzma5 (>= 5.1.1alpha+20120614), libmount1 (>= 2.30), libpam0g (>= 0.99.7.1), libseccomp2 (>= 2.4.1), libselinux1 (>= 3.1~), libssl3t64 (>= 3.0.0), libzstd1 (>= 1.5.5)
+Filename: ./libsystemd-shared_255.4-1ubuntu8.19_amd64.deb
+Size: 2078218
+MD5sum: dfe08b7d028d5bdaf2175ef8bff68035
+SHA1: 149358199a99c62ccb4a4e0e3e155783926c6f25
+SHA256: f1da40ee32321000740cabe5cb4fe339350b8e83f2e98d0568695011fd4ec3eb
+SHA512: 9220fcd2c3d1b4e50aea77795b229de4ec8b482598d3d7684f06bbd6e3fa12bb35d814be5acf3f8bbdb7b320ad9548e416dd4edacb0d78cfe8b55c54e086b26d
+Homepage: https://www.freedesktop.org/wiki/Software/systemd
+Description: systemd shared private library
+ This internal shared library provides common code used by various systemd
+ components. It is supposed to decrease memory and disk footprint.
+ The shared library is not meant for public use and is not API or ABI stable.
+
+Package: liburcu8t64
+Architecture: amd64
+Version: 0.14.0-3.1build1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: liburcu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Jon Bernard <jbernard@debian.org>
+Installed-Size: 341
+Provides: liburcu8 (= 0.14.0-3.1build1)
+Depends: libc6 (>= 2.38)
+Breaks: liburcu8 (<< 0.14.0-3.1build1)
+Replaces: liburcu8
+Filename: ./liburcu8t64_0.14.0-3.1build1_amd64.deb
+Size: 62984
+MD5sum: 6325359028489aff553d74d9549eeb6a
+SHA1: 78feac5db5de2ac20dbf00b8681cb3758cbafc69
+SHA256: 1e0545f27be0dd31bf017f277b13cac9a7857efef7324ca83527e3213e717181
+SHA512: a7906dd2781707be9ac7ce6807d84a50c36d499bd0f833a0e6a4a25708daaacb307c20fab274dc6440bbafe2bef1f628a523fb1ead8eb8870e4d0fc2bbb4ca5e
+Homepage: https://liburcu.org/
+Description: userspace RCU (read-copy-update) library
+ This data synchronization library provides read-side access which scales
+ linearly with the number of cores. It does so by allowing multiples copies of
+ a given data structure to live at the same time, and by monitoring the data
+ structure accesses to detect grace periods after which memory reclamation is
+ possible.
+
+Package: liburing2
+Architecture: amd64
+Version: 2.5-1build1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: liburing
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Guillem Jover <guillem@debian.org>
+Installed-Size: 96
+Depends: libc6 (>= 2.4)
+Filename: ./liburing2_2.5-1build1_amd64.deb
+Size: 21092
+MD5sum: c4013e405640a3437c0699aa9634e6dd
+SHA1: 45862ab4ea840b9cb38c704e61baf260b024102f
+SHA256: c2aef62accee92a06263c3ad4ef46132c13e409b54296c44792a20491830a7b0
+SHA512: 112f5ca0969b8377489106e9557a3eac7dda0bc61310fda70f6ea853aa4838606dd92feb55fa4736420ef215311446ed6a3a23f8c1eec97fe106f9de3110bb32
+Homepage: https://github.com/axboe/liburing
+Description: Linux kernel io_uring access library - shared library
+ This library provides helpers to setup and teardown io_uring instances,
+ and also a simplified interface for applications that do not need (or
+ want) to deal with the full kernel side implementation.
+ .
+ This package contains the shared library.
+
+Package: libuuid1
+Architecture: amd64
+Version: 2.39.3-9ubuntu6.7
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: util-linux
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: util-linux packagers <util-linux@packages.debian.org>
+Installed-Size: 85
+Provides: libuuid1t64 (= 2.39.3-9ubuntu6.7)
+Depends: libc6 (>= 2.38)
+Recommends: uuid-runtime
+Breaks: libuuid1t64 (<< 2.39.3-9ubuntu6.7)
+Replaces: libuuid1t64
+Filename: ./libuuid1_2.39.3-9ubuntu6.7_amd64.deb
+Size: 36680
+MD5sum: f3acee3ed94f276aa080f2fc5c21b374
+SHA1: 69cf77b206c0e1c6d04ac68ba5226735c62b00d9
+SHA256: 43c6f2ea80e8042f0635ba60e1d0aae78e83a07388ac6258befc938d492379a0
+SHA512: 1d809861b5c585f508118ee98b0bfa34697b66a3c8740088d04fb9e582b0aaebb98441cbc0c557953c7b8d3b51506fb745dc8bd462af2ba0ab0379f9da906b15
+Homepage: https://www.kernel.org/pub/linux/utils/util-linux/
+Description: Universally Unique ID library
+ The libuuid library generates and parses 128-bit Universally Unique
+ IDs (UUIDs). A UUID is an identifier that is unique within the space
+ of all such identifiers across both space and time. It can be used for
+ multiple purposes, from tagging objects with an extremely short lifetime
+ to reliably identifying very persistent objects across a network.
+ .
+ See RFC 4122 for more information.
+
+Package: libwrap0
+Architecture: amd64
+Version: 7.6.q-33
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: tcp-wrappers
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Marco d'Itri <md@linux.it>
+Installed-Size: 107
+Depends: libc6 (>= 2.33)
+Filename: ./libwrap0_7.6.q-33_amd64.deb
+Size: 47874
+MD5sum: b5abf86c54773448da51274e95d8ff05
+SHA1: 6a11c4600de30fac9535f7c242868490abfde251
+SHA256: 36118b862539868408ee056411d6e470068d14c46e5296b29bfb744770f5d2ce
+SHA512: 1d4dafc25944f3d2e85a5aaf53f0abed7d7364bc423dfd31d23c7ef8b89b4d092b1d4290a89c323cde8bcc77b7f62ed74e4fce0e6bc14f11f6810b2866bd59a9
+Description: Wietse Venema's TCP wrappers library
+ Wietse Venema's network logger, also known as TCPD or LOG_TCP.
+ .
+ These programs log the client host name of incoming telnet,
+ ftp, rsh, rlogin, finger etc. requests.
+ .
+ Security options are:
+  - access control per host, domain and/or service;
+  - detection of host name spoofing or host address spoofing;
+  - booby traps to implement an early-warning system.
+
+Package: libxtables12
+Architecture: amd64
+Version: 1.8.10-3ubuntu2
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: iptables
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Netfilter Packaging Team <pkg-netfilter-team@lists.alioth.debian.org>
+Installed-Size: 103
+Depends: libc6 (>= 2.34)
+Filename: ./libxtables12_1.8.10-3ubuntu2_amd64.deb
+Size: 35704
+MD5sum: e31c7a510e4389d441944ea860637335
+SHA1: a8a0312dc85f72148bab713d1929e1e3501b5b38
+SHA256: c94063499d1b0b336f39607107efb7de95d52a5d4e7e6a9368a5f7308f05b714
+SHA512: b8404ec52126e31f58aa9351315191f05af0458fbd4d7fccfead7edbbc41d79d97ffda749de53a78da286343c6e36af3dc7855eb1370d63b2818746114ff64d2
+Homepage: https://www.netfilter.org/
+Description: netfilter xtables library
+ The iptables/xtables framework has been replaced by nftables. You should
+ consider migrating now.
+ .
+ However, even if a given system may be fully running on native nftables,
+ there are other reasons why libxtables might be installed. For one, nftables
+ itself uses it to be able to display old rulesets that were created using
+ xtables extensions (to help folks migrate). Other third-party software might
+ also be linked to this library.
+ .
+ This library being installed in the system should be harmless in any case.
+ .
+ This package contains the user-space interface to the Netfilter xtables
+ kernel framework.
+
+Package: libyaml-0-2
+Architecture: amd64
+Version: 0.2.5-1build1
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: libyaml
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Florian Ernst <florian@debian.org>
+Installed-Size: 143
+Depends: libc6 (>= 2.14)
+Filename: ./libyaml-0-2_0.2.5-1build1_amd64.deb
+Size: 51492
+MD5sum: 0d1a83478d7eb9ac9fd4f747b1d7d75f
+SHA1: ae48379ed05e89c50118e971c67ce70da6e2582a
+SHA256: f5271b120d936dcc7ddf17b9e718df41d55386a6075555d0c634925eaef0b2ac
+SHA512: 7315d9d71fbde5304e95f02340570db8138a9f04173197593b8fdc0b6282facae9faadb023c68369736e9bf77c292d52a4555c376c4cf8a524ada186af948339
+Homepage: https://github.com/yaml/libyaml
+Description: Fast YAML 1.1 parser and emitter library
+ LibYAML is a C library for parsing and emitting data in YAML 1.1, a
+ human-readable data serialization format.
+
+Package: lvm2
+Architecture: amd64
+Version: 2.03.16-3ubuntu3.2
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian LVM Team <team+lvm@tracker.debian.org>
+Installed-Size: 4005
+Depends: libaio1t64 (>= 0.3.93), libblkid1 (>= 2.24.2), libc6 (>= 2.38), libdevmapper-event1.02.1 (>= 2:1.02.74), libedit2 (>= 2.11-20080614-0), libselinux1 (>= 3.1~), libsystemd0 (>= 233), libudev1 (>= 183), dmsetup (>= 2:1.02.185-3ubuntu3.2~), dmeventd (>= 2:1.02.185-3ubuntu3.2~)
+Recommends: thin-provisioning-tools
+Filename: ./lvm2_2.03.16-3ubuntu3.2_amd64.deb
+Size: 1186438
+MD5sum: afc2cf3badf2412576440c8a076b5fd4
+SHA1: 15a684720f804e479951b8d117d188745b87a93a
+SHA256: 6333e7396390aae125153e42148a57818461db8b6b8784db11b707df831ab61c
+SHA512: bf618dbff2d3ba666b49ae7d6a50e55467f6ce8c5f529eeb67b06a8e48e1d97fd341b1941e08d87ca367f166afd6a46596e50e335daee1ac4c07a8be6a6c7da5
+Homepage: https://sourceware.org/lvm2/
+Description: Linux Logical Volume Manager
+ This is LVM2, the rewrite of The Linux Logical Volume Manager.  LVM
+ supports enterprise level volume management of disk and disk subsystems
+ by grouping arbitrary disks into volume groups. The total capacity of
+ volume groups can be allocated to logical volumes, which are accessed as
+ regular block devices.
+
+Package: media-types
+Architecture: all
+Version: 10.1.0
+Multi-Arch: foreign
+Priority: standard
+Section: net
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Mime-Support Packagers <team+debian-mimesupport-packagers@tracker.debian.org>
+Installed-Size: 93
+Breaks: mime-support (<< 3.65)
+Replaces: mime-support (<< 3.65)
+Filename: ./media-types_10.1.0_all.deb
+Size: 27474
+MD5sum: 9c1660917781c5458a14b10d64aa8622
+SHA1: 28342dc486fa452ded62ba2e7bd01eff56a66564
+SHA256: 31bfb7eec55ab6d34a50ba995150e1498d4cb897714085d8025e330d3b529747
+SHA512: cb1f119b47ba7a2c76be0c1ba61cf91263021761ae7238fec3ba4da60e69d51cffc9d33275b0fbe3f5fa3b7abae892043b9a309c7cf9447a825db19595d13bde
+Description: List of standard media types and their usual file extension
+ This package installs the configuration file /etc/mime.types, that lists
+ standard media types (originally known as "MIME" types) and their usual file
+ extension.  This provides a simple way for programs to have a first guess at a
+ file's content.  On standard Debian desktop systems, one will also find more
+ sophisticated tools, for instance provided by the "file" and "xdg-utils"
+ packages.
+ .
+ The /etc/mime.types file is compiled by hand using mostly information provided
+ by the Internet Assigned Numbers Authority (IANA).
+
+Package: mount
+Architecture: amd64
+Version: 2.39.3-9ubuntu6.7
+Multi-Arch: foreign
+Priority: required
+Section: admin
+Source: util-linux
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: util-linux packagers <util-linux@packages.debian.org>
+Installed-Size: 349
+Pre-Depends: libblkid1 (>= 2.17.2), libc6 (>= 2.38), libmount1 (>= 2.39.1), libselinux1 (>= 3.1~), libsmartcols1 (>= 2.33)
+Suggests: nfs-common
+Filename: ./mount_2.39.3-9ubuntu6.7_amd64.deb
+Size: 118184
+MD5sum: ee8f1fcb4f82afdc6595b5dcd95bf5e9
+SHA1: e1143e42dd190735f595bb139fcd5b6745f93264
+SHA256: 240ce50f6385da193e7d0b622e40b3b780bf2ba1755bf88ee6cf4709a1c53cd7
+SHA512: fb717a0c52f4fb8fa3dfa058fdb780a8b3975a479220804a5c154db7d7959330bcecd576965e0ae9781df8acb4d39ade179ec5b3ed104a3b50e5b860830c7906
+Homepage: https://www.kernel.org/pub/linux/utils/util-linux/
+Description: tools for mounting and manipulating filesystems
+ This package provides the mount(8), umount(8), swapon(8),
+ swapoff(8), and losetup(8) commands.
+
+Package: netbase
+Architecture: all
+Version: 6.4
+Multi-Arch: foreign
+Priority: important
+Section: admin
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Marco d'Itri <md@linux.it>
+Installed-Size: 36
+Breaks: ebtables (<< 2.0.11-2)
+Replaces: ebtables (<< 2.0.11-2)
+Filename: ./netbase_6.4_all.deb
+Size: 13112
+MD5sum: b64460c90b84077666aa559965b7bb25
+SHA1: a7fdf708ab351a61644b00271e400bc1012ba350
+SHA256: 8cdbc9c3dca01e660759bf9d840f72e45ac72faf5d19ca1faecacaf6a60c1a87
+SHA512: 11268ff81e6633967dc686913fce2063e999388e6d86a591eb49d497211f2512f91b9a6727c9d2fbceb7c18790c62eb82eea4590388c2531fe826c9051f6fd5f
+Description: Basic TCP/IP networking system
+ This package provides the necessary infrastructure for basic TCP/IP based
+ networking.
+ .
+ In particular, it supplies common name-to-number mappings in /etc/services,
+ /etc/rpc, /etc/protocols and /etc/ethertypes.
+
+Package: netplan-generator
+Architecture: amd64
+Version: 1.1.2-8ubuntu1~24.04.3
+Multi-Arch: foreign
+Priority: optional
+Section: net
+Source: netplan.io
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Networking Team <team+networking@tracker.debian.org>
+Installed-Size: 291
+Depends: libc6 (>= 2.34), libglib2.0-0t64 (>= 2.70.0), libnetplan1 (= 1.1.2-8ubuntu1~24.04.3), systemd (>= 248~)
+Suggests: network-manager | wpasupplicant, openvswitch-switch, iw
+Breaks: netplan.io (<< 0.106.1-8~)
+Replaces: netplan.io (<< 0.106.1-8~)
+Filename: ./netplan-generator_1.1.2-8ubuntu1~24.04.3_amd64.deb
+Size: 61182
+MD5sum: ca06c37aaa609c541108b2c27de5e336
+SHA1: 97f80e0c3c58134effa1fed965e2e97b79ef17d6
+SHA256: 81895542a8d4e527c4faa6234a16f60c0cd102357a0b69fea10ee95907511bf7
+SHA512: cd34ffa8d1e179d0b5227ba058bbd1fac7430b3d1ec38e88c542687a3b2422f5e88ba727cb1c4f9a0dbc03b30668a13a54186d7f23ae1c4c074226c45aaf021e
+Homepage: https://netplan.io/
+Description: Declarative network configuration for various backends at boot
+ Netplan reads YAML network configuration files which are written
+ by administrators, installers, cloud image instantiations, or other OS
+ deployments. During early boot it then generates backend specific
+ configuration files in /run to hand off control of devices to a particular
+ networking daemon.
+ .
+ Currently supported backends are networkd and NetworkManager.
+ .
+ This package provides a systemd-generator to configure various networking
+ daemons at boot time.
+
+Package: netplan.io
+Architecture: amd64
+Version: 1.1.2-8ubuntu1~24.04.3
+Multi-Arch: foreign
+Priority: optional
+Section: net
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Networking Team <team+networking@tracker.debian.org>
+Installed-Size: 342
+Depends: python3:any, libc6 (>= 2.34), libglib2.0-0t64 (>= 2.70.0), libnetplan1 (= 1.1.2-8ubuntu1~24.04.3), libsystemd0 (>= 243), ethtool, iproute2, netplan-generator, python3-netplan, python3-yaml, systemd (>= 248~), udev
+Recommends: python3-rich
+Suggests: systemd-resolved
+Filename: ./netplan.io_1.1.2-8ubuntu1~24.04.3_amd64.deb
+Size: 69706
+MD5sum: 57da20a468bc0af2868492c7785627e9
+SHA1: 4b3574db2930d66a53f82313d39f47518a7c8f62
+SHA256: e390b66584704aff3596094994186c684474a148d876694337af39634664cbaf
+SHA512: c118634b841772e20c1d5d0c02e3e39c8207f0b0641c2d2491e862095fe1d3ebbe360d23ff6eafcebddee41377e9fd42ec0f215dd2759a51442ca4151d4769da
+Homepage: https://netplan.io/
+Description: Declarative network configuration for various backends at runtime
+ Netplan reads YAML network configuration files which are written
+ by administrators, installers, cloud image instantiations, or other OS
+ deployments. During early boot it then generates backend specific
+ configuration files in /run to hand off control of devices to a particular
+ networking daemon.
+ .
+ Currently supported backends are networkd and NetworkManager.
+ .
+ This package provides a runtime CLI to control the Netplan backends,
+ e.g. to re-generate configuration or apply changes.
+
+Package: openssh-client
+Architecture: amd64
+Version: 1:9.6p1-3ubuntu13.20
+Multi-Arch: foreign
+Priority: standard
+Section: net
+Source: openssh
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian OpenSSH Maintainers <debian-ssh@lists.debian.org>
+Installed-Size: 3539
+Provides: ssh-client
+Depends: adduser, passwd, libc6 (>= 2.38), libedit2 (>= 2.11-20080614-0), libfido2-1 (>= 1.8.0), libgssapi-krb5-2 (>= 1.17), libselinux1 (>= 3.1~), libssl3t64 (>= 3.0.13), zlib1g (>= 1:1.1.4)
+Recommends: xauth
+Suggests: keychain, libpam-ssh, monkeysphere, ssh-askpass
+Conflicts: sftp
+Breaks: openssh-sk-helper
+Replaces: openssh-sk-helper, ssh, ssh-krb5
+Filename: ./openssh-client_1%3a9.6p1-3ubuntu13.20_amd64.deb
+Size: 908792
+MD5sum: 72d8c5ce40069d6cf61397d92df2ffcc
+SHA1: 6ed33989900737c312e249dec57982c36400d7b6
+SHA256: 5fb4429e9eff60a5b4ddb68ccf0c46ee67066b445794ede5fe181e64c4a8b795
+SHA512: 524af0a7aa67ba4948fc91d8df6da9257af57072e39c1b7b42ab0c3a7b2a7d79e7156abce82f33c17d0b35f1b93075e3b4fe0108a2788561422835881437bd18
+Homepage: https://www.openssh.com/
+Description: secure shell (SSH) client, for secure access to remote machines
+ This is the portable version of OpenSSH, a free implementation of
+ the Secure Shell protocol as specified by the IETF secsh working
+ group.
+ .
+ Ssh (Secure Shell) is a program for logging into a remote machine
+ and for executing commands on a remote machine.
+ It provides secure encrypted communications between two untrusted
+ hosts over an insecure network. X11 connections and arbitrary TCP/IP
+ ports can also be forwarded over the secure channel.
+ It can be used to provide applications with a secure communication
+ channel.
+ .
+ This package provides the ssh, scp and sftp clients, the ssh-agent
+ and ssh-add programs to make public key authentication more convenient,
+ and the ssh-keygen, ssh-keyscan, ssh-copy-id and ssh-argv0 utilities.
+ .
+ In some countries it may be illegal to use any encryption at all
+ without a special permit.
+ .
+ ssh replaces the insecure rsh, rcp and rlogin programs, which are
+ obsolete for most purposes.
+
+Package: openssh-server
+Architecture: amd64
+Version: 1:9.6p1-3ubuntu13.20
+Multi-Arch: foreign
+Priority: optional
+Section: net
+Source: openssh
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian OpenSSH Maintainers <debian-ssh@lists.debian.org>
+Installed-Size: 2101
+Provides: ssh-server
+Pre-Depends: init-system-helpers (>= 1.54~)
+Depends: adduser, libpam-modules, libpam-runtime, lsb-base, openssh-client (= 1:9.6p1-3ubuntu13.20), openssh-sftp-server, procps, ucf, debconf (>= 0.5) | debconf-2.0, libaudit1 (>= 1:2.2.1), libc6 (>= 2.38), libcom-err2 (>= 1.43.9), libcrypt1 (>= 1:4.1.0), libgssapi-krb5-2 (>= 1.17), libkrb5-3 (>= 1.13~alpha1+dfsg), libpam0g (>= 0.99.7.1), libselinux1 (>= 3.1~), libssl3t64 (>= 3.0.13), libwrap0 (>= 7.6-4~), zlib1g (>= 1:1.1.4)
+Recommends: default-logind | logind | libpam-systemd, ncurses-term, xauth, ssh-import-id
+Suggests: molly-guard, monkeysphere, ssh-askpass, ufw
+Conflicts: sftp, ssh-socks, ssh2
+Replaces: openssh-client (<< 1:7.9p1-8), ssh, ssh-krb5
+Filename: ./openssh-server_1%3a9.6p1-3ubuntu13.20_amd64.deb
+Size: 511546
+MD5sum: 5455a4c7b5cbeb0b755c05a5e79e8e8c
+SHA1: 4e46a05f3d8f31b2ae961441c637889bf89f64ee
+SHA256: 5d0d5eb672ddc27601e2da4e8465c5736dc73375a21bc1cd1834fcb08fb155bf
+SHA512: 403840a5a2a508263a330c8d517dee6fae910945a311bcbe6e0ccbd8ac9111482dc9c7f1af4d462e44cc2e25c62718e2a6be81bf753eb513e0183b46fec2b2a7
+Homepage: https://www.openssh.com/
+Description: secure shell (SSH) server, for secure access from remote machines
+ This is the portable version of OpenSSH, a free implementation of
+ the Secure Shell protocol as specified by the IETF secsh working
+ group.
+ .
+ Ssh (Secure Shell) is a program for logging into a remote machine
+ and for executing commands on a remote machine.
+ It provides secure encrypted communications between two untrusted
+ hosts over an insecure network. X11 connections and arbitrary TCP/IP
+ ports can also be forwarded over the secure channel.
+ It can be used to provide applications with a secure communication
+ channel.
+ .
+ This package provides the sshd server.
+ .
+ In some countries it may be illegal to use any encryption at all
+ without a special permit.
+ .
+ sshd replaces the insecure rshd program, which is obsolete for most
+ purposes.
+
+Package: openssh-sftp-server
+Architecture: amd64
+Version: 1:9.6p1-3ubuntu13.20
+Multi-Arch: foreign
+Priority: optional
+Section: net
+Source: openssh
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian OpenSSH Maintainers <debian-ssh@lists.debian.org>
+Installed-Size: 101
+Depends: openssh-client (= 1:9.6p1-3ubuntu13.20), libc6 (>= 2.38)
+Recommends: openssh-server | ssh-server
+Breaks: openssh-server (<< 1:6.5p1-5)
+Replaces: openssh-server (<< 1:6.5p1-5)
+Enhances: openssh-server, ssh-server
+Filename: ./openssh-sftp-server_1%3a9.6p1-3ubuntu13.20_amd64.deb
+Size: 37350
+MD5sum: 87c0b59663ab7f8b2dbe79b9d89e22ed
+SHA1: 34a539078138195ff8a8e50a97e342c590da99f4
+SHA256: 111fb22cab9abf220b681f97eefa195ccfacef7d85561772ecef22e88db2d7bb
+SHA512: e74ec12e0ae55dcdf02f80461564b98f9f2036ff866750bd1d9d0fbd70ceffd46ce1e33cba222e61eaf780e31f708862deab024e3701e8808303de247c89eb4d
+Homepage: https://www.openssh.com/
+Description: secure shell (SSH) sftp server module, for SFTP access from remote machines
+ This is the portable version of OpenSSH, a free implementation of
+ the Secure Shell protocol as specified by the IETF secsh working
+ group.
+ .
+ Ssh (Secure Shell) is a program for logging into a remote machine
+ and for executing commands on a remote machine.
+ It provides secure encrypted communications between two untrusted
+ hosts over an insecure network. X11 connections and arbitrary TCP/IP
+ ports can also be forwarded over the secure channel.
+ It can be used to provide applications with a secure communication
+ channel.
+ .
+ This package provides the SFTP server module for the SSH server. It
+ is needed if you want to access your SSH server with SFTP. The SFTP
+ server module also works with other SSH daemons like dropbear.
+ .
+ OpenSSH's sftp and sftp-server implement revision 3 of the SSH filexfer
+ protocol described in:
+ .
+  http://www.openssh.com/txt/draft-ietf-secsh-filexfer-02.txt
+ .
+ Newer versions of the draft will not be supported, though some features
+ are individually implemented as extensions.
+
+Package: openssl
+Architecture: amd64
+Version: 3.0.13-0ubuntu3.18
+Multi-Arch: foreign
+Priority: optional
+Section: utils
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian OpenSSL Team <pkg-openssl-devel@alioth-lists.debian.net>
+Installed-Size: 1885
+Depends: libc6 (>= 2.34), libssl3t64 (>= 3.0.9)
+Suggests: ca-certificates
+Filename: ./openssl_3.0.13-0ubuntu3.18_amd64.deb
+Size: 1002200
+MD5sum: 92b6757fac310b16235f5ee4f605420d
+SHA1: 4ac51b364b7d97506002c984a1ee9801b855571a
+SHA256: 613feb6d98ad1d1b11738063dd075c4d1695295f4fe62e6b28ea020bedb534cd
+SHA512: 85f98f55c6455c473b16980ba1cbb17488cce2f8fc3aabec2287dfbec9dcaa40be8a9b6776e099d4cb9ecec574bdd35561dc43e87696887e1a527a21b74ccf9a
+Homepage: https://www.openssl.org/
+Description: Secure Sockets Layer toolkit - cryptographic utility
+ This package is part of the OpenSSL project's implementation of the SSL
+ and TLS cryptographic protocols for secure communication over the
+ Internet.
+ .
+ It contains the general-purpose command line binary /usr/bin/openssl,
+ useful for cryptographic operations such as:
+  * creating RSA, DH, and DSA key parameters;
+  * creating X.509 certificates, CSRs, and CRLs;
+  * calculating message digests;
+  * encrypting and decrypting with ciphers;
+  * testing SSL/TLS clients and servers;
+  * handling S/MIME signed or encrypted mail.
+
+Package: python-apt-common
+Architecture: all
+Version: 2.7.7ubuntu5.3
+Multi-Arch: foreign
+Priority: optional
+Section: python
+Source: python-apt
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: APT Development Team <deity@lists.debian.org>
+Installed-Size: 152
+Breaks: python-apt (<< 0.7.98+nmu1)
+Replaces: python-apt (<< 0.7.98+nmu1)
+Enhances: python-apt, python3-apt
+Filename: ./python-apt-common_2.7.7ubuntu5.3_all.deb
+Size: 20456
+MD5sum: f98d01332e8603b745bc7d6698d6b9cc
+SHA1: 1cff3cd4fd456fd5b7602ef1850691bf9bd00f41
+SHA256: ee46d9a2cfb887c4e3b017137711c84d7a336e388e55c6af1870ad93d57eb373
+SHA512: b4a288060f6eb7eadb26273ec0f820f43da412448016c91b3f3e5df6c91aea488bcebe7fb4f038da69ca25ed8669782737effa1656c2d3120183e6f2b98da9fc
+Description: Python interface to libapt-pkg (locales)
+ The apt_pkg Python interface will provide full access to the internal
+ libapt-pkg structures allowing Python programs to easily perform a
+ variety of functions.
+ .
+ This package contains locales.
+
+Package: python3-apt
+Architecture: amd64
+Version: 2.7.7ubuntu5.3
+Multi-Arch: allowed
+Priority: optional
+Section: python
+Source: python-apt
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: APT Development Team <deity@lists.debian.org>
+Installed-Size: 694
+Depends: python3 (<< 3.13), python3 (>= 3.12~), python3:any, libapt-pkg6.0t64 (>= 2.7.11), libc6 (>= 2.33), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 13.1), python-apt-common, distro-info-data
+Recommends: lsb-release, iso-codes
+Suggests: python-apt-doc, apt
+Breaks: apt-xapian-index (<< 0.51~), kthresher (<= 1.4.0-1), python-apt (<< 0.7.98+nmu1)
+Replaces: python-apt (<< 0.7.98+nmu1)
+Filename: ./python3-apt_2.7.7ubuntu5.3_amd64.deb
+Size: 169284
+MD5sum: 9f8cbe39cbf630246da489c02662b73c
+SHA1: fa66beac4848f93ce3946bed9b5d8907aa1d4cb0
+SHA256: f240266ebe34ec2562c277c4257b032a8546b479337fdba1536a8d19804d0eb2
+SHA512: f78ccda6e353454352abbc396975985fed943bdbaa37db509e57aa8d561e17802259fe5b4695229f68d6514c4fc4428c7265bf12d85da393a0aa4bd71a9b3aaf
+Description: Python 3 interface to libapt-pkg
+ The apt_pkg Python 3 interface will provide full access to the internal
+ libapt-pkg structures allowing Python 3 programs to easily perform a
+ variety of functions, such as:
+ .
+  - Access to the APT configuration system
+  - Access to the APT package information database
+  - Parsing of Debian package control files, and other files with a
+    similar structure
+ .
+ The included 'aptsources' Python interface provides an abstraction of
+ the sources.list configuration on the repository and the distro level.
+
+Package: python3-attr
+Architecture: all
+Version: 23.2.0-2
+Priority: optional
+Section: python
+Source: python-attrs
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 236
+Depends: python3-importlib-metadata | python3-supported-min (>= 3.8), python3:any
+Suggests: python-attr-doc
+Filename: ./python3-attr_23.2.0-2_all.deb
+Size: 48568
+MD5sum: bfd83122ed464821d2c1dbb9e051cd2e
+SHA1: 732a06b4889711999de8ce05da8260ea52036c2d
+SHA256: 219601ac95dbb78c22e5347704a272dfeee7e2ce38b31f521f50c74647c28bc9
+SHA512: 4de5559cc2ec38dd25ee38d0c8155d1b56e106c10e6813f6cb953a9b77398949da3bc53fb887ffdc741f0aaf0c915a5f742bb8c0660d8b8ae4a577459f746f41
+Homepage: https://attrs.readthedocs.org/
+Description: Attributes without boilerplate (Python 3)
+ attrs is an MIT-licensed Python package with class decorators that ease the
+ chores of implementing the most common attribute-related object protocols.
+ .
+ You just specify the attributes to work with and attrs gives you:
+   - a nice human-readable __repr__,
+   - a complete set of comparison methods,
+   - an initializer,
+   - and much more
+ without writing dull boilerplate code again and again.
+ .
+ This package contains attrs packaged for Python 3.
+
+Package: python3-blinker
+Architecture: all
+Version: 1.7.0-1
+Priority: optional
+Section: python
+Source: blinker
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 57
+Depends: python3:any
+Suggests: python-blinker-doc
+Filename: ./python3-blinker_1.7.0-1_all.deb
+Size: 14312
+MD5sum: 0383c319bbf130cf9c94d17db04963a9
+SHA1: 2a20eda873ce20151ecda3e20fcfa4190811835a
+SHA256: bb671458cb2ef3fca3ba8819e03d318a7821870ecd508de8921afcf0190356f2
+SHA512: a27fd3263f69ed04e65e606fca0de8c0c4c2f96bcffd972262b31c3a1cc9fb3989026a5e336575cc7a357a51657e2411ddff97551336ef98cee0825285312a22
+Homepage: https://github.com/pallets-eco/blinker
+Description: Fast, simple object-to-object and broadcast signaling (Python3)
+ Blinker provides fast & simple object-to-object and broadcast signaling
+ for Python objects. Interested signal receivers can subscribe to specific
+ senders or receive signals sent by any sender.
+ .
+ The core of Blinker is quite small but provides powerful features:
+  * a global registry of named signals
+  * anonymous signals
+  * custom name registries
+  * permanently or temporarily connected receivers
+  * automatically disconnected receivers via weak referencing
+  * sending arbitrary data payloads
+  * collecting return values from signal receivers
+  * thread safety
+ .
+ This package contains the Python 3 version.
+
+Package: python3-certifi
+Architecture: all
+Version: 2023.11.17-1
+Priority: optional
+Section: python
+Source: python-certifi
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Sebastien Delafond <seb@debian.org>
+Installed-Size: 325
+Depends: ca-certificates, python3:any
+Filename: ./python3-certifi_2023.11.17-1_all.deb
+Size: 164904
+MD5sum: 5e1b24c58704a7fba632bf5274decfbc
+SHA1: 32516cbc984a78dd06ce84cc29d68a1735a6b72c
+SHA256: 1a7ee6751fdc263319f4a2e559e8104f7a1e9af0cdb9926e5a145ebfec0dd148
+SHA512: 20d165bd55bbc81f8dcca62c939ca4cbd6320120bc1aaad79a1f190cf6df22572a8132346dd837fe40f3796f880d9bd960328f0378e50e373ad3ba602f8b974b
+Homepage: https://github.com/certifi/python-certifi
+Description: root certificates for validating SSL certs and verifying TLS hosts (python3)
+ Certifi is a carefully curated collection of Root Certificates for
+ validating the trustworthiness of SSL certificates while verifying
+ the identity of TLS hosts. It has been extracted from the Requests
+ project.
+ .
+ The version of certifi in this Debian package is patched to return
+ the location of Debian-provided CA certificates, instead of those
+ packaged by upstream.
+ .
+ This is the python3 package.
+
+Package: python3-cffi-backend
+Architecture: amd64
+Version: 1.16.0-2build1
+Multi-Arch: same
+Priority: optional
+Section: python
+Source: python-cffi
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 216
+Provides: python3-cffi-backend-api-9729, python3-cffi-backend-api-max (= 10495), python3-cffi-backend-api-min (= 9729)
+Depends: python3 (<< 3.13), python3 (>= 3.12~), libc6 (>= 2.38), libffi8 (>= 3.4)
+Filename: ./python3-cffi-backend_1.16.0-2build1_amd64.deb
+Size: 77292
+MD5sum: 42e229aadab998b8731ba8394b858d7b
+SHA1: e45364513b2621ad2582e1eee049f1800da2d99f
+SHA256: a49f5e49b15146f6b2217cb3b6e6d62c503b02a7b271295e6d569d483ccdf687
+SHA512: 02fbfdac571db3db56c9e97235079bd4248eedf1707a6fb7ff6ddfe1c9fff82db17e6cd10d718b37bae96ef7c1c7c00893f2d6785990b3692c5c24e955b60fe2
+Homepage: https://cffi.readthedocs.org/
+Description: Foreign Function Interface for Python 3 calling C code - runtime
+ Convenient and reliable way of calling C code from Python 3.
+ .
+ The aim of this project is to provide a convenient and reliable way of calling
+ C code from Python. It keeps Python logic in Python, and minimises the C
+ required. It is able to work at either the C API or ABI level, unlike most
+ other approaches, that only support the ABI level.
+ .
+ This package contains the runtime support for pre-built cffi modules.
+
+Package: python3-chardet
+Architecture: all
+Version: 5.2.0+dfsg-1
+Multi-Arch: foreign
+Priority: optional
+Section: python
+Source: chardet
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Piotr Ożarowski <piotr@debian.org>
+Installed-Size: 1141
+Depends: python3:any, python3-pkg-resources
+Breaks: python-chardet (<< 3.0.4-6)
+Replaces: python-chardet (<< 3.0.4-6)
+Filename: ./python3-chardet_5.2.0+dfsg-1_all.deb
+Size: 116904
+MD5sum: e273d866cc2a4235aeaaeab57dd9912e
+SHA1: 68128c9cb959ae851b7bacec4dbb8cc2b4985cce
+SHA256: 042ec127434ad634a1f312514680b8d0de7bd1e9733b255d93170a6bb843a043
+SHA512: 5a098463f4f1fef1d622def300f62df1e1dc14b8953d6275ae1e4478d91affc7d5f66d6d064e6b71256fcb9e191078d84834a36d11fa26bc85fce3a9c95b6d15
+Homepage: https://github.com/chardet/chardet
+Description: Universal Character Encoding Detector (Python3)
+ Chardet is a continuation of Mark Pilgrim's excellent original chardet port
+ from C, and Ian Cordasco's charade Python 3-compatible fork.
+ Chardet takes a sequence of bytes in an unknown character encoding, and
+ attempts to determine the encoding.
+ .
+ Supported encodings:
+  * Big5, GB2312/GB18030, EUC-TW, HZ-GB-2312, and ISO-2022-CN (Traditional
+    and Simplified Chinese)
+  * EUC-JP, SHIFT_JIS, and ISO-2022-JP (Japanese)
+  * EUC-KR and ISO-2022-KR (Korean)
+  * KOI8-R, MacCyrillic, IBM855, IBM866, ISO-8859-5, and windows-1251 (Russian)
+  * ISO-8859-2 and windows-1250 (Hungarian)
+  * ISO-8859-5 and windows-1251 (Bulgarian)
+  * ISO-8859-1 and windows-1252 (Western European languages)
+  * ISO-8859-7 and windows-1253 (Greek)
+  * ISO-8859-8 and windows-1255 (Visual and Logical Hebrew)
+  * TIS-620 (Thai)
+  * UTF-32 BE, LE, 3412-ordered, or 2143-ordered (with a BOM)
+  * UTF-16 BE or LE (with a BOM)
+  * UTF-8 (with or without a BOM)
+  * ASCII
+ .
+ This library is a port of the auto-detection code in Mozilla.
+ .
+ This package contains the Python 3 version of the library.
+
+Package: python3-configobj
+Architecture: all
+Version: 5.0.8-3
+Multi-Arch: foreign
+Priority: optional
+Section: python
+Source: configobj
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 162
+Depends: python3:any
+Suggests: python-configobj-doc
+Filename: ./python3-configobj_5.0.8-3_all.deb
+Size: 33844
+MD5sum: 614f4920eb23e6ff0cc15228aa2ad365
+SHA1: 6fd4e87c1653d19d5c84640b776466f383d87d25
+SHA256: 6495d7f7441b9fbcaf5f81889a1b882e5860a9573ea86cc0dbf17d1c5d5c67b0
+SHA512: bbd93fce780a4bf8bb40c344cbfb634b213c541cdc8583388129196a80fb2a9d297f68a86ab40684989edeade9a520aec8ab343035b16221b31ade355e87aae9
+Homepage: http://www.voidspace.org.uk/python/configobj.html
+Description: simple but powerful config file reader and writer for Python 3
+ ConfigObj is a simple but powerful config file reader and writer: an
+ ini file round tripper. Its main feature is that it is very easy to
+ use, with a straightforward programmer's interface and a simple
+ syntax for config files. It has lots of other features, though:
+ .
+  * Nested sections (subsections), to any level
+  * List values
+  * Multiple line values
+  * String interpolation (substitution)
+  * Integrated with a powerful validation system
+    + including automatic type checking/conversion
+    + and allowing default values
+    + repeated sections
+  * All comments in the file are preserved
+  * The order of keys/sections is preserved
+  * Full Unicode support
+  * Powerful unrepr mode for storing/retrieving Python data-types
+ .
+  This is the Python 3 version of the package.
+
+Package: python3-cryptography
+Architecture: amd64
+Version: 41.0.7-4ubuntu0.4
+Priority: optional
+Section: python
+Source: python-cryptography
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 3244
+Depends: python3 (>= 3~), python3-cffi-backend-api-min (<= 9729), python3-cffi-backend-api-max (>= 9729), python3:any, libc6 (>= 2.34), libgcc-s1 (>= 4.2), libssl3t64 (>= 3.0.0)
+Suggests: python-cryptography-doc, python3-cryptography-vectors
+Filename: ./python3-cryptography_41.0.7-4ubuntu0.4_amd64.deb
+Size: 815068
+MD5sum: 3a372d7b6c66d432c0eb54a8f2d15fba
+SHA1: 8477bbbaf578a55ca78c3df1698ca2e2fdf77354
+SHA256: 8fa33b608a16df054bf26ea3a653b1d512ab745d01e56fa938673ebc8c727060
+SHA512: e3f17453c772215d3cb82bd722b34a5dbee8434ca665d70b39f6f4074f3526cfd9dbd13ffaf49824efb70adfee23f6d68ce4764ded994ab846f59e7ec5a7bf48
+Homepage: https://cryptography.io/
+Description: Python library exposing cryptographic recipes and primitives (Python 3)
+ The cryptography library is designed to be a "one-stop-shop" for
+ all your cryptographic needs in Python.
+ .
+ As an alternative to the libraries that came before it, cryptography
+ tries to address some of the issues with those libraries:
+  - Lack of PyPy and Python 3 support.
+  - Lack of maintenance.
+  - Use of poor implementations of algorithms (i.e. ones with known
+    side-channel attacks).
+  - Lack of high level, "Cryptography for humans", APIs.
+  - Absence of algorithms such as AES-GCM.
+  - Poor introspectability, and thus poor testability.
+  - Extremely error prone APIs, and bad defaults.
+ .
+ This package contains the Python 3 version of cryptography.
+
+Package: python3-debconf
+Architecture: all
+Version: 1.5.86ubuntu1
+Priority: optional
+Section: python
+Source: debconf
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debconf Developers <debconf-devel@lists.alioth.debian.org>
+Installed-Size: 19
+Depends: debconf (= 1.5.86ubuntu1), python3:any
+Filename: ./python3-debconf_1.5.86ubuntu1_all.deb
+Size: 4158
+MD5sum: fc9a3a72c54b1ae03382d5a4dfec29d8
+SHA1: ed3c9ca2ef5c45d561257de696e7fb20eaf4e7ce
+SHA256: 88bca2b9ace3465bcedf4e3cc53242c0ffcd6663bba3dce18666192a15b51584
+SHA512: b1c1c4227ede35202ec150d93621bbe086d78cc1524fcb9b8395f699c2d3578ca3097efe5ec65d337f6637c9a46b94b454e57e7f7c8b48f28350591abb28f078
+Description: interact with debconf from Python 3
+ Debconf is a configuration management system for debian packages. Packages
+ use Debconf to ask questions when they are installed.
+ .
+ This package provides a debconf module to allow Python 3 programs to
+ interact with a debconf frontend.
+
+Package: python3-idna
+Architecture: all
+Version: 3.6-2ubuntu0.2
+Multi-Arch: foreign
+Priority: optional
+Section: python
+Source: python-idna
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 336
+Depends: python3:any
+Filename: ./python3-idna_3.6-2ubuntu0.2_all.deb
+Size: 49730
+MD5sum: b63898e0c8920f7206921305777cfb73
+SHA1: 16425ab822e9fed1f5e8700fdec42002d8d55938
+SHA256: 9094258aba489349e87bbd3ed561c727c5c19f6b940835a431b4f89bae32c602
+SHA512: 140d7345e1eda5140415c3bdb68d2b0e54a58c0c889cecda247e0c12a2c028f57768b1f5d8f5d637ad86a0e8b130d7e218528ad11a206337868088b27aefa681
+Homepage: https://github.com/kjd/idna
+Description: Python IDNA2008 (RFC 5891) handling (Python 3)
+ A library to support the Internationalised Domain Names in Applications (IDNA)
+ protocol as specified in RFC 5891. This version of the protocol is often
+ referred to as “IDNA2008” and can produce different results from the earlier
+ standard from 2003.
+ .
+ The library is also intended to act as a suitable drop-in replacement for the
+ “encodings.idna” module that comes with the Python standard library but
+ currently only supports the older 2003 specification.
+ .
+ This package contains the module for Python 3.
+
+Package: python3-jinja2
+Architecture: all
+Version: 3.1.2-1ubuntu1.3
+Priority: optional
+Section: python
+Source: jinja2
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Piotr Ożarowski <piotr@debian.org>
+Installed-Size: 539
+Depends: python3-markupsafe (>= 2.0), python3:any
+Recommends: python3-babel, python3-pkg-resources
+Suggests: python-jinja2-doc
+Breaks: python-jinja2 (<< 2.11.1-1)
+Replaces: python-jinja2 (<< 2.11.1-1)
+Filename: ./python3-jinja2_3.1.2-1ubuntu1.3_all.deb
+Size: 108358
+MD5sum: e8267cc527cda6752d15ba1a6004e433
+SHA1: e8f7be20ed245727c5239134eb36f8f1cc85d5b2
+SHA256: 3929521159dd53451b0005ac6b8a1a8dbc42bf74ce83309b50389520f08a937c
+SHA512: 6203cec61fbb43add36eb0f0599595e1643cbcc3273f0c5e1de7a47a14fc63a4978b7b2a452427ede08a804273a1b90fdb2d39044e0b6e7e1b70e645234de4a6
+Homepage: http://jinja.pocoo.org/
+Description: small but fast and easy to use stand-alone template engine
+ Jinja2 is a template engine written in pure Python. It provides a Django
+ inspired non-XML syntax but supports inline expressions and an optional
+ sandboxed environment.
+ .
+ The key-features are:
+  * Configurable syntax. If you are generating LaTeX or other formats with
+    Jinja2 you can change the delimiters to something that integrates better
+    into the LaTeX markup.
+  * Fast. While performance is not the primarily target of Jinja2 it’s
+    surprisingly fast. The overhead compared to regular Python code was reduced
+    to the very minimum.
+  * Easy to debug. Jinja2 integrates directly into the Python traceback system
+    which allows you to debug Jinja2 templates with regular Python debugging
+    helpers.
+  * Secure. It’s possible to evaluate untrusted template code if the optional
+    sandbox is enabled. This allows Jinja2 to be used as templating language
+    for applications where users may modify the template design.
+
+Package: python3-json-pointer
+Architecture: all
+Version: 2.0-0ubuntu1
+Priority: optional
+Section: python
+Source: python-json-pointer
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
+Installed-Size: 44
+Depends: python3:any
+Filename: ./python3-json-pointer_2.0-0ubuntu1_all.deb
+Size: 8320
+MD5sum: 1fd4f909a1a9b2d2b5cd29f411edabca
+SHA1: 5833f4d74c238bee0bfeae89a9e18dc84304d01d
+SHA256: 17c302b65e6d9d3406a6b119388f1bab6bfe1269e108e135225b52d8d5639150
+SHA512: b7d4e6283c1c2532d1124eb455aa588c3752fc2fe411f99d9fdeb69ee9e0c1d6059d0e35bc26a4cd7c228929a1edf4d039dd6d7cc03acb79f76c26218f5fef76
+Homepage: https://github.com/stefankoegl/python-json-pointer
+Description: resolve JSON pointers - Python 3.x
+ Python-json-pointer is a small library to resolve JSON pointers according to
+ the IETF draft specification. JSON Pointer defines a string syntax for
+ identifying a specific value within a JavaScript Object Notation (JSON)
+ document.
+ .
+ This package provides the module for Python 3.x.
+
+Package: python3-jsonpatch
+Architecture: all
+Version: 1.32-3
+Priority: optional
+Section: python
+Source: python-json-patch
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
+Installed-Size: 58
+Depends: python3-json-pointer, python3:any
+Filename: ./python3-jsonpatch_1.32-3_all.deb
+Size: 12114
+MD5sum: 25474596fc4d70721c77c5bb6ea446d7
+SHA1: c07e35f5c73d3a2d7458a07048999e92ea65e334
+SHA256: 4c7545d1e9ab4297098c28998b44a32059e47002286531ddae1f44856ce37f2b
+SHA512: be16f18e9b629c7a7a5d4dce41aadf8ec9d137b026dce85f37697d1ed72642ab2da019a53b25f67da4ad9946a694ca5763dddd5c2bcc123c6e314d45e0d6c54e
+Homepage: https://github.com/stefankoegl/python-json-patch
+Description: library to apply JSON patches - Python 3.x
+ Python-json-patch is a Python module (a library) to apply JSON Patches
+ according to the IETF draft specification.
+ .
+ From the IETF site:
+ .
+ JavaScript Object Notation (JSON) [RFC4627] is a common format for the
+ exchange and storage of structured data.  HTTP PATCH [RFC5789] extends the
+ Hypertext Transfer Protocol (HTTP) [RFC2616] with a method to perform partial
+ modifications to resources.
+ .
+ JSON Patch is a format (identified by the media type "application/
+ json-patch") for expressing a sequence of operations to apply to a target JSON
+ document, suitable for use with the HTTP PATCH method.
+ .
+ This format is also potentially useful in other cases when it's necessary to
+ make partial updates to a JSON document.
+ .
+ This package provides the Python 3.x module.
+
+Package: python3-jsonschema
+Architecture: all
+Version: 4.10.3-2ubuntu1
+Priority: optional
+Section: python
+Source: python-jsonschema
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian OpenStack <team+openstack@tracker.debian.org>
+Installed-Size: 483
+Depends: python3-attr, python3-importlib-metadata | python3-supported-min (>> 3.8), python3-importlib-resources | python3-supported-min (>> 3.9), python3-pyrsistent, python3-typing-extensions | python3-supported-min (>> 3.8), python3:any
+Recommends: python3-idna, python3-json-pointer
+Suggests: python-jsonschema-doc, python3-rfc3987, python3-uritemplate, python3-webcolors
+Breaks: python3-json-pointer (<< 1.14)
+Filename: ./python3-jsonschema_4.10.3-2ubuntu1_all.deb
+Size: 62912
+MD5sum: f28bc320dc6a4854d2321e947f304f06
+SHA1: a19494adde78b2fe3664c84c005bf77a24b86602
+SHA256: 109e90bb041b8e1d74bcb18d2d6fd7961fb8a140638743068b17383da25c4575
+SHA512: e709048688b4b07dd46c0bcab3097909eecd115805dbc8d59547b9af43b2b18ab08369b737267ca26752625177a0fc053eca7cb12980a36139e20b2861575936
+Homepage: https://github.com/Julian/jsonschema
+Description: An(other) implementation of JSON Schema (Draft 3, 4, 6, 7)
+ JSON Schema is a specification for a JSON-based format for defining
+ the structure of JSON data. JSON Schema provides a contract for what
+ JSON data is required for a given application and how it can be
+ modified, much like what XML Schema provides for XML. JSON Schema is
+ intended to provide validation, documentation, and interaction control
+ of JSON data.
+
+Package: python3-jwt
+Architecture: all
+Version: 2.7.0-1ubuntu0.6
+Priority: optional
+Section: python
+Source: pyjwt
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 117
+Depends: python3-typing-extensions | python3-supported-min (>> 3.7), python3:any
+Recommends: python3-cryptography
+Suggests: python3-crypto
+Filename: ./python3-jwt_2.7.0-1ubuntu0.6_all.deb
+Size: 23810
+MD5sum: d44ee3830c94baecacb30dc64b25f168
+SHA1: 7c7313c682fc4ad694cd52251719186f8fcaa34e
+SHA256: 2a891eb29002f6227024cc85a66867e8b2b1aae399c61d654216fa2cee5b1174
+SHA512: 9f0156d0dcd20665b029d1044c7c1ba51f273f258aaae3b8b5f4bd9eb0711c0331bef24f4cd4dcf382d37f0848340eac13cda755819f2156ec0552336cec4219
+Homepage: https://github.com/jpadilla/pyjwt
+Description: Python 3 implementation of JSON Web Token
+ PyJWT implements the JSON Web Token draft 01, a way of representing
+ signed content using JSON data structures.
+ .
+ Supported algorithms for cryptographic signing:
+ .
+   * HS256 - HMAC using SHA-256 hash algorithm (default)
+   * HS384 - HMAC using SHA-384 hash algorithm
+   * HS512 - HMAC using SHA-512 hash algorithm
+   * RS256 - RSASSA-PKCS1-v1_5 signature algorithm using SHA-256 hash
+     algorithm
+   * RS384 - RSASSA-PKCS1-v1_5 signature algorithm using SHA-384 hash
+     algorithm
+   * RS512 - RSASSA-PKCS1-v1_5 signature algorithm using SHA-512 hash
+     algorithm
+ .
+ Supported reserved claim names:
+   - "exp" (Expiration Time) Claim
+ .
+ This package contains the Python 3 version of the library.
+
+Package: python3-markupsafe
+Architecture: amd64
+Version: 2.1.5-1build2
+Priority: optional
+Section: python
+Source: markupsafe
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Piotr Ożarowski <piotr@debian.org>
+Installed-Size: 51
+Depends: python3 (<< 3.13), python3 (>= 3.12~), python3:any, libc6 (>= 2.14)
+Filename: ./python3-markupsafe_2.1.5-1build2_amd64.deb
+Size: 12666
+MD5sum: f96338d313f11a7ffc403e69d511a69b
+SHA1: 717683fb4b89410381688048cd532ec01eaa61ae
+SHA256: 5fd479735e81694be2881d4bd77b0b72e83adb1cb9fbfb1895274ac70ab230f4
+SHA512: 3f57871088ea94ca6bd31eeb65fe6e67a3ed2403e79ccaf1cb470e110c4fbc5dbebebd183c6406fcc5da696e15e0a06b2ddafe1eceefafb17f188981cbd0e409
+Homepage: https://palletsprojects.com/p/markupsafe/
+Description: HTML/XHTML/XML string library
+ MarkupSafe is a Python library implementing a unicode subclass that is
+ aware of HTML escaping rules. It can be used to implement automatic
+ string escaping.
+
+Package: python3-minimal
+Architecture: amd64
+Version: 3.12.3-0ubuntu2.1
+Multi-Arch: allowed
+Priority: optional
+Section: python
+Source: python3-defaults
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 112
+Pre-Depends: python3.12-minimal (>= 3.12.3-0~)
+Depends: dpkg (>= 1.13.20)
+Filename: ./python3-minimal_3.12.3-0ubuntu2.1_amd64.deb
+Size: 27442
+MD5sum: f59e3e012c9e66fdd136c8c3814ec33c
+SHA1: 096000afb7789f431b33d1595666991d56417800
+SHA256: 9ba5dd55cdcf6121c147dc5cb87403169b5933e3a56da0de57774f2ce819cf06
+SHA512: e64a6b7d1bfc244629fb85288a61c1129a1cfd7bb98aa6a700c357b72e96f80d0d8b6c3c9b06416aa098cdb67b346ef452d696b8c114ef1343233b197b577b30
+Homepage: https://www.python.org/
+Description: minimal subset of the Python language (default python3 version)
+ This package contains the interpreter and some essential modules.  It's used
+ in the boot process for some basic tasks.
+ See /usr/share/doc/python3.12-minimal/README.Debian for a list of the modules
+ contained in this package.
+Cnf-Visible-Pkgname: python3
+
+Package: python3-netplan
+Architecture: amd64
+Version: 1.1.2-8ubuntu1~24.04.3
+Multi-Arch: foreign
+Priority: optional
+Section: python
+Source: netplan.io
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Networking Team <team+networking@tracker.debian.org>
+Installed-Size: 149
+Depends: python3 (>= 3~), python3:any, libc6 (>= 2.4), libnetplan1 (= 1.1.2-8ubuntu1~24.04.3), python3-cffi-backend
+Breaks: netplan.io (<< 0.107-3~)
+Replaces: netplan.io (<< 0.107-3~)
+Filename: ./python3-netplan_1.1.2-8ubuntu1~24.04.3_amd64.deb
+Size: 24256
+MD5sum: 2bc0e02ab807fb437994253560417200
+SHA1: 0ee657b5f3104c938fa743c5f58592992c9c61d2
+SHA256: 6c188dcf4291e1d5b1c4b87beb4b1be40df4f369726e035fd84269b56d7564d0
+SHA512: 4076f6118bcc63fe408f879dfa9d486408164b046eec66ac15ac7b93cda6c9419b46fd10d138ac498ee9aeec51607787c84a315d2e1f7ba3c44377a28e5c9f5d
+Homepage: https://netplan.io/
+Description: Declarative network configuration Python bindings
+ Netplan reads YAML network configuration files which are written
+ by administrators, installers, cloud image instantiations, or other OS
+ deployments. During early boot it then generates backend specific
+ configuration files in /run to hand off control of devices to a particular
+ networking daemon.
+ .
+ Currently supported backends are networkd and NetworkManager.
+ .
+ This package provides a CFFI based Python bindings to libnetplan.
+
+Package: python3-oauthlib
+Architecture: all
+Version: 3.2.2-1ubuntu0.1
+Priority: optional
+Section: python
+Source: python-oauthlib
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 554
+Depends: python3:any, python3-blinker, python3-cryptography, python3-jwt
+Filename: ./python3-oauthlib_3.2.2-1ubuntu0.1_all.deb
+Size: 90010
+MD5sum: 3b917c6b7c43f39c39e4e90cd4700b5b
+SHA1: 8b77c7c3b0793276605e3a8105aa35873fbf5ead
+SHA256: a21f8d0e84184f813972216ae8031ae8dcf4e1f2aad9868d431e34eae88fd046
+SHA512: cbc4350c17fdfdd57fba48ac566b4dd25b17902fc7c22b5ef781223cb12872969bc20805673c1dbe23cb39921ca590428b2ad865a025908c08eb8b035eb290df
+Homepage: https://github.com/idan/oauthlib
+Description: generic, spec-compliant implementation of OAuth for Python3
+ OAuthLib is a generic utility which implements the logic of OAuth without
+ assuming a specific HTTP request object. It can be used to graft OAuth support
+ onto HTTP libraries.
+ .
+ OAuth 1 is fully supported per the RFC for both clients and providers.
+ .
+ OAuth 2 client and provider support for:
+ .
+   - Authorization Code Grant
+   - Implicit Grant
+   - Client Credentials Grant
+   - Resource Owner Password Credentials Grant
+   - Refresh Tokens
+   - Bearer Tokens
+   - Draft MAC tokens
+   - Token Revocation
+   - OpenID Connect Authentication
+ .
+ This package contains the Python 3 version of the library.
+
+Package: python3-pkg-resources
+Architecture: all
+Version: 68.1.2-2ubuntu1.2
+Multi-Arch: foreign
+Priority: optional
+Section: python
+Source: setuptools
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 742
+Depends: python3:any
+Suggests: python3-setuptools
+Filename: ./python3-pkg-resources_68.1.2-2ubuntu1.2_all.deb
+Size: 167914
+MD5sum: 423a8843f71cfd7cc2855248fdc74e5e
+SHA1: 074c652ab61d8e964ab16dd4d3e4351f62851d49
+SHA256: 13caaa69d5ba8b02e90087d4bcef714c0581e591e820804d15d12f582055147a
+SHA512: c42f7ad124a2403a48a945132931e1f79c1c7126082f5be6cc0c40cf9506a27dc884e411dbe4a27bc433f35eacd907fff9185146dc2c94c022c5fe418546f23e
+Homepage: https://pypi.python.org/pypi/setuptools
+Description: Package Discovery and Resource Access using pkg_resources
+ The pkg_resources module provides an API for Python libraries to
+ access their resource files, and for extensible applications and
+ frameworks to automatically discover plugins.  It also provides
+ runtime support for using C extensions that are inside zipfile-format
+ eggs, support for merging packages that have separately-distributed
+ modules or subpackages, and APIs for managing Python's current
+ "working set" of active packages.
+
+Package: python3-pyrsistent
+Architecture: amd64
+Version: 0.20.0-1build2
+Multi-Arch: same
+Priority: optional
+Section: python
+Source: pyrsistent
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 256
+Depends: python3 (<< 3.13), python3 (>= 3.12~), python3:any, libc6 (>= 2.14)
+Filename: ./python3-pyrsistent_0.20.0-1build2_amd64.deb
+Size: 55814
+MD5sum: ecb79c9030574db4e9cdb2a60e7e397b
+SHA1: f467c38368d6bd4a97746659295453c9142b3353
+SHA256: feb780a8c0bad95c496f1bb7fa8e140cfb6fdd7ed1a75881a03878cc89425dfc
+SHA512: fb4cda0a731c558aa68f41b209fa32339e4de79a21811d8f798a4dfb85a6c00f7f06b22a04e6a1eb58faa078a992f74ac1451cd212c02cf62d4217474db0b749
+Homepage: https://github.com/tobgu/pyrsistent/
+Description: persistent/functional/immutable data structures for Python
+ Pyrsistent is a number of persistent collections (sometimes referred
+ to as functional data structures). Persistent in  the sense that they
+ are immutable.
+ .
+ All methods on a data structure that would normally mutate it instead
+ return a new copy of the structure containing the requested updates.
+ The original structure is left untouched.
+ .
+ The collection types and key features currently implemented are:
+ .
+  * PVector, similar to a python list
+  * PMap, similar to dict
+  * PSet, similar to set
+  * PRecord, a PMap on steroids with fixed fields, optional type and
+    invariant checking and much more
+  * PClass, a Python class fixed fields, optional type and invariant
+    checking and much more
+  * Checked collections, PVector, PMap and PSet with optional type
+    and invariance checks and more
+  * PBag, similar to collections.Counter
+  * PList, a classic singly linked list
+  * PDeque, similar to collections.deque
+  * Immutable object type (immutable) built on the named tuple
+  * freeze and thaw functions to convert between pythons standard
+    collections and pyrsistent collections.
+  * Flexible transformations of arbitrarily complex structures built
+    from PMaps and PVectors.
+
+Package: python3-requests
+Architecture: all
+Version: 2.31.0+dfsg-1ubuntu1.2
+Multi-Arch: foreign
+Priority: optional
+Section: python
+Source: requests
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 233
+Depends: python3-certifi, python3-chardet (>= 3.0.2), python3-idna, python3-urllib3 (>= 1.21.1), python3:any, ca-certificates
+Suggests: python3-cryptography, python3-idna (>= 2.5), python3-openssl, python3-socks, python-requests-doc
+Breaks: awscli (<< 1.11.139)
+Filename: ./python3-requests_2.31.0+dfsg-1ubuntu1.2_all.deb
+Size: 50798
+MD5sum: a399660e5ef92481a99469c299ea159c
+SHA1: fa0b28ed7785953a2ad141a5cab0a9d7ece9a82a
+SHA256: ee4785403eecf620f91cc0724b3017a5893f474f3dd3a521a13e15ef33ab5669
+SHA512: 4cbeee188cd1aecc8a8dad110aac35da2fabd29dd4fe0f16dfef0ed7163076a707e0db4ea301608836bbf7417d921ce08ea9dc8e4f113ade3d9603900926aa43
+Homepage: https://requests.readthedocs.io/
+Description: elegant and simple HTTP library for Python3, built for human beings
+ Requests allow you to send HTTP/1.1 requests. You can add headers, form data,
+ multipart files, and parameters with simple Python dictionaries, and access
+ the response data in the same way. It's powered by httplib and urllib3, but
+ it does all the hard work and crazy hacks for you.
+ .
+ Features
+ .
+   - International Domains and URLs
+   - Keep-Alive & Connection Pooling
+   - Sessions with Cookie Persistence
+   - Browser-style SSL Verification
+   - Basic/Digest Authentication
+   - Elegant Key/Value Cookies
+   - Automatic Decompression
+   - Unicode Response Bodies
+   - Multipart File Uploads
+   - Connection Timeouts
+ .
+ This package contains the Python 3 version of the library.
+
+Package: python3-serial
+Architecture: all
+Version: 3.5-2
+Priority: optional
+Section: python
+Source: pyserial
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 458
+Depends: python3:any
+Suggests: python3-wxgtk3.0 | python3-wxgtk
+Filename: ./python3-serial_3.5-2_all.deb
+Size: 78642
+MD5sum: ba45ed521bb312ec3c44ec4ecbb1ee87
+SHA1: 404463bd58849f0ba72888ad33a927b9172f9b9c
+SHA256: 8a85d5160f57558edfae21efb34b7c9c645c8107109354edf68414afb9e177e3
+SHA512: bf7e5fc1c863bc38021944bd452a59b8adf7f42109cd0a65c81336535722ae241cb8b9dc6692298ef1653629c9cdd6f63e8e2f13e6da98bffdc10aecdf9f646a
+Homepage: https://github.com/pyserial/pyserial
+Description: pyserial - module encapsulating access for the serial port
+ This module encapsulates the access for the serial port. It provides
+ back-ends for standard Python running on Windows, Linux, BSD (possibly
+ any POSIX compliant system). The module named "serial" automatically
+ selects the appropriate back-end.
+
+Package: python3-urllib3
+Architecture: all
+Version: 2.0.7-1ubuntu0.8
+Priority: optional
+Section: python
+Source: python-urllib3
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 461
+Depends: python3:any
+Recommends: ca-certificates
+Suggests: python3-brotli, python3-cryptography, python3-idna, python3-openssl, python3-socks
+Filename: ./python3-urllib3_2.0.7-1ubuntu0.8_all.deb
+Size: 95900
+MD5sum: 426d955fff1e26698cf1959ba510e454
+SHA1: 71b245ff09acd6123fdc21d18ce2e8806780fb3c
+SHA256: ea97aaa35a8d55fcdba5a00984bf6ecf35e632e70a9c120e6b195a876c221700
+SHA512: da5216909c3078c4afbfd078248d404fbdcf4234f3871c90705100d7eeda1a5eb2a465353531092f5368f6cb0426ed62f1b1e4bd848e5422370c6a8ef011b544
+Homepage: https://urllib3.readthedocs.org
+Description: HTTP library with thread-safe connection pooling for Python3
+ urllib3 supports features left out of urllib and urllib2 libraries.
+ .
+   - Re-use the same socket connection for multiple requests (HTTPConnectionPool
+     and HTTPSConnectionPool) (with optional client-side certificate
+     verification).
+   - File posting (encode_multipart_formdata).
+   - Built-in redirection and retries (optional).
+   - Supports gzip and deflate decoding.
+   - Thread-safe and sanity-safe.
+   - Small and easy to understand codebase perfect for extending and
+     building upon.
+ .
+ This package contains the Python 3 version of the library.
+
+Package: python3-yaml
+Architecture: amd64
+Version: 6.0.1-2build2
+Multi-Arch: allowed
+Priority: optional
+Section: python
+Source: pyyaml
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Python Team <team+python@tracker.debian.org>
+Installed-Size: 512
+Depends: python3 (<< 3.13), python3 (>= 3.12~), python3:any, libc6 (>= 2.14), libyaml-0-2
+Filename: ./python3-yaml_6.0.1-2build2_amd64.deb
+Size: 122568
+MD5sum: fb4c40f98b0b5c67069724c05b6c65d0
+SHA1: 311db740b9e3c01a7170e7928708959d50238f94
+SHA256: 315e59500af855f23ee4e95525b99009bd798c4d2658af8eb4b2d66a8a91ec23
+SHA512: 6e282457875051e0a2997fc677f2f2c3cba3541e208761daa0f1d55159ef3c2071e5d8dbbe1d342e0211b4e85e0f158344a1be4cc89f3a773af1bb55029eeb2e
+Homepage: https://github.com/yaml/pyyaml
+Description: YAML parser and emitter for Python3
+ Python3-yaml is a complete YAML 1.1 parser and emitter for Python3.  It can
+ parse all examples from the specification. The parsing algorithm is simple
+ enough to be a reference for YAML parser implementors. A simple extension API
+ is also provided.  The package is built using libyaml for improved speed.
+
+Package: python3.12-minimal
+Architecture: amd64
+Version: 3.12.3-1ubuntu0.18
+Multi-Arch: allowed
+Priority: optional
+Section: python
+Source: python3.12
+Maintainer: Ubuntu Core Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 7933
+Pre-Depends: libc6 (>= 2.38)
+Depends: libpython3.12-minimal (= 3.12.3-1ubuntu0.18), libexpat1 (>= 2.6.1-2ubuntu0.7), zlib1g (>= 1:1.2.0)
+Recommends: python3.12
+Suggests: binfmt-support
+Conflicts: binfmt-support (<< 1.1.2)
+Filename: ./python3.12-minimal_3.12.3-1ubuntu0.18_amd64.deb
+Size: 2337872
+MD5sum: 683497fe5c0bc5eb6dbe448f3826a608
+SHA1: 302659640ee16b740fa1ff5a8422441c1c6c8e92
+SHA256: b39f263f2d9e91a82b118b24d3ff16ddd4d1739b9c885972d52ca01185c21d2d
+SHA512: bbe11e7e454d61f490f5542d6ea3a5a55ab016488f5ac74cde97c4196f112fb971eb50175b7dd38ea195d2990d3e59eba5f510be065e85f132afa3500188fb99
+Description: Minimal subset of the Python language (version 3.12)
+ This package contains the interpreter and some essential modules.  It can
+ be used in the boot process for some basic tasks.
+ See /usr/share/doc/python3.12-minimal/README.Debian for a list of the modules
+ contained in this package.
+Cnf-Visible-Pkgname: python3.12
+
+Package: python3.12
+Architecture: amd64
+Version: 3.12.3-1ubuntu0.18
+Multi-Arch: allowed
+Priority: optional
+Section: python
+Maintainer: Ubuntu Core Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 740
+Depends: python3.12-minimal (= 3.12.3-1ubuntu0.18), libpython3.12-stdlib (= 3.12.3-1ubuntu0.18), media-types | mime-support, tzdata
+Recommends: ca-certificates
+Suggests: python3.12-venv, python3.12-doc, binutils
+Breaks: python3-all (<< 3.6.5~rc1-1), python3-dev (<< 3.6.5~rc1-1), python3-venv (<< 3.6.5-2)
+Filename: ./python3.12_3.12.3-1ubuntu0.18_amd64.deb
+Size: 650734
+MD5sum: 986e248294bcfcc00544055eb7f34ea4
+SHA1: 204c35df5fbed12f0cf8e1b0822f74bbdb2e2c07
+SHA256: c5e74c035c59dfd74179f2a3490b34095728e1f5eac43c09adf50f6e5e3f2d4b
+SHA512: 6313befcf0a65649f0e157fabcde19cfdfb2387a4194bc6723540888efcfba4d1eb7a14c50889f408497ecd5b4a1a8ee4c4801fbbb7056ada7f044e858b1c14d
+Description: Interactive high-level object-oriented language (version 3.12)
+ Python is a high-level, interactive, object-oriented language. Its 3.12 version
+ includes an extensive class library with lots of goodies for
+ network programming, system administration, sounds and graphics.
+
+Package: python3
+Architecture: amd64
+Version: 3.12.3-0ubuntu2.1
+Multi-Arch: allowed
+Priority: optional
+Section: python
+Source: python3-defaults
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 81
+Provides: python3-profiler, python3-supported-max (= 3.12), python3-supported-min (= 3.12)
+Pre-Depends: python3-minimal (= 3.12.3-0ubuntu2.1)
+Depends: python3.12 (>= 3.12.3-0~), libpython3-stdlib (= 3.12.3-0ubuntu2.1)
+Suggests: python3-doc (>= 3.12.3-0ubuntu2.1), python3-tk (>= 3.12.3-0~), python3-venv (>= 3.12.3-0ubuntu2.1)
+Conflicts: python3-distutils
+Replaces: python3-minimal (<< 3.1.2-2)
+Filename: ./python3_3.12.3-0ubuntu2.1_amd64.deb
+Size: 23004
+MD5sum: 77077b2adf93a4d095ef29932192a9e2
+SHA1: e018d145723b756a30fdd0f6a7c7607fda2ebf69
+SHA256: e691b9cc40841c41bbdc50bd794c876cb1b1801306ea27b06e9a1458180df1e9
+SHA512: 68f5d5db44632c4b711d2ac288dfbebeba95c69722c38c275e4401345d548414edf91a1a3785ded35244820a715f6976ddf300251f63e3238f55c9de10571416
+Homepage: https://www.python.org/
+Description: interactive high-level object-oriented language (default python3 version)
+ Python, the high-level, interactive object oriented language,
+ includes an extensive class library with lots of goodies for
+ network programming, system administration, sounds and graphics.
+ .
+ This package is a dependency package, which depends on Debian's default
+ Python 3 version (currently v3.12).
+
+Package: qemu-guest-agent
+Architecture: amd64
+Version: 1:8.2.2+ds-0ubuntu1.20
+Multi-Arch: foreign
+Priority: optional
+Section: otherosfs
+Source: qemu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian QEMU Team <pkg-qemu-devel@lists.alioth.debian.org>
+Installed-Size: 1181
+Pre-Depends: init-system-helpers (>= 1.54~)
+Depends: libc6 (>= 2.38), libglib2.0-0t64 (>= 2.77.3), libnuma1 (>= 2.0.11), libudev1 (>= 183), liburing2 (>= 2.3)
+Filename: ./qemu-guest-agent_1%3a8.2.2+ds-0ubuntu1.20_amd64.deb
+Size: 392654
+MD5sum: 72e99172368af8ec08943a22ecc6848a
+SHA1: 358a367a34f75e1aa2707d0b9c5b799c87861b6c
+SHA256: 75d80869997ee7dbaed34778de506eee3ae25875088f9ac67eaac113b01f9db2
+SHA512: 9bb910e3f6b653f749a0e0ab2519c3fc03681e661e5ef473ae4857b8d971120b3f98ca91d517ec1a38f063490d1864c8da76bc65d3a4759792a6c5fceda5af69
+Homepage: http://www.qemu.org/
+Description: Guest-side qemu-system agent
+ QEMU is a fast processor emulator: currently the package supports Alpha, ARM,
+ CRIS, i386, LoongArch, M68k (ColdFire), MicroBlaze, MIPS, PowerPC, RISC-V,
+ S390x, SH4, SPARC, x86-64, Xtensa and other emulations. By using dynamic
+ translation it achieves reasonable speed while being easy to port on new host
+ CPUs.
+ .
+ This package provides a daemon (agent) to run inside qemu-system
+ guests (full system emulation).  It communicates with the host using
+ a virtio-serial channel org.qemu.guest_agent.0, and allows one to perform
+ some functions in the guest from the host, including:
+  - querying and setting guest system time
+  - performing guest filesystem sync operation
+  - initiating guest shutdown or suspend to ram
+  - accessing guest files
+  - freezing/thawing guest filesystem operations
+  - others.
+ .
+ Install this package on a system which is running as guest inside
+ qemu virtual machine.  It is not used on the host.
+
+Package: readline-common
+Architecture: all
+Version: 8.2-4build1
+Multi-Arch: foreign
+Priority: optional
+Section: utils
+Source: readline
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Matthias Klose <doko@debian.org>
+Installed-Size: 77
+Suggests: readline-doc
+Conflicts: libreadline-common, libreadline5 (<< 5.0-11)
+Replaces: libreadline-common, libreadline4 (<< 4.3-16), libreadline5 (<< 5.0-11)
+Filename: ./readline-common_8.2-4build1_all.deb
+Size: 56484
+MD5sum: 483698fd12b83d6d9aacfb4de697e5e0
+SHA1: 660443834fdd422d843e4b14ed45f2e34e6dace2
+SHA256: 879bfd7f8a9bc4c0f7cdc777cdd8bc6de5f8c4a2ac80c060322a1b22f13504bb
+SHA512: e4769b6b47308a41b9cb074191cb7c7f6bd46ce6a8fc518ae1924cba2683945f135bc14d21765a169d88cf3da586f541fcff2386299d21336ef76b0fd21f804e
+Homepage: https://tiswww.case.edu/php/chet/readline/rltop.html
+Description: GNU readline and history libraries, common files
+ The GNU readline library aids in the consistency of user interface
+ across discrete programs that need to provide a command line
+ interface.
+ .
+ The GNU history library provides a consistent user interface for
+ recalling lines of previously typed input.
+
+Package: sudo
+Architecture: amd64
+Version: 1.9.15p5-3ubuntu5.24.04.4
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Sudo Maintainers <sudo@packages.debian.org>
+Installed-Size: 3472
+Depends: libapparmor1 (>= 2.7.0~beta1+bzr1772), libaudit1 (>= 1:2.2.1), libc6 (>= 2.38), libpam0g (>= 0.99.7.1), libselinux1 (>= 3.1~), libssl3t64 (>= 3.0.0), zlib1g (>= 1:1.2.0.2), libpam-modules
+Conflicts: sudo-ldap
+Replaces: sudo-ldap
+Filename: ./sudo_1.9.15p5-3ubuntu5.24.04.4_amd64.deb
+Size: 948984
+MD5sum: 192ee5de61a415f9b5c7982388b46393
+SHA1: a2adf113b9ff1e721e826d03a308566ab1745cb0
+SHA256: deaf622cdfa623d3efca7b797e38ceae461769b2ec427e8ecd8e6c0fcb745f3c
+SHA512: 60097e8c8bfc3589c50f133219ad68001c116e2db2744ba58a5a0b1215f2f37f7889b7a0199813b17ccd9f5be3bd45bad96828c66fa89e3803961ca8cf02f602
+Homepage: https://www.sudo.ws/
+Description: Provide limited super user privileges to specific users
+ Sudo is a program designed to allow a sysadmin to give limited root
+ privileges to users and log root activity.  The basic philosophy is to give
+ as few privileges as possible but still allow people to get their work done.
+ .
+ This version is built with minimal shared library dependencies, use the
+ sudo-ldap package instead if you need LDAP support for sudoers.
+
+Package: systemd-dev
+Architecture: all
+Version: 255.4-1ubuntu8.19
+Multi-Arch: foreign
+Priority: optional
+Section: devel
+Source: systemd
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>
+Installed-Size: 723
+Breaks: systemd (<< 253-2~), systemd-homed (<< 254.1-3~), udev (<< 253-2~)
+Replaces: systemd (<< 253-2~), systemd-homed (<< 254.1-3~), udev (<< 253-2~)
+Filename: ./systemd-dev_255.4-1ubuntu8.19_all.deb
+Size: 107504
+MD5sum: 871ada54c0450c75a69ba6eec3f021df
+SHA1: afcadcbad0710a108dd80e9ecc0a920d3f6c086b
+SHA256: f476e942684b1dc5a17ddfc5f375047bcdfe50f9ef57a43dcd74a18c93906622
+SHA512: 7e23d55afc6a12eeb40b15cc61f1dfcefd19acc251e4dd9715bb3bd4ef879d564246d3a36f555049b14133240a753bee46b8e2db5019a5e984366e701a3af393
+Homepage: https://www.freedesktop.org/wiki/Software/systemd
+Description: systemd development files
+ This package contains the systemd and udev pkg-config files. Note that these
+ are different from the libsystemd's and libudev's pkg-config files, which can
+ still be found in the respective dev packages, but instead provide data such as
+ the installation directories for units, and more.
+
+Package: systemd
+Architecture: amd64
+Version: 255.4-1ubuntu8.19
+Multi-Arch: foreign
+Priority: important
+Section: admin
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>
+Installed-Size: 11752
+Provides: systemd-repart (= 255.4-1ubuntu8.19), systemd-sysusers (= 255.4-1ubuntu8.19), systemd-tmpfiles (= 255.4-1ubuntu8.19)
+Pre-Depends: libblkid1 (>= 2.30.2), libc6 (>= 2.39), libcap2 (>= 1:2.10), libgcrypt20 (>= 1.10.0), liblz4-1 (>= 0.0~r122), liblzma5 (>= 5.1.1alpha+20120614), libmount1 (>= 2.30), libselinux1 (>= 3.1~), libssl3t64 (>= 3.0.0), libzstd1 (>= 1.5.5)
+Depends: libacl1 (>= 2.2.23), libapparmor1 (>= 2.13), libaudit1 (>= 1:2.2.1), libcryptsetup12 (>= 2:2.4), libfdisk1 (>= 2.33), libkmod2 (>= 15), libpam0g (>= 0.99.7.1), libseccomp2 (>= 2.3.1), libsystemd-shared (= 255.4-1ubuntu8.19), libsystemd0 (= 255.4-1ubuntu8.19), systemd-dev (>= 255.4-1ubuntu8.19), mount
+Recommends: default-dbus-system-bus | dbus-system-bus, networkd-dispatcher, systemd-timesyncd | time-daemon, systemd-resolved
+Suggests: systemd-container, systemd-homed, systemd-userdbd, systemd-boot, libfido2-1, libip4tc2, libp11-kit0, libqrencode4, libtss2-esys-3.0.2-0, libtss2-mu-4.0.1-0, libtss2-rc0, libtss2-tcti-device0, polkitd
+Conflicts: consolekit, libpam-ck-connector, opensysusers, systemd-shim
+Breaks: dracut (<< 059-5), less (<< 563), sicherboot (<< 0.1.6), systemd-repart (<< 250.2-3~)
+Replaces: systemd-repart (<< 250.2-3~)
+Filename: ./systemd_255.4-1ubuntu8.19_amd64.deb
+Size: 3475692
+MD5sum: fc500f2abe9eeca003c0e6566f44db42
+SHA1: b75b7d5cd65423d9c8f48c67c772681ea7d2d084
+SHA256: 40d77b8e62d3d2524ca1c4a9dbcfcd946c11ee730d859207d290b988952bcce7
+SHA512: 597d4143c38a8c8d6d02caf21576cd685b4bebb52c2645986d6af9b18c94585a70e4fe20270933261051c2014bab6167f3bec5fee03581b0afbba0dfe5dca00b
+Homepage: https://www.freedesktop.org/wiki/Software/systemd
+Description: system and service manager
+ systemd is a system and service manager for Linux. It provides aggressive
+ parallelization capabilities, uses socket and D-Bus activation for starting
+ services, offers on-demand starting of daemons, keeps track of processes using
+ Linux control groups, maintains mount and automount points and implements an
+ elaborate transactional dependency-based service control logic.
+ .
+ Installing the systemd package will not switch your init system unless you
+ boot with init=/lib/systemd/systemd or install systemd-sysv in addition.
+
+Package: tzdata
+Architecture: all
+Version: 2026f-0ubuntu0.24.04.1
+Multi-Arch: foreign
+Priority: required
+Section: localization
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: GNU Libc Maintainers <debian-glibc@lists.debian.org>
+Installed-Size: 1391
+Provides: tzdata-trixie
+Depends: debconf (>= 0.5) | debconf-2.0
+Breaks: tzdata-legacy (= 2023c-8ubuntu1)
+Replaces: tzdata-legacy (= 2023c-8ubuntu1)
+Filename: ./tzdata_2026f-0ubuntu0.24.04.1_all.deb
+Size: 283204
+MD5sum: 1b4fe1f7b9a48ad84c89c6b6512dc60f
+SHA1: c90ccde91ac566166a72f03c9fd002119e39233c
+SHA256: 9e6592d18ebbe2ac04f931089bb1d01836fc9702eb2514e3ad4a65eac5b50ca3
+SHA512: cce3b6b504514ba9531687ced893bd3cdf8c051778867270cba38e54b7172e2d6dc0c122ca0cc108d1928d252b3a5975b074babacd3aeb9a8649402e3320e25c
+Homepage: https://www.iana.org/time-zones
+Description: time zone and daylight-saving time data
+ This package contains data required for the implementation of
+ standard local time for many representative locations around the
+ globe. It is updated periodically to reflect changes made by
+ political bodies to time zone boundaries, UTC offsets, and
+ daylight-saving rules.
+
+Package: ucf
+Architecture: all
+Version: 3.0043+nmu1
+Multi-Arch: foreign
+Priority: standard
+Section: utils
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Manoj Srivastava <srivasta@debian.org>
+Installed-Size: 214
+Depends: debconf (>= 0.5) | debconf-2.0, sensible-utils
+Filename: ./ucf_3.0043+nmu1_all.deb
+Size: 56522
+MD5sum: 88dc8b850d2638b3b5d66e1522367974
+SHA1: a0f02dc6cfe4803f81fa19f26d574bdb7cd22862
+SHA256: 397e541af11db776ed7facf1674ee37b56e7de51348c9f077d7a283912c4b458
+SHA512: 2ea771c9f3372c1a66d03dffcad1b2c681bcb15c261fa4f253442424375ef83739eb9041687f146213cb8745335a61a1a9186383c4264e74788ae34a5d92a580
+Description: Update Configuration File(s): preserve user changes to config files
+ Debian policy mandates that user changes to configuration files must be
+ preserved during package upgrades. The easy way to achieve this behavior
+ is to make the configuration file a 'conffile', in which case dpkg
+ handles the file specially during upgrades, prompting the user as
+ needed.
+ .
+ This is appropriate only if it is possible to distribute a default
+ version that will work for most installations, although some system
+ administrators may choose to modify it. This implies that the
+ default version will be part of the package distribution, and must
+ not be modified by the maintainer scripts during installation (or at
+ any other time).
+ .
+ This script attempts to provide conffile-like handling for files that
+ may not be labelled conffiles, and are not shipped in a Debian package,
+ but handled by the postinst instead. This script allows one to
+ maintain files in /etc, preserving user changes and in general
+ offering the same facilities while upgrading that dpkg normally
+ provides for 'conffiles'.
+ .
+ Additionally, this script provides facilities for transitioning a
+ file that had not been provided with conffile-like protection to come
+ under this schema, and attempts to minimize questions asked at
+ installation time. Indeed, the transitioning facility is better than the
+ one offered by dpkg while transitioning a file from a non-conffile to
+ conffile status.
+
+Package: udev
+Architecture: amd64
+Version: 255.4-1ubuntu8.19
+Multi-Arch: foreign
+Priority: important
+Section: admin
+Source: systemd
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian systemd Maintainers <pkg-systemd-maintainers@lists.alioth.debian.org>
+Installed-Size: 10854
+Depends: libacl1 (>= 2.2.23), libblkid1 (>= 2.37.2), libc6 (>= 2.38), libcap2 (>= 1:2.10), libkmod2 (>= 15), libselinux1 (>= 3.1~), systemd | systemd-standalone-sysusers | systemd-sysusers, libudev1 (= 255.4-1ubuntu8.19), systemd-dev (>= 255.4-1ubuntu8.19)
+Recommends: systemd-hwe-hwdb
+Conflicts: systemd (<< 255~rc1-4~)
+Breaks: systemd (<< 255.4-1ubuntu8.19)
+Replaces: systemd (<< 255~rc1-4~)
+Filename: ./udev_255.4-1ubuntu8.19_amd64.deb
+Size: 1875048
+MD5sum: 4dad02016fbeb9bd6e66179dc3cbd88b
+SHA1: 3a9fa80a222ec4e40fe446e6764a172d19651b37
+SHA256: 4300b4ffb8e6143afa65b3cccaaad8ceb01ac4306238ec65a17237dd61f947c9
+SHA512: 0840361f77895f6cc16295ea105cf352d3f873cd877f65adbf1e7f942d791dc3630c99ee380703f3af6dffb2679c9ae6eae0d7db5ac4ea81512201406469c4c1
+Homepage: https://www.freedesktop.org/wiki/Software/systemd
+Description: /dev/ and hotplug management daemon
+ udev is a daemon which dynamically creates and removes device nodes from
+ /dev/, handles hotplug events and loads drivers at boot time.
+
+Package: util-linux
+Architecture: amd64
+Version: 2.39.3-9ubuntu6.7
+Multi-Arch: foreign
+Priority: required
+Essential: yes
+Section: utils
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: util-linux packagers <util-linux@packages.debian.org>
+Installed-Size: 3439
+Provides: hardlink
+Pre-Depends: libblkid1 (>= 2.37.2), libc6 (>= 2.38), libcap-ng0 (>= 0.7.9), libcrypt1 (>= 1:4.1.0), libmount1 (>= 2.39.1), libpam0g (>= 0.99.7.1), libselinux1 (>= 3.1~), libsmartcols1 (>= 2.38), libsystemd0, libtinfo6 (>= 6), libudev1 (>= 183), libuuid1 (>= 2.16), zlib1g (>= 1:1.1.4)
+Recommends: sensible-utils
+Suggests: dosfstools, kbd, util-linux-extra, util-linux-locales
+Conflicts: hardlink
+Replaces: hardlink
+Filename: ./util-linux_2.39.3-9ubuntu6.7_amd64.deb
+Size: 1128238
+MD5sum: 7abe2e0fe784a880633e75445819004a
+SHA1: d9f4123bc91738162e654f302131618a59431d57
+SHA256: 87935e6e31f3619836c2976dfd3febf4c0f9a4a5b9c63a40adc77934f2ad5086
+SHA512: 688f3f46274f21a29c3eabf815d7b60f8779f6507b5f2f968e10de7e274636fcc7811f26e620c047fe391413f0fe4bbf3785270371f16914e009999ed095c048
+Homepage: https://www.kernel.org/pub/linux/utils/util-linux/
+Description: miscellaneous system utilities
+ This package contains a number of important utilities, most of which
+ are oriented towards maintenance of your system. Some of the more
+ important utilities included in this package allow you to view kernel
+ messages, create new filesystems, view block device information,
+ interface with real time clock, etc.
+
+Package: xfsprogs
+Architecture: amd64
+Version: 6.6.0-1ubuntu2.1
+Priority: optional
+Section: admin
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: XFS Development Team <linux-xfs@vger.kernel.org>
+Installed-Size: 2996
+Provides: fsck-backend
+Depends: libblkid1 (>= 2.17.2), libc6 (>= 2.38), libdevmapper1.02.1 (>= 2:1.02.20), libedit2 (>= 2.11-20080614-0), libicu74 (>= 74.1-1~), libinih1 (>= 53), liburcu8t64 (>= 0.13.0), libuuid1 (>= 2.16), python3:any
+Suggests: xfsdump, acl, attr, quota
+Breaks: xfsdump (<< 3.0.0)
+Replaces: xfsdump (<< 3.0.0)
+Filename: ./xfsprogs_6.6.0-1ubuntu2.1_amd64.deb
+Size: 900936
+MD5sum: 0000fb83c7718dda72e468cc49e5f558
+SHA1: c511b80224d3d203642e0e1a7c599789201c3db0
+SHA256: 2da65187043b2f8739f68d919faec7c1a4c172804c6a7cd6d816e02dd941bc71
+SHA512: 7cfe18cddb6f1fc4b63797faf340e8f9a8f315e54fb4e253e6e0c7606ef3fba72417b3dd399331e1b9a1a9763a51458fbf6ea3d0288f567f2dfc32313537b02e
+Homepage: https://xfs.wiki.kernel.org/
+Description: Utilities for managing the XFS filesystem
+ A set of commands to use the XFS filesystem, including mkfs.xfs.
+ .
+ XFS is a high performance journaling filesystem which originated
+ on the SGI IRIX platform.  It is completely multi-threaded, can
+ support large files and large filesystems, extended attributes,
+ variable block sizes, is extent based, and makes extensive use of
+ Btrees (directories, extents, free space) to aid both performance
+ and scalability.
+ .
+ Refer to the documentation at https://xfs.wiki.kernel.org/
+ for complete details.
+

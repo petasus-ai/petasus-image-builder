@@ -32,12 +32,15 @@ make deps
 
 installs the packages that are missing: `guestfs-tools`, `libguestfs-xfs`, `python3-libguestfs`,
 `python3-pyyaml`, the UEFI firmware (`edk2-ovmf`, or `edk2-aarch64` on arm64), `qemu-kvm`, `qemu-img`,
-`podman`, `xorriso`, `dosfstools`, `gdisk`, `openssh-clients`. It installs nothing when that would upgrade or remove a package the host
-already has, and it never updates the host.
+`podman`, `xorriso`, `dosfstools`, `gdisk`, `openssh-clients`. It installs nothing when that would
+upgrade or remove a package the host already has, and it never updates the host. RHEL 10 and Rocky
+Linux 10 do not ship `gdisk`: on x86_64 `make deps` installs the [EPEL](https://docs.fedoraproject.org/en-US/epel/)
+10 build stored in `files/host/`; on arm64 enable EPEL first.
 
-A conversion of a guest that runs no node exporter downloads the official `node_exporter` release
-once, checks it against the release's checksum list and keeps it under `.cache/`. `NODE_EXPORTER_TARBALL` names a release tarball that is
-already on the host instead.
+`files/node_exporter/` stores the official Linux amd64 release tarball, and conversion extracts its
+binary for x86_64 guests. For arm64 guests it downloads the arm64 tarball of the same release from
+GitHub and checks it against the release's `sha256sums.txt`. `make node-exporter VERSION=x.y.z`
+replaces the stored tarball.
 
 ## Converting a disk
 
@@ -73,19 +76,48 @@ verification is not kept; its `manifest.json`, `verify.json` and serial consoles
 | `NETWORK` | `reset` (default), `keep` | whether the source NICs' configuration is set aside: see [What changes in the guest](#what-changes-in-the-guest) |
 | `UEFI_CONVERT` | `auto` (default), `never` | whether a disk without an EFI system partition is converted or refused |
 | `MISSING_MOUNTS` | `refuse` (default), `nofail` | what to do when fstab mounts a filesystem that is not on this disk |
-| `BUILD_REPO_FILE` | path | a `.repo` file (RHEL family) or an APT source file (`.list` or `.sources`) that is the only package source during the conversion |
-| `EL_REPO_ISO` | path | a RHEL-family installation DVD image that is the only package source during the conversion |
+| `REPO_URL` | HTTP URL | the installation ISO that replaces the guest's repositories during the conversion, on x86_64: see below |
 | `GUEST_STEP_TIMEOUT` | seconds (3600) | how long one step inside the guest (packages, services, boot loader) may run |
 | `SKIP_VERIFY` | `1` | convert without the verification boots; `make verify` runs them later |
 | `VERIFY_TIMEOUT` | seconds (900) | how long a verification boot may take to bring the guest agent up |
 | `VERIFY_EXTRA` | path | a shell script run as root in the verification VM; a non-zero exit fails the verification |
 
-A guest whose own repositories are reachable from the host needs neither repository option. A RHEL
-guest without a subscription, or a release whose repositories are gone, takes its packages from
-`EL_REPO_ISO` or `BUILD_REPO_FILE`; neither is left in the image. Packages are checked against the
-signing keys the guest already trusts. Repository metadata and downloaded packages stay in the
-conversion's memory, not on the guest's disk; the guest's root needs 100 MiB free for what is
-installed.
+Packages come from the guest's configured repositories by default. For a conversion without
+Internet access on x86_64, set `REPO_URL` to the HTTP root of the guest release's installation ISO,
+or of a mirror with the same layout, scheme included. The conversion appliance must be able to reach
+it; a loopback address points to the appliance itself. Conversions on arm64 refuse `REPO_URL`.
+
+DNF uses `REPO_URL/BaseOS` and `REPO_URL/AppStream` with `gpgcheck=0` and turns the
+`subscription-manager` and `product-id` plugins off, so an unregistered RHEL guest installs from its
+release's DVD. The RHEL and Rocky Linux DVDs of releases 8 to 10 carry every package the conversion
+installs. A guest updated past its DVD whose UEFI boot loader packages must be reinstalled needs a
+mirror that carries the installed versions.
+
+APT uses `deb [trusted=yes] REPO_URL <codename> main universe` and, when `files/ubuntu/<codename>/`
+exists, that directory as a second source. The Ubuntu live-server ISO lacks most of the packages the
+conversion installs, so the repository stores them for amd64 with each dependency that the release's
+container image (`docker.io/library/ubuntu:<codename>`) does not hold; a guest whose base packages are
+older than the image's can need versions neither source carries. Stored: `noble` (24.04).
+`make ubuntu-packages RELEASE=<codename>` stores another release, or refreshes a stored one, from the
+Ubuntu archive; it needs an x86_64 host with podman and Internet access. For a release with nothing
+stored, a guest that lacks any of these packages needs a mirror as `REPO_URL`.
+
+The repository definitions, metadata and downloaded packages stay in memory; the image keeps its own
+repository and subscription configuration. DNF's history and logs, or APT's logs, record the
+installation in the image, and DNF's logs name `REPO_URL`; `GENERALIZE=template` deletes the logs and
+keeps DNF's history. Package installation requires 100 MiB free on the guest's root filesystem.
+
+An installation ISO served from the conversion host, at one of the host's own addresses (`192.0.2.10`
+here):
+
+```bash
+sudo mkdir -p /srv/rhel-9.8
+sudo mount -o loop,ro rhel-9.8-x86_64-dvd.iso /srv/rhel-9.8
+python3 -m http.server 8090 --bind 192.0.2.10 --directory /srv/rhel-9.8 &
+make migrate SRC=/data/customer/app01.qcow2 NAME=app01 REPO_URL=http://192.0.2.10:8090
+```
+
+Whoever reaches that address can read the ISO while the server runs.
 
 ## What changes in the guest
 
@@ -95,15 +127,15 @@ Only what the platform needs is touched, and each change is listed in `manifest.
 |---|---|
 | Device references | `/dev/sdX`, `/dev/xvdX`, `/dev/nvmeXnYpZ` and MBR `PARTUUID` references in fstab, the kernel command line and the resume configuration become filesystem UUIDs. A `/dev/disk/by-id` or `by-path` link names the source's hardware, not a filesystem: for the root filesystem it becomes the root's UUID, anywhere else it counts as a filesystem that is not on this disk (see [Refusals](#refusals)). `/etc/lvm/devices/system.devices`, which pins physical volumes to the source's disk identifiers, is moved aside. |
 | Partition table | A disk with no EFI system partition becomes a GPT disk with one: see [BIOS disks](#bios-disks). |
-| Packages | Installed when missing: `cloud-init`, the partition grower (`cloud-utils-growpart`, with `gdisk` before RHEL-family 10, or `cloud-guest-utils`), `qemu-guest-agent`, `lvm2`, `xfsprogs`, `openssh-server`, `sudo`, `dosfstools`; `NetworkManager` on RHEL-family 8 and later, `netplan.io` on Ubuntu 18.04 and later; the UEFI GRUB packages when the disk had no UEFI loader. Nothing else is upgraded, except what a new package depends on and a `cloud-init` older than 22.3, which is upgraded when the repositories carry a newer one. |
+| Packages | Installed when missing: `cloud-init`, the partition grower (`cloud-utils-growpart`, with `gdisk` before RHEL-family 10, or `cloud-guest-utils`), `qemu-guest-agent`, `lvm2`, `xfsprogs`, `openssh-server`, `sudo`, `dosfstools`, `NetworkManager` (RHEL family) or `netplan.io` (Ubuntu); the UEFI GRUB packages when the disk lacks the UEFI fallback loader. Nothing else is upgraded, except what a new package depends on and a `cloud-init` older than 22.3, which is upgraded when the repositories carry a newer one. Conversion empties the DNF cache or APT's archives and package lists. |
 | cloud-init | A drop-in that sorts last sets `datasource_list: [ NoCloud, None ]`. `network:` and `manual_cache_clean` settings in the system configuration, `cloud-init.disabled`, `ds-identify.cfg`, unit masks and the previous instance's state under `/var/lib/cloud` are removed. |
-| Network | With `NETWORK=reset`, the profiles of the source's physical NICs, and of the bonds, bridges and VLANs built on them, move to `/var/backups/petasus-migrate/` (NetworkManager keyfiles, `ifcfg-*` with their route and rule files, netplan, systemd-networkd, `/etc/network/interfaces`). Loopback, dummy devices, bridges without a physical port and tunnels stay. Rules that pin interface names to the source's MAC addresses move too, DHCP leases are deleted, and a systemd `.link` file names the NIC at PCI `0000:01:00.0` `enp1s0`. |
+| Network | `NETWORK=reset` backs up and removes the profiles of the source's physical NICs and their dependent bonds, bridges and VLANs (NetworkManager keyfiles, `ifcfg-*` with their route and rule files, netplan, systemd-networkd, `/etc/network/interfaces`). Backups are under `/var/backups/petasus-migrate/`. Loopback, dummy devices, bridges without a physical port and tunnels stay. The reset also clears source NIC naming rules. `NETWORK=keep` skips this reset. Both modes clear DHCP leases and install a systemd `.link` file that names the NIC at PCI `0000:01:00.0` `enp1s0`. |
 | Kernel arguments | `net.ifnames`, `biosdevname` and the arguments that disable cloud-init or pin its datasource are removed. A serial console (`console=ttyS0`, `ttyAMA0` on arm64) and `modprobe.blacklist=nouveau,amdgpu nouveau.modeset=0` are added; an existing module blacklist is merged, not replaced. |
 | Guest agent | Enabled, with the RPC policy of every platform image: the RPCs that run commands, read or write files, or change passwords and SSH keys from the host side are closed. On an SELinux guest the boolean that lets the agent freeze filesystems is set. An agent older than QEMU 5.1, which reports the host name it read when it started, starts after cloud-init. |
 | node_exporter | Installed as `/usr/local/bin/node_exporter` with the unit `node_exporter.service` and the account `nodeusr`, serving the memory and InfiniBand collectors. A node exporter unit the guest already enables (`node_exporter`, `prometheus-node-exporter`, `node-exporter`) is left as it is. |
 | Guest firewall | An enabled firewalld or ufw gains a rule for 9100/tcp. Other rule sets are reported, not edited. |
 | Initramfs | Rebuilt for every installed kernel without fitting it to the build hardware (`hostonly="no"` for dracut, `MODULES=most` for initramfs-tools), with the virtio disk drivers. |
-| Boot loader | A UEFI GRUB is installed when the disk had none, and the removable-media loader is made sure of. |
+| Boot loader | A UEFI GRUB is installed when the disk has no loader at the removable-media path, and that loader is checked. |
 | SELinux | The mode is kept. Files are relabeled by the guest's own policy, keeping customizable types. |
 
 ### BIOS disks
@@ -137,7 +169,8 @@ platform does to a root disk it captures as an image.
 - is of another CPU architecture than the host;
 - has no partition table, holds LUKS volumes or software RAID members, or is hibernated;
 - has a volume group with physical volumes on other disks, or a filesystem named in fstab that does not mount;
-- runs no systemd, or a RHEL-family release before 7, or a kernel without virtio 1.0 drivers (before 4.0);
+- runs no systemd, a RHEL-family release before 8, an Ubuntu release before 22.04, or a kernel without
+  virtio 1.0 drivers (before 4.0);
 - has neither dracut nor initramfs-tools;
 - mounts a filesystem that is not on this disk (`MISSING_MOUNTS=nofail` converts anyway and marks the
   entry `nofail`; `/`, `/usr`, `/var`, `/etc`, `/boot` and `/boot/efi` are always refused);
@@ -197,29 +230,24 @@ large. The import is finished when the image's `phase` is `Succeeded`.
 
 ## Guests
 
-Converted and verified with this tool on x86_64; the sources marked *platform VM* were also
+Converted and verified with this tool on x86_64. The sources marked *platform VM* were also
 registered and started as a platform VM. `tests/e2e/fixtures.sh` builds every source.
 
 | Source | Platform VM | Restricted |
 |---|---|---|
 | Rocky Linux 8.10 GenericCloud | yes | |
-| Rocky Linux 9 GenericCloud without cloud-init and guest agent, `net.ifnames=0`, a static `ifcfg-eth0`, `/dev/sda` names in fstab and on the kernel command line, an initramfs without virtio drivers, firewalld admitting SSH only, no reachable repository (packages from the Rocky DVD) | yes | |
+| Rocky Linux 9 GenericCloud without cloud-init and guest agent, `net.ifnames=0`, a static `ifcfg-eth0`, `/dev/sda` names in fstab and on the kernel command line, an initramfs without virtio drivers, firewalld admitting SSH only, no reachable repository (packages from the Rocky DVD through `REPO_URL`) | yes | |
 | Rocky Linux 9 GenericCloud LVM | | `root-growth` |
 | Rocky Linux 10 GenericCloud | | |
-| RHEL 9.8 minimal install from the DVD, on BIOS (MBR) and on UEFI: LVM, a static address, firewalld, no cloud-init, not registered, packages from the DVD | | `root-growth` |
-| RHEL 10.2 minimal install from the DVD, on BIOS (GPT with a BIOS boot partition) and on UEFI: LVM, a static address, firewalld, no cloud-init, not registered, packages from the DVD | | `root-growth` |
-| CentOS 7 GenericCloud 2211: BIOS, MBR, packages from the CentOS vault | yes | `password-user`, `local-scratch` |
-| CentOS 7.8 installed by virt-builder: BIOS, GPT with a BIOS boot partition, no cloud-init | | `password-user`, `local-scratch` |
-| Ubuntu 20.04 cloud image | | `local-scratch` |
-| Ubuntu 20.04 installed by virt-builder: BIOS, MBR with a logical root partition and a FAT `/boot/efi` without a UEFI loader, no cloud-init | yes | `local-scratch` |
+| RHEL 9.8 minimal install from the DVD, on BIOS (MBR) and on UEFI: LVM, a static address, firewalld, no cloud-init, not registered, packages from the DVD through `REPO_URL` | | `root-growth` |
+| RHEL 10.2 minimal install from the DVD, on BIOS (GPT with a BIOS boot partition) and on UEFI: LVM, a static address, firewalld, no cloud-init, not registered | | `root-growth` |
 | Ubuntu 22.04 cloud image with cloud-init disabled and pinned to another datasource with networking off, a static netplan for the source's NIC, a MAC-pinned interface name, `net.ifnames=0`, ufw admitting SSH only | yes | `local-scratch` |
 | Ubuntu 24.04 cloud image | | |
+| Ubuntu 24.04 cloud image without `cloud-init`, `lvm2`, `xfsprogs`, `dosfstools` and `cloud-guest-utils` and without its EFI system partition, packages from the live-server ISO through `REPO_URL` and from `files/ubuntu/noble` | | |
 | Ubuntu 26.04 cloud image | yes | |
 
-Other RHEL-family releases from 7 and Ubuntu releases from 18.04 take the same code paths. Ubuntu
-16.04 converts without netplan, its network rendered by cloud-init through ifupdown, and is not
-verified. Not verified: RHEL 7 and 8 (their paths were exercised with CentOS 7 and Rocky Linux 8),
-Debian, and arm64 hosts and guests.
+Other RHEL-family releases from 8 and Ubuntu releases from 22.04 take the same code paths. Not
+verified: RHEL 8 (its paths were exercised with Rocky Linux 8), Debian, and arm64 guests.
 
 ## Limits
 
@@ -233,15 +261,21 @@ Debian, and arm64 hosts and guests.
 
 ```bash
 make test                                              # unit tests, script syntax
-tests/e2e/fixtures.sh ~/fixtures                       # public images and hostile variants of them
+tests/e2e/fixtures.sh ~/fixtures                       # public x86_64 images and variants of them
 make migrate SRC=~/fixtures/rocky-9-hostile.qcow2 NAME=t1 \
-  EL_REPO_ISO=~/fixtures/rocky-9-dvd.iso VERIFY_EXTRA=$PWD/tests/e2e/preserved.sh
+  REPO_URL=http://repo.example.com/rocky9 VERIFY_EXTRA=$PWD/tests/e2e/preserved.sh   # the mounted Rocky 9 DVD is served over HTTP at this URL
+tests/e2e/fixtures.sh ~/fixtures rhel-9-uefi rhel-10-uefi                            # RHEL from ~/fixtures/rhel-9-dvd.iso and rhel-10-dvd.iso
+make ubuntu-packages RELEASE=jammy                     # store the packages for another Ubuntu release
 ```
+
+The `rhel-*` fixtures are unattended minimal installs from a RHEL DVD of the host's architecture,
+which Red Hat supplies to its customers. `-bios` and `-uefi` name the firmware; an arm64 host
+installs `-uefi` only.
 
 | Path | Content |
 |---|---|
 | `bin/petasus-migrate`, `pmig/` | the command line and the host side: inspection, text edits of guest files through libguestfs, relocation, verification, packaging |
 | `guest/` | POSIX shell scripts that run inside the guest's root filesystem: packages, services, initramfs and boot loader |
-| `files/` | files installed into the guest |
+| `files/` | files installed into the guest, and the packages stored for conversions without Internet access |
 | `containerdisk/Containerfile` | the containerDisk image |
 | `tests/` | unit tests; `tests/e2e/` prepares source disks and checks that a workload survived |

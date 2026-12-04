@@ -8,11 +8,11 @@ GIB = 1 << 30
 
 
 def part(num, start, size, kind="data", ptype=LINUX_GUID, **extra):
-    return {"num": num, "start": start, "end": start + size - 1, "size": size, "kind": kind, "type": ptype, **extra}
+    return {"num": num, "start": start, "end": start + size - 1, "kind": kind, "type": ptype, **extra}
 
 
-def disk(parts, size=10 * GIB, parttype="msdos", **extra):
-    return {"size": size, "sector_size": 512, "parttype": parttype, "partitions": parts, "disk_guid": None, **extra}
+def disk(parts, size=10 * GIB, **extra):
+    return {"size": size, "sector_size": 512, "partitions": parts, "disk_guid": None, **extra}
 
 
 class Layout(unittest.TestCase):
@@ -24,7 +24,7 @@ class Layout(unittest.TestCase):
         self.assertEqual(esp["type"], ESP_GUID)
         self.assertEqual((root["num"], root["start"]), (1, MIB + ESP_BYTES))
         self.assertEqual(root["end"] - root["start"], 10 * GIB - MIB - 1)
-        # Room for the backup partition table after the last partition, on a whole-MiB disk.
+        # The backup GPT needs space after the last partition.
         self.assertGreaterEqual(layout["size"] - root["end"] - 1, 34 * 512)
         self.assertEqual(layout["size"] % MIB, 0)
 
@@ -53,7 +53,7 @@ class Layout(unittest.TestCase):
         source = disk([
             part(1, MIB, MIB, kind="bios_boot", ptype="21686148-6449-6E6F-744E-656564454649", guid="A" * 8 + "-0000-0000-0000-000000000001", name="bios", attributes=0),
             part(4, 2 * MIB, GIB, guid="B" * 8 + "-0000-0000-0000-000000000004", name="root", attributes=1 << 60),
-        ], parttype="gpt", disk_guid="C" * 8 + "-0000-0000-0000-00000000000C")
+        ], disk_guid="C" * 8 + "-0000-0000-0000-00000000000C")
         layout = plan_layout(source)
         args = sgdisk_args(layout)
         self.assertIn(f"--disk-guid={'C' * 8}-0000-0000-0000-00000000000C", args)

@@ -22,7 +22,7 @@ FAT32_MIN_CLUSTERS = 65525
 ESP_CLUSTER_SECTORS = 4
 
 
-def plan_layout(disk: dict, esp_bytes: int = ESP_BYTES, esp_source: int | None = None) -> dict:
+def plan_layout(disk: dict, esp_source: int | None = None) -> dict:
     """Where every partition lands on the new disk. Offsets are bytes; `end` is inclusive.
 
     esp_source names a FAT partition the guest already mounts at /boot/efi: it becomes the EFI
@@ -37,7 +37,7 @@ def plan_layout(disk: dict, esp_bytes: int = ESP_BYTES, esp_source: int | None =
         raise MigrateError("the partition table has no free entry for an EFI system partition")
     first = min(part["start"] for part in parts)
     # Everything moves by one constant, so the partitions keep their alignment to each other.
-    room = 0 if esp_source else esp_bytes
+    room = 0 if esp_source else ESP_BYTES
     shift = -(-(room + max(0, MIB - first)) // MIB) * MIB
     layout = []
     for part in sorted(parts, key=lambda part: part["num"]):
@@ -63,7 +63,7 @@ def plan_layout(disk: dict, esp_bytes: int = ESP_BYTES, esp_source: int | None =
             "num": max(entry["num"] for entry in layout) + 1,
             "source": None,
             "start": MIB,
-            "end": MIB + esp_bytes - 1,
+            "end": MIB + ESP_BYTES - 1,
             "type": ESP_GUID,
             "name": "EFI System Partition",
             "guid": None,
@@ -114,7 +114,7 @@ def relocate(source: str, source_format: str, dest: str, disk: dict, esp_source:
             raise MigrateError("the new EFI system partition is not a valid FAT32 filesystem")
 
     copies = [entry for entry in layout["partitions"] if entry["source"] is not None]
-    with Guest(source, fmt=source_format, readonly=True, extra=[{"path": dest, "format": "raw", "readonly": False}]) as guest:
+    with Guest(source, fmt=source_format, readonly=True, output_disk=dest) as guest:
         g = guest.g
         # Two disks carry the same LVM identities once a physical volume is copied: keep LVM out of it.
         g.vg_activate_all(False)

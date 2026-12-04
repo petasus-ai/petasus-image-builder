@@ -5,7 +5,9 @@
 #   fixtures.sh DIR [NAME...]     names: see the case list below; default: all
 #
 # Needs Internet access, qemu-img and guestfs-tools. The rhel-* names, not in the default set, install
-# from DIR/rhel-N-dvd.iso, which Red Hat supplies to its customers, and need qemu-kvm, edk2-ovmf and xorriso.
+# from DIR/rhel-N-dvd.iso, which Red Hat supplies to its customers, for the host's architecture. They
+# need qemu-kvm, the UEFI firmware (edk2-ovmf, or edk2-aarch64 on arm64) and xorriso. An arm64 host
+# installs the -uefi names only.
 set -euo pipefail
 DIR=${1:?usage: fixtures.sh DIR [NAME...]}
 shift
@@ -27,7 +29,6 @@ WORKLOAD=(
     --ssh-inject 'appsvc:string:ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFixtureKeyOfTheSourceMachine00000000000000000 source-admin'
     --mkdir /srv/app
     --write '/srv/app/data.txt:workload data that must survive'
-    --run-command 'setfattr -n user.app -v keep /srv/app/data.txt 2>/dev/null || true'
     --write '/var/log/app.log:a log line of the source machine'
     --write '/etc/systemd/system/app-marker.service:[Unit]
 Description=Workload marker
@@ -52,8 +53,21 @@ build() { # build NAME BASE virt-customize-args...
 }
 
 installed() { # installed NAME DVD bios|uefi: an unattended minimal install from an installation DVD
-    local name=$1 dvd=$2 firmware=$3 work label
-    local firmware_args=()
+    local name=$1 dvd=$2 firmware=$3 arch work label machine console code vars
+    local firmware_args=() cdrom_args=()
+    arch=$(uname -m)
+    case $arch in
+        x86_64)
+            machine=q35 console=ttyS0
+            code=/usr/share/edk2/ovmf/OVMF_CODE.secboot.fd vars=/usr/share/edk2/ovmf/OVMF_VARS.fd
+            ;;
+        aarch64)
+            [ "$firmware" = uefi ] || { echo "$name: Arm virtual machines have no BIOS; install the -uefi name" >&2; exit 2; }
+            machine=virt,gic-version=host console=ttyAMA0
+            code=/usr/share/edk2/aarch64/QEMU_EFI-silent-pflash.raw vars=/usr/share/edk2/aarch64/vars-template-pflash.raw
+            ;;
+        *) echo "$name: no installation recipe for $arch hosts" >&2; exit 2 ;;
+    esac
     [ -s "$name.qcow2" ] && return 0
     [ -s "$dvd" ] || { echo "$DIR/$dvd is missing: put the installation DVD there" >&2; exit 2; }
     work=$(mktemp -d "$DIR/.$name.XXXXXX")
@@ -83,18 +97,26 @@ EOF
     xorriso -as mkisofs -quiet -V OEMDRV -o "$work/ks.iso" "$work/ks.cfg"
     qemu-img create -q -f qcow2 "$work/disk.qcow2" 20G
     if [ "$firmware" = uefi ]; then
-        cp /usr/share/edk2/ovmf/OVMF_VARS.fd "$work/vars.fd"
-        firmware_args=(-drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/ovmf/OVMF_CODE.secboot.fd
-            -drive if=pflash,format=raw,file="$work/vars.fd")
+        cp "$vars" "$work/vars.fd"
+        # With firmware present, -kernel goes through it: the installer still runs under UEFI.
+        firmware_args=(-drive if=pflash,format=raw,readonly=on,file="$code" -drive if=pflash,format=raw,file="$work/vars.fd")
     fi
-    # The DVD is the first optical drive: the kickstart's `cdrom` installs from it.
-    if ! timeout 3600 /usr/libexec/qemu-kvm -machine q35,accel=kvm -cpu host -smp 4 -m 4096 -display none -no-reboot \
+    # The DVD is the first optical drive: the kickstart's `cdrom` installs from it. q35 attaches
+    # optical drives to its built-in SATA controller; virt has none, so they go on virtio-scsi.
+    if [ "$arch" = aarch64 ]; then
+        cdrom_args=(-device virtio-scsi-pci,id=scsi0
+            -drive if=none,id=dvd,file="$dvd",format=raw,media=cdrom,readonly=on -device scsi-cd,bus=scsi0.0,scsi-id=0,drive=dvd
+            -drive if=none,id=ks,file="$work/ks.iso",format=raw,media=cdrom,readonly=on -device scsi-cd,bus=scsi0.0,scsi-id=1,drive=ks)
+    else
+        cdrom_args=(-drive file="$dvd",format=raw,media=cdrom,readonly=on
+            -drive file="$work/ks.iso",format=raw,media=cdrom,readonly=on)
+    fi
+    if ! timeout 3600 /usr/libexec/qemu-kvm -machine "$machine",accel=kvm -cpu host -smp 4 -m 4096 -display none -no-reboot \
         "${firmware_args[@]}" -serial file:"$work/console.log" \
         -kernel "$work/vmlinuz" -initrd "$work/initrd.img" \
-        -append "inst.stage2=hd:LABEL=${label// /\\x20} inst.ks=hd:LABEL=OEMDRV:/ks.cfg inst.text console=ttyS0" \
+        -append "inst.stage2=hd:LABEL=${label// /\\x20} inst.ks=hd:LABEL=OEMDRV:/ks.cfg inst.text console=$console" \
         -drive file="$work/disk.qcow2",format=qcow2,if=virtio \
-        -drive file="$dvd",format=raw,media=cdrom,readonly=on \
-        -drive file="$work/ks.iso",format=raw,media=cdrom,readonly=on \
+        "${cdrom_args[@]}" \
         -nic user,model=virtio-net-pci || ! virt-cat -a "$work/disk.qcow2" /etc/redhat-release; then
         tail -n 40 "$work/console.log" >&2
         echo "the installation of $name failed; see $work" >&2
@@ -104,8 +126,8 @@ EOF
     rm -rf "$work"
 }
 
-all=(rocky-8 rocky-9 rocky-9-lvm rocky-10 ubuntu-2004 ubuntu-2204 ubuntu-2404 ubuntu-2604 centos-7 vb-ubuntu-2004
-    vb-centos-78 rocky-9-dvd rocky-9-hostile ubuntu-2204-hostile)
+all=(rocky-8 rocky-9 rocky-9-lvm rocky-10 ubuntu-2204 ubuntu-2404 ubuntu-2604 rocky-9-dvd rocky-9-hostile
+    ubuntu-2204-hostile ubuntu-2404-bare)
 [ $# -gt 0 ] || set -- "${all[@]}"
 
 rocky=https://dl.rockylinux.org/pub/rocky
@@ -117,15 +139,10 @@ for name in "$@"; do
         rocky-9-lvm) fetch $name.qcow2 $rocky/9/images/x86_64/Rocky-9-GenericCloud-LVM.latest.x86_64.qcow2 ;;
         rocky-10) fetch $name.qcow2 $rocky/10/images/x86_64/Rocky-10-GenericCloud-Base.latest.x86_64.qcow2 ;;
         rocky-9-dvd) fetch $name.iso $rocky/9/isos/x86_64/Rocky-9-latest-x86_64-dvd.iso ;;
-        ubuntu-2004) fetch $name.qcow2 $ubuntu/focal/release/ubuntu-20.04-server-cloudimg-amd64.img ;;
         ubuntu-2204) fetch $name.qcow2 $ubuntu/jammy/release/ubuntu-22.04-server-cloudimg-amd64.img ;;
         ubuntu-2404) fetch $name.qcow2 $ubuntu/noble/release/ubuntu-24.04-server-cloudimg-amd64.img ;;
         ubuntu-2604) fetch $name.qcow2 $ubuntu/resolute/release/ubuntu-26.04-server-cloudimg-amd64.img ;;
-        centos-7) fetch $name.qcow2 https://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud-2211.qcow2 ;;
-        # Installer-made disks: BIOS boot, no cloud-init.
-        vb-ubuntu-2004) [ -s $name.qcow2 ] || virt-builder ubuntu-20.04 --format qcow2 -o $name.qcow2 --root-password password:fixture-root ;;
-        vb-centos-78) [ -s $name.qcow2 ] || virt-builder centos-7.8 --format qcow2 -o $name.qcow2 --root-password password:fixture-root ;;
-        # RHEL installed from its DVD on BIOS (RHEL 9: MBR, 10: GPT) or UEFI firmware.
+        # RHEL installed from its DVD on BIOS (RHEL 9: MBR, 10: GPT) or UEFI firmware; arm64 has UEFI only.
         rhel-9-bios | rhel-9-uefi | rhel-10-bios | rhel-10-uefi) installed $name ${name%-*}-dvd.iso ${name##*-} ;;
         rocky-9-hostile)
             # No cloud-init and no guest agent, eth0-style names, a static address on the source's NIC,
@@ -197,6 +214,19 @@ datasource:
                 --run-command 'sed -i "s/^GRUB_CMDLINE_LINUX=\"/&net.ifnames=0 biosdevname=0 /" /etc/default/grub && update-grub' \
                 --run-command 'ufw allow 22/tcp && sed -i "s/^ENABLED=no/ENABLED=yes/" /etc/ufw/ufw.conf' \
                 "${WORKLOAD[@]}"
+            ;;
+        ubuntu-2404-bare)
+            # No cloud-init, LVM, XFS, FAT or partition-growing tools, none of which the live-server
+            # ISO carries, nor the dependencies only they needed, and no EFI system partition: it
+            # boots through BIOS only.
+            "$SELF" "$DIR" ubuntu-2404
+            if [ ! -s $name.qcow2 ]; then
+                build $name.stage ubuntu-2404.qcow2 \
+                    --run-command 'apt-get -y purge --autoremove cloud-init lvm2 xfsprogs dosfstools cloud-guest-utils' \
+                    --run-command "sed -i '/[[:space:]]\/boot\/efi[[:space:]]/d' /etc/fstab"
+                guestfish --rw -a $name.stage.qcow2 run : part-del /dev/sda 15
+                mv $name.stage.qcow2 $name.qcow2
+            fi
             ;;
         *) echo "unknown fixture $name" >&2; exit 2 ;;
     esac

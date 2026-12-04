@@ -88,15 +88,13 @@ NETWORK_CONFIG = f"version: 2\nethernets:\n  {POD_NIC}:\n    dhcp4: true\n"
 
 # Runs as root in the guest; prints key=value lines.
 PROBE = r"""
-export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C.UTF-8
 kv() { printf '%s=%s\n' "$1" "$(printf '%s' "$2" | tr '\n' ' ')"; }
 kv efi "$([ -d /sys/firmware/efi ] && echo yes || echo no)"
 root=$(findmnt -no SOURCE / | sed 's/\[.*//')
 kv root_source "$root"
 kv root_disks "$(lsblk -sno NAME,TYPE "$root" 2>/dev/null | awk '$2=="disk"{gsub(/[^a-z0-9]/,"",$1); print $1}' | sort -u)"
-kv root_fstype "$(findmnt -no FSTYPE /)"
 kv root_fs_bytes "$(df -B1 --output=size / | tail -n 1 | tr -d ' ')"
-kv root_dev_bytes "$(lsblk -bdno SIZE "$root" 2>/dev/null | head -n 1 | tr -d ' ')"
 disk=vda
 end=0
 for part in /sys/block/$disk/$disk*; do
@@ -127,9 +125,7 @@ kv lvm_devicesfile "$(lvm vgcreate --help 2>&1 | grep -c -- '--devicesfile')"
 kv failed_units "$(systemctl --failed --no-legend --plain 2>/dev/null | awk '{print $1}')"
 kv qga_bool "$(getsebool virt_qemu_ga_read_nonsecurity_files 2>/dev/null)"
 kv password_hash "$(getent shadow __PWUSER__ | cut -d: -f2 | cut -c1-3)"
-kv kernel "$(uname -r)"
 kv boot_id "$(cat /proc/sys/kernel/random/boot_id)"
-kv os "$(. /etc/os-release && echo "$PRETTY_NAME")"
 """
 
 
@@ -164,7 +160,6 @@ class Machine:
         os.makedirs(self.workdir)
         self.info = arch_info(arch)
         self.arch = arch
-        self.index = index
         self.hostname = f"pmig-verify-{index}"
         self.mac = "02:50:4d:49:47:%02x" % index
         self.ssh_port, self.metrics_port = free_port(), free_port()
@@ -204,7 +199,7 @@ class Machine:
 
     def command(self) -> list:
         """The QEMU command line, after the one libvirt builds for the platform's virtual machines."""
-        info, work = self.info, self.workdir
+        info = self.info
         qemu = first_existing(info["qemu"], "QEMU")
         code = first_existing(info["ovmf_code"], "UEFI firmware")
 
@@ -217,7 +212,7 @@ class Machine:
                     "-blockdev", json.dumps({"driver": driver, "file": f"{node}-file", "node-name": node,
                                              "read-only": readonly})]
 
-        cmd = [qemu, "-name", f"pmig-verify-{self.index}", "-no-user-config", "-nodefaults", "-display", "none",
+        cmd = [qemu, "-name", self.hostname, "-no-user-config", "-nodefaults", "-display", "none",
                "-cpu", "host", "-smp", "2", "-m", "2048", "-boot", "strict=on",
                "-smbios", f"type=1,manufacturer=KubeVirt,product=None,uuid={uuid.uuid4()},family=KubeVirt"]
         cmd += blockdev("pflash0", code, "raw", True) + blockdev("pflash1", self.vars, "raw", False)
@@ -254,7 +249,6 @@ class Machine:
         cmd += device(driver="virtio-balloon-pci-non-transitional", id="balloon0", bus="pci.9", addr="0x0")
         cmd += ["-object", json.dumps({"qom-type": "rng-random", "id": "objrng0", "filename": "/dev/urandom"})]
         cmd += device(driver="virtio-rng-pci-non-transitional", rng="objrng0", id="rng0", bus="pci.10", addr="0x0")
-        cmd += ["-qmp", f"unix:{os.path.join(self.sockets, 'qmp')},server=on,wait=off"]
         return cmd
 
     def start(self) -> None:
@@ -284,25 +278,23 @@ class Machine:
         except AgentError:
             pass
         process = self.process
-        if process is None:
-            return
         try:
             process.wait(timeout=90)
         except subprocess.TimeoutExpired:
             process.kill()
             process.wait()
 
-    def serial_tail(self, lines: int = 25) -> str:
+    def serial_tail(self) -> str:
         try:
             with open(self.serial_log, encoding="utf-8", errors="replace") as handle:
-                return "\n".join(handle.read().splitlines()[-lines:])
+                return "\n".join(handle.read().splitlines()[-25:])
         except OSError:
             return ""
 
 
 class Ssh:
     def __init__(self, port: int, key: str, workdir: str):
-        self.port, self.key, self.workdir = port, key, workdir
+        self.key, self.workdir = key, workdir
         self.options = ["-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null", "-o", "LogLevel=ERROR",
                         "-o", "ConnectTimeout=8", "-o", "IdentitiesOnly=yes", "-p", str(port)]
 

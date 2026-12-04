@@ -1,68 +1,53 @@
 #!/bin/sh
-# Install what the platform needs and the guest lacks. Nothing else is upgraded, except cloud-init
+# Install what the platform needs and the guest lacks. Nothing else is upgraded, except a cloud-init
 # older than the release that reads the platform's password users.
 . ./lib.sh
 
 REPO_DIR=$PM_DIR/repos
-MEDIA=$PM_DIR/media
-# cloud-init reads the password users of the platform's user-data from this release on.
+REPO_URL=${PM_REPO_URL%/}
+# chpasswd.users requires cloud-init 22.3.
 CLOUD_INIT_FLOOR=22.3
 
-cleanup() {
-    if grep -qs " $MEDIA " /proc/mounts; then umount "$MEDIA" || umount -l "$MEDIA"; fi
-    [ "${POLICY_RC:-}" = ours ] && rm -f /usr/sbin/policy-rc.d
-    return 0
-}
-trap cleanup EXIT
-
-# Build-time repositories: an installation DVD attached as a disk, or the operator's repository file.
-if [ -n "${PM_MEDIA_DEV:-}" ]; then
-    [ "$FAMILY" = el ] || fail repos "an installation DVD is a RHEL-family source"
-    mkdir -p "$MEDIA" "$REPO_DIR"
-    # The appliance may still be probing the drive right after it starts.
-    mount -o ro "$PM_MEDIA_DEV" "$MEDIA" || { sleep 5 && mount -o ro "$PM_MEDIA_DEV" "$MEDIA"; } ||
-        fail repos "the installation DVD does not mount"
-    keys=$(for key in /etc/pki/rpm-gpg/RPM-GPG-KEY-*; do [ -f "$key" ] && printf 'file://%s ' "$key"; done)
-    [ -n "$keys" ] || fail repos "the guest has no RPM signing keys under /etc/pki/rpm-gpg to check the DVD's packages with"
-    : >"$REPO_DIR/media.repo"
-    if [ -d "$MEDIA/BaseOS" ]; then trees="BaseOS AppStream"; else trees=.; fi
-    for tree in $trees; do
-        [ -d "$MEDIA/$tree/repodata" ] || fail repos "the DVD has no repository at $tree"
-        case "$tree" in .) id=root ;; *) id=$(printf '%s' "$tree" | tr 'A-Z' 'a-z') ;; esac
-        printf '[petasus-media-%s]\nname=installation media %s\nbaseurl=file://%s/%s\nenabled=1\ngpgcheck=1\ngpgkey=%s\n\n' \
-            "$id" "$tree" "$MEDIA" "$tree" "$keys" >>"$REPO_DIR/media.repo"
-    done
-fi
-
 if [ "$FAMILY" = el ]; then
-    if have dnf; then PM=dnf; else PM=yum; fi
     # Metadata and downloaded packages stay in the scratch directory, off the guest's disk.
-    PM_OPTS="-y --setopt=timeout=30 --setopt=retries=3 --setopt=cachedir=$PM_DIR/cache --setopt=keepcache=0"
-    [ "$PM" = dnf ] && PM_OPTS="$PM_OPTS --setopt=install_weak_deps=False"
-    if [ -d "$REPO_DIR" ] && ls "$REPO_DIR"/*.repo >/dev/null 2>&1; then
-        # The RHEL subscription plugins would record the build repositories as the products' sources.
-        PM_OPTS="$PM_OPTS --setopt=reposdir=$REPO_DIR --disableplugin=subscription-manager,product-id"
-        info repos "packages come from the build repositories only"
+    PM_OPTS="-y --setopt=timeout=30 --setopt=retries=3 --setopt=cachedir=$PM_DIR/cache --setopt=keepcache=0 --setopt=install_weak_deps=False"
+    if [ -n "$REPO_URL" ]; then
+        mkdir -p "$REPO_DIR"
+        for tree in BaseOS AppStream; do
+            printf '[petasus-%s]\nname=%s\nbaseurl=%s/%s\ngpgcheck=0\n\n' "$tree" "$tree" "$REPO_URL" "$tree"
+        done >"$REPO_DIR/petasus.repo"
+        # Repositories in dnf.conf stay off too; the subscription plugins would record these as product sources.
+        PM_OPTS="$PM_OPTS --setopt=reposdir=$REPO_DIR --disablerepo=* --enablerepo=petasus-BaseOS,petasus-AppStream"
+        PM_OPTS="$PM_OPTS --disableplugin=subscription-manager,product-id"
+        info repos "packages come from $REPO_URL only"
     fi
-    pm_install() { $PM $PM_OPTS install "$@"; }
-    pm_reinstall() { $PM $PM_OPTS reinstall "$@"; }
-    pm_upgrade() { $PM $PM_OPTS upgrade "$@"; }
+    pm_install() { dnf $PM_OPTS install "$@"; }
+    pm_reinstall() { dnf $PM_OPTS reinstall "$@"; }
+    pm_upgrade() { dnf $PM_OPTS upgrade "$@"; }
 else
-    # No prompts, and no restart advice from needrestart: it would wait for a key press.
+    # Package installation must run unattended, including needrestart.
     export DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1
-    # Package lists and downloaded packages stay in the scratch directory, off the guest's disk.
+    # Package lists, downloaded packages and APT's caches stay in the scratch directory.
     mkdir -p "$PM_DIR/cache/lists/partial" "$PM_DIR/cache/archives/partial"
-    APT_OPTS="-y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o Acquire::Retries=2 -o Acquire::ForceIPv4=true -o APT::Sandbox::User=root -o Dir::State::lists=$PM_DIR/cache/lists -o Dir::Cache::archives=$PM_DIR/cache/archives"
-    if [ -d "$REPO_DIR" ] && ls "$REPO_DIR"/build.* >/dev/null 2>&1; then
-        source_file=$(ls "$REPO_DIR"/build.* | head -n 1)
-        APT_OPTS="$APT_OPTS -o Dir::Etc::sourcelist=$source_file -o Dir::Etc::sourceparts=/dev/null"
-        info repos "packages come from the build repositories only"
+    APT_OPTS="-y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o Acquire::Retries=2 -o Acquire::ForceIPv4=true -o APT::Sandbox::User=root -o Dir::State::lists=$PM_DIR/cache/lists -o Dir::Cache=$PM_DIR/cache -o Dir::Cache::archives=$PM_DIR/cache/archives"
+    if [ -n "$REPO_URL" ]; then
+        [ -n "$OS_CODENAME" ] || fail repos "the guest's os-release names no VERSION_CODENAME for the APT suite"
+        mkdir -p "$REPO_DIR"
+        # The platform's packages are in main, qemu-guest-agent in universe. APT skips a missing component.
+        printf 'deb [trusted=yes] %s %s main universe\n' "$REPO_URL" "$OS_CODENAME" >"$REPO_DIR/petasus.list"
+        if [ -n "$PM_PACKAGES" ]; then
+            printf 'deb [trusted=yes] file:%s ./\n' "$PM_PACKAGES" >>"$REPO_DIR/petasus.list"
+            info repos "packages come from $REPO_URL and the packages stored for $OS_CODENAME only"
+        else
+            info repos "packages come from $REPO_URL only"
+        fi
+        APT_OPTS="$APT_OPTS -o Dir::Etc::sourcelist=$REPO_DIR/petasus.list -o Dir::Etc::sourceparts=/dev/null"
     fi
-    # Package scripts must not start services: nothing of the guest runs here.
+    # Suppress service starts in the chroot.
     if [ ! -e /usr/sbin/policy-rc.d ]; then
         printf '#!/bin/sh\nexit 101\n' >/usr/sbin/policy-rc.d
         chmod 755 /usr/sbin/policy-rc.d
-        POLICY_RC=ours
+        trap 'rm -f /usr/sbin/policy-rc.d' EXIT
     fi
     APT_UPDATED=
     apt_update() {
@@ -73,12 +58,9 @@ else
     # shellcheck disable=SC2086
     pm_install() { apt_update && apt-get $APT_OPTS --no-install-recommends install "$@"; }
     # shellcheck disable=SC2086
-    pm_reinstall() { apt_update && apt-get $APT_OPTS --no-install-recommends install --reinstall "$@"; }
-    # shellcheck disable=SC2086
     pm_upgrade() { apt_update && apt-get $APT_OPTS --no-install-recommends install --only-upgrade "$@"; }
 fi
 
-# retry COMMAND...: package mirrors fail transiently.
 retry() {
     _try=1
     while ! "$@"; do
@@ -88,20 +70,21 @@ retry() {
     done
 }
 
+# The Makefile's UBUNTU_PACKAGES stores the Ubuntu choices for conversions with REPO_URL.
+wanted="cloud-init qemu-guest-agent lvm2 xfsprogs openssh-server sudo dosfstools"
 if [ "$FAMILY" = el ]; then
-    wanted="cloud-init cloud-utils-growpart qemu-guest-agent lvm2 xfsprogs openssh-server sudo dosfstools"
-    # growpart before 0.31 grows a GPT partition with sgdisk; releases from 10 no longer carry gdisk.
-    [ "${OS_MAJOR:-0}" -lt 10 ] && wanted="$wanted gdisk"
-    [ "${OS_MAJOR:-0}" -ge 8 ] && wanted="$wanted NetworkManager"
+    wanted="$wanted cloud-utils-growpart NetworkManager"
+    # growpart before 0.31 grows GPT partitions with sgdisk; EL 10 has no gdisk.
+    [ "$OS_MAJOR" -lt 10 ] && wanted="$wanted gdisk"
     efi_packages="grub2-efi-$EFI_ARCH shim-$EFI_ARCH"
 else
-    wanted="cloud-init cloud-guest-utils qemu-guest-agent lvm2 xfsprogs openssh-server sudo dosfstools"
-    # cloud-init renders the platform network through netplan from Ubuntu 18.04, through ifupdown before.
-    [ "$OS_ID" = ubuntu ] && [ "${OS_MAJOR:-0}" -ge 18 ] && wanted="$wanted netplan.io"
+    wanted="$wanted cloud-guest-utils"
+    # Ubuntu cloud-init configures the platform NIC through netplan.
+    [ "$OS_ID" = ubuntu ] && wanted="$wanted netplan.io"
     efi_packages="grub-efi-$DEB_ARCH"
-    if [ "${PM_EFI_INSTALL:-0}" = 1 ]; then
-        # The loader goes to the removable-media path too, now and at every later grub update:
-        # the platform's firmware keeps no boot entries.
+    if [ "$PM_EFI_INSTALL" = 1 ]; then
+        # Every GRUB update also writes the removable-media path and leaves NVRAM alone: the firmware
+        # keeps no boot entries.
         printf '%s\n' "grub-efi-$DEB_ARCH grub2/force_efi_extra_removable boolean true" \
             "grub-efi-$DEB_ARCH grub2/update_nvram boolean false" | debconf-set-selections
     fi
@@ -112,13 +95,21 @@ for package in $wanted; do
     pkg_installed "$package" || missing="$missing $package"
 done
 reinstall=
-if [ "${PM_EFI_INSTALL:-0}" = 1 ]; then
+if [ "$PM_EFI_INSTALL" = 1 ]; then
     for package in $efi_packages; do
-        if pkg_installed "$package"; then reinstall="$reinstall $package"; else missing="$missing $package"; fi
+        if ! pkg_installed "$package"; then
+            missing="$missing $package"
+        elif [ "$FAMILY" = el ]; then
+            reinstall="$reinstall $package"
+        fi
     done
 fi
 
-HINT="if the guest's own repositories are unreachable, give BUILD_REPO_FILE or EL_REPO_ISO"
+if [ -n "$REPO_URL" ]; then
+    HINT="$REPO_URL must serve the installation repositories of the guest's release"
+else
+    HINT="if the guest's own repositories are unreachable, give REPO_URL"
+fi
 if [ -n "$missing$reinstall" ]; then
     free_kb=$(df -Pk / | awk 'NR==2 {print $4}')
     [ "${free_kb:-0}" -ge 102400 ] ||
@@ -131,8 +122,8 @@ if [ -n "$missing" ]; then
 else
     info packages "every package the platform needs is installed"
 fi
-if [ -n "$reinstall" ] && [ "$FAMILY" = el ]; then
-    # The packages carry the loader files; reinstalling puts them on the new EFI system partition.
+if [ -n "$reinstall" ]; then
+    # Reinstalling populates the mounted ESP with the packaged loaders.
     # shellcheck disable=SC2086
     retry pm_reinstall $reinstall || fail packages "could not reinstall:$reinstall ($HINT)"
 fi
@@ -151,4 +142,10 @@ elif version_lt "$version" "$CLOUD_INIT_FLOOR"; then
     restrict password-users "cloud-init $version ignores the password users the platform sets (chpasswd.users needs $CLOUD_INIT_FLOOR); SSH keys work"
 fi
 info packages "cloud-init $version"
+
+if [ "$FAMILY" = el ]; then
+    rm -rf /var/cache/dnf/*
+else
+    apt-get clean && rm -rf /var/lib/apt/lists/*
+fi && info packages "emptied the package caches" || warn packages "could not empty the package caches"
 exit 0

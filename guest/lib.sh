@@ -4,10 +4,10 @@
 set -u
 
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-export PATH LC_ALL=C
+export PATH LC_ALL=C.UTF-8
 
 # The conversion's settings and the guest's facts: PM_DIR, BACKUP, FAMILY (el or deb), OS_ID,
-# OS_MAJOR, EFI_ARCH, EFI_BOOT, DEB_ARCH, GRUB_TARGET, POD_LINK, ALLOW_RPCS, BLOCK_RPCS,
+# OS_MAJOR, OS_CODENAME, EFI_ARCH, EFI_BOOT, DEB_ARCH, GRUB_TARGET, POD_LINK, ALLOW_RPCS, BLOCK_RPCS,
 # NODE_EXPORTER and the PM_* decisions.
 # shellcheck disable=SC1091
 . ./env
@@ -32,7 +32,7 @@ pkg_installed() {
     if [ "$FAMILY" = el ]; then
         rpm -q "$1" >/dev/null 2>&1
     else
-        dpkg-query -W -f='${Status}' "$1" 2>/dev/null | grep -q 'install ok installed'
+        dpkg-query -W -f='${db:Status-Status}' "$1" 2>/dev/null | grep -qx installed
     fi
 }
 

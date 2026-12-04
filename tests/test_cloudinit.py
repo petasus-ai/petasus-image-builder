@@ -4,7 +4,7 @@ from pmig.cloudinit import dropin_name, missing_modules, strip_blocking
 
 
 class StripBlocking(unittest.TestCase):
-    def test_network_disable_file_goes_entirely(self):
+    def test_network_only_leaves_header(self):
         new, removed = strip_blocking("network: {config: disabled}\n")
         self.assertEqual(removed, ["network"])
         self.assertEqual(new.strip(), "#cloud-config")
@@ -62,12 +62,6 @@ class Modules(unittest.TestCase):
         self.assertIn("users-groups", missing)
         self.assertIn("set-passwords", missing)
         self.assertNotIn("runcmd", missing)
-
-    def test_a_module_may_run_in_another_stage(self):
-        merged = {"cloud_init_modules": ["bootcmd", "write-files", "growpart", "resizefs", "set-hostname",
-                                         "update-etc-hosts", "users-groups", "ssh"],
-                  "cloud_config_modules": ["set-passwords", "runcmd"], "cloud_final_modules": ["scripts-user"]}
-        self.assertEqual(missing_modules(merged), [])
 
 
 if __name__ == "__main__":

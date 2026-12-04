@@ -18,19 +18,19 @@ REPORT = f"{GUEST_DIR}/report.tsv"
 
 
 class Guest:
-    """The disk is /dev/sda inside the appliance; extra drives follow as sdb, sdc."""
+    """The disk is /dev/sda inside the appliance; the output disk, if any, is /dev/sdb."""
 
     disk = "/dev/sda"
 
-    def __init__(self, path, *, fmt="qcow2", readonly=False, network=False, extra=()):
+    def __init__(self, path, *, fmt, readonly=False, network=False, output_disk=None):
         os.environ.setdefault("LIBGUESTFS_BACKEND", "direct")
         g = guestfs.GuestFS(python_return_dict=True)
         g.set_memsize(APPLIANCE_MEMORY_MB)
         g.set_smp(min(4, os.cpu_count() or 1))
         g.set_network(network)
         g.add_drive_opts(path, format=fmt, readonly=readonly)
-        for drive in extra:
-            g.add_drive_opts(drive["path"], format=drive.get("format", "raw"), readonly=drive.get("readonly", True))
+        if output_disk is not None:
+            g.add_drive_opts(output_disk, format="raw", readonly=False)
         g.launch()
         self.g = g
         self.readonly = readonly

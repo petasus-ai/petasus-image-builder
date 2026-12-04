@@ -150,6 +150,7 @@ def gather(guest: Guest) -> dict:
         "id": os_id,
         "id_like": release.get("ID_LIKE", ""),
         "version_id": release.get("VERSION_ID", ""),
+        "codename": release.get("VERSION_CODENAME", ""),
         "pretty": release.get("PRETTY_NAME", g.inspect_get_product_name(root)),
         "major": g.inspect_get_major_version(root),
         "minor": g.inspect_get_minor_version(root),
@@ -306,8 +307,9 @@ def refusals(info: dict) -> list:
         reasons.append("no installed kernel was found")
     elif not any(kernel["image"] and kernel["virtio"] for kernel in kernels):
         reasons.append("no installed kernel carries the virtio disk and network drivers")
-    if os_info["family"] == "el" and os_info["major"] and os_info["major"] < 7:
-        reasons.append(f"{os_info['pretty']} predates the supported RHEL-family releases (7 and later)")
+    major = os_info["major"]
+    if major and (os_info["family"] == "el" and major < 8 or os_info["id"] == "ubuntu" and major < 22):
+        reasons.append(f"{os_info['pretty']} predates the supported releases (RHEL family 8, Ubuntu 22.04 and later)")
     newest = max((version_tuple(kernel["version"]) for kernel in kernels), default=())
     if os_info["family"] == "deb" and newest and newest < (4, 0):
         reasons.append(f"kernel {'.'.join(map(str, newest))} has no virtio 1.0 drivers (4.0 and later do)")

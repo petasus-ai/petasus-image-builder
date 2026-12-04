@@ -1,4 +1,4 @@
-"""The containerDisk image of a verified disk, its push, and the request that registers it."""
+"""Package and publish verified containerDisks."""
 from __future__ import annotations
 
 import os
@@ -9,16 +9,15 @@ from .convert import check_name
 from .util import MigrateError, arch_info, locked, log, read_json, run, sha256_file, write_json
 
 LOCAL_REPOSITORY = "localhost/petasus-migrate"
-# The image catalog's distro types. A RHEL-family guest of any vendor takes the RHEL-family
-# handling under `rocky`.
+# The image catalog uses rocky for all supported EL vendors.
 DISTRO_TYPES = {"el": "rocky", "deb": "ubuntu"}
 
 
 def verified(out: str) -> dict:
     """The manifest of a disk whose verification passed for exactly these bytes."""
     disk = os.path.join(out, "disk.qcow2")
-    for name in ("manifest.json", "verify.json"):
-        if not os.path.isfile(os.path.join(out, name)) or not os.path.isfile(disk):
+    for name in ("disk.qcow2", "manifest.json", "verify.json"):
+        if not os.path.isfile(os.path.join(out, name)):
             raise MigrateError(f"{out} has no verified disk (run migrate, then verify)")
     manifest, verify = read_json(os.path.join(out, "manifest.json")), read_json(os.path.join(out, "verify.json"))
     digest = sha256_file(disk)

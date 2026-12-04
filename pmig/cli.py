@@ -16,10 +16,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="petasus-migrate", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
 
-    def common(p, source=False):
-        if source:
-            p.add_argument("--src", default=env("SRC"), help="source disk image (qcow2 or raw)")
-            p.add_argument("--src-format", default=env("SRC_FORMAT") or None, help="source format; detected when unset")
+    def source(p):
+        p.add_argument("--src", default=env("SRC"), help="source disk image (qcow2 or raw)")
+        p.add_argument("--src-format", default=env("SRC_FORMAT") or None, help="source format; detected when unset")
+
+    def output(p):
         p.add_argument("--name", default=env("NAME"), help="image name; the output goes to OUTPUT/NAME")
         p.add_argument("--output", default=env("OUTPUT", os.path.join(ROOT, "output")))
 
@@ -28,27 +29,27 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--missing-mounts", default=env("MISSING_MOUNTS", "refuse"), choices=("refuse", "nofail"))
 
     p = sub.add_parser("inspect", help="report what a source disk holds and whether it converts")
-    common(p, source=True)
+    source(p)
     policy(p)
 
     p = sub.add_parser("migrate", help="convert a source disk and verify that the result boots")
-    common(p, source=True)
+    source(p)
+    output(p)
     p.add_argument("--generalize", default=env("GENERALIZE", "preserve"), choices=("preserve", "template"))
     p.add_argument("--network", default=env("NETWORK", "reset"), choices=("reset", "keep"))
     policy(p)
-    p.add_argument("--build-repo-file", default=env("BUILD_REPO_FILE") or None)
-    p.add_argument("--el-repo-iso", default=env("EL_REPO_ISO") or None)
+    p.add_argument("--repo-url", default=env("REPO_URL") or None)
     p.add_argument("--skip-verify", action="store_true", default=env("SKIP_VERIFY") == "1")
 
     p = sub.add_parser("verify", help="boot the converted disk the way the platform does and check it")
-    common(p)
+    output(p)
 
     p = sub.add_parser("package", help="build the containerDisk image of a verified disk")
-    common(p)
+    output(p)
     p.add_argument("--tag", default=env("TAG", "latest"))
 
     p = sub.add_parser("push", help="push the containerDisk image and write the registration request")
-    common(p)
+    output(p)
     p.add_argument("--registry", default=env("REGISTRY"))
     p.add_argument("--repository", default=env("REPOSITORY"))
     p.add_argument("--tag", default=env("TAG", "latest"))
@@ -97,10 +98,7 @@ def main(argv=None) -> int:
         for reason in err.reasons:
             log(f"REFUSED: {reason}")
         return 3
-    except MigrateError as err:
-        log(f"FAILED: {err}")
-        return 1
-    except RuntimeError as err:  # libguestfs reports its failures this way
+    except (MigrateError, RuntimeError) as err:  # libguestfs raises RuntimeError on failure.
         log(f"FAILED: {err}")
         return 1
     return 0

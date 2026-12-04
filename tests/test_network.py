@@ -4,11 +4,12 @@ from pmig.network import (ifcfg_profile, interfaces_profiles, interfaces_without
                           networkd_profiles, nm_profile, to_move)
 
 
-def keyfile(kind, name, **extra):
+def keyfile(kind, name, *, master=None, parent=None):
     lines = ["[connection]", f"id={name}", f"type={kind}", f"interface-name={name}"]
-    lines += [f"{key}={value}" for key, value in extra.items() if key in ("master", "controller")]
-    if "parent" in extra:
-        lines += ["[vlan]", f"parent={extra['parent']}"]
+    if master:
+        lines.append(f"master={master}")
+    if parent:
+        lines += ["[vlan]", f"parent={parent}"]
     return "\n".join(lines) + "\n"
 
 
